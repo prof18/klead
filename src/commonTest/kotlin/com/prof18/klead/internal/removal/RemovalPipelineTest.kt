@@ -574,6 +574,41 @@ class RemovalPipelineTest {
     }
 
     @Test
+    fun `article body embedding a recommendation module mid-text is not a trailing recommendation block`() {
+        val document = Ksoup.parse(
+            """
+            <div id="body">
+              <p>A three-way meeting between the leaders has begun on the sidelines of the summit this week.</p>
+              <p>The meeting has drawn comparisons with an earlier conference, though analysts are cautious.</p>
+              <section class="more-on">
+                <h2>Recommended Stories</h2>
+                <ul>
+                  <li><a href="/a">Leader pitches free trade at the summit</a></li>
+                  <li><a href="/b">What do the leaked documents reveal?</a></li>
+                  <li><a href="/c">Leader arrives ahead of the summit</a></li>
+                </ul>
+              </section>
+              <p>Each leader arrives with different goals, and few concrete outcomes are expected from the talks.</p>
+              <h2>What is this meeting about?</h2>
+              <p>The trilateral meeting is taking place over two days, with trade and security on the agenda.</p>
+              <p>Officials said the talks would cover trade, arms control and the wars in the region in detail.</p>
+            </div>
+            <div id="trailing">
+              <a href="/video/1">Coach says the pitch will be the judge of the transfer window</a>
+              <h3>More stories</h3>
+              <a href="/story/2">Worker held hostage for days, three arrested</a>
+              <a href="/story/3">Moving abroad improved my life, but work was hard</a>
+            </div>
+            """.trimIndent(),
+        )
+        val body = document.selectFirst("#body") ?: error("missing body")
+        val trailing = document.selectFirst("#trailing") ?: error("missing trailing wrapper")
+
+        assertFalse(isTrailingRecommendationBlock(BlockScan(body)))
+        assertTrue(isTrailingRecommendationBlock(BlockScan(trailing)))
+    }
+
+    @Test
     fun `colon-introduced link list is removed when it is a recommendation or ends the content`() {
         val document = Ksoup.parse(
             """

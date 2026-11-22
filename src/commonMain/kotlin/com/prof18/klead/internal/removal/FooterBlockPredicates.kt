@@ -11,9 +11,10 @@ internal fun isTrailingRecommendationHeading(scan: BlockScan): Boolean {
 
 internal fun isTrailingRecommendationBlock(scan: BlockScan): Boolean {
     val element = scan.element
-    val heading = element.selectFirst("h1, h2, h3, h4, h5, h6")?.text()
-        ?: element.ownText()
     val text = scan.trimmedText
+    val heading = element.selectFirst("h1, h2, h3, h4, h5, h6")?.text()?.trim()
+        ?.takeIf { text.indexOf(it) in 0..RECOMMENDATION_TEXT_PREFIX_LENGTH || !scan.isProseDominated() }
+        ?: element.ownText()
     if (
         !RECOMMENDATION_HEADING_PATTERN.containsMatchIn(heading.trim()) &&
         !RECOMMENDATION_HEADING_PATTERN.containsMatchIn(text.take(RECOMMENDATION_TEXT_PREFIX_LENGTH))
@@ -27,6 +28,15 @@ internal fun isTrailingRecommendationBlock(scan: BlockScan): Boolean {
     return linkCount >= RECOMMENDATION_MIN_LINKS ||
         articleCount >= RECOMMENDATION_MIN_ARTICLES ||
         imageCount >= RECOMMENDATION_MIN_IMAGES
+}
+
+// An article body that embeds a recommendation module mid-text is mostly unlinked prose; a trailing
+// wrapper of recommendation modules is mostly card links.
+private fun BlockScan.isProseDominated(): Boolean {
+    val textLength = collapsedText.length
+    if (textLength == 0) return false
+    val linkTextLength = hrefLinks.sumOf { it.text().trim().length }
+    return linkTextLength.toDouble() / textLength < RECOMMENDATION_NESTED_HEADING_MIN_LINK_DENSITY
 }
 
 internal fun isRecommendationSectionHeadingBlock(scan: BlockScan): Boolean {
