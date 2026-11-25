@@ -34,6 +34,9 @@ internal object HearstProfile : com.prof18.klead.extractors.Extractor {
         "a.pinterest",
         """[data-embed="watch-next"]""",
         """[data-block="transporter"]""",
+        // Car and Driver closes articles with a marketplace call to action: heading, then its links.
+        """h2[id^="skip-the-lot"] + div:has(a[data-id^="marketplace-skip-the-lot"])""",
+        """h2[id^="skip-the-lot"]""",
         // Product cards repeat their tag and title above the image for narrow layouts.
         """[data-theme-key="embedded-product-details"] [data-theme-key="embedded-product-custom-tag"]""",
         """[data-theme-key="embedded-product-details"] [data-theme-key="embedded-product-title"]""",
