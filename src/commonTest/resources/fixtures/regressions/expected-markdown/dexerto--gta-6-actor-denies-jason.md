@@ -1,7 +1,5 @@
 ![Jason in GTA 6](https://www.dexerto.com/cdn-image/wp-content/uploads/2025/05/06/Jason-Duval-voice-actor-GTA-6.jpg?width=1200&quality=60&format=auto)Rockstar Games
 
-[Follow on Google News](https://news.google.com/publications/CAAqJQgKIh9DQklTRVFnTWFnMEtDMlJsZUdWeWRHOHVZMjl0S0FBUAE)
-
 Rob Brinkmann, an actor GTA 6 fans were convinced was playing Jason, has denied being involved, but there’s another name in the mix.
 
 Despite [GTA 6](https://www.dexerto.com/tag/gta-6/) being just weeks away, Rockstar Games has kept the identities of its two main actors under wraps. Jason Duval and [Lucia Caminos](https://www.dexerto.com/gta/gta-6s-lucia-actress-actually-appears-in-gta-online-and-you-might-have-missed-her-3404005/) will be the game’s two playable protagonists, with trailers offering plenty of opportunities to hear their voices, but neither actor has been officially named.

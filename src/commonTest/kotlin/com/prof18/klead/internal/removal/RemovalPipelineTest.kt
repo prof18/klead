@@ -134,6 +134,30 @@ class RemovalPipelineTest {
     }
 
     @Test
+    fun `google news follow buttons are removed while a follow link inside a sentence stays`() {
+        val document = Ksoup.parse(
+            """
+            <article>
+              <div class="google-actions">
+                <a href="https://news.google.com/publications/CAAqKQ?ceid=FR:fr"><svg viewBox="0 0 48 48"><path d="M0 0" /></svg><span>Suivre sur Google Actualités</span></a>
+              </div>
+              <p>The article body stays in place after the follow button.</p>
+              <p>You can also <a href="https://news.google.com/publications/CAAqKQ">follow Example on Google News</a> for updates.</p>
+            </article>
+            """.trimIndent(),
+        )
+        val article = document.selectFirst("article") ?: error("missing article")
+
+        RemovalPipeline.apply(article, mutableListOf())
+
+        val text = article.text()
+        assertFalse(text.contains("Suivre sur Google Actualités"))
+        assertTrue(article.select("svg").isEmpty())
+        assertTrue(text.contains("The article body stays in place after the follow button."))
+        assertNotNull(article.selectFirst("p a[href*=news.google.com/publications]"))
+    }
+
+    @Test
     fun `interactive quiz block is removed without taking surrounding article prose`() {
         val document = Ksoup.parse(
             """

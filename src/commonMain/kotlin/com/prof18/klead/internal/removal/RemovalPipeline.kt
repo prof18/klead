@@ -189,7 +189,7 @@ internal object RemovalPipeline {
                 }
                 val isRemovableControl = element.isTextOnlyControl() || element.isActionIconControl()
                 if (selector == BUTTON_ROLE_SELECTOR && !isRemovableControl) continue
-                if (selector == PREFERRED_SOURCE_LINK_SELECTOR && element.isInsideProseBlock()) continue
+                if (selector in GOOGLE_FOLLOW_LINK_SELECTORS && element.isInsideProseBlock()) continue
                 if (selector == "button" || selector == BUTTON_ROLE_SELECTOR) {
                     if (element.isInlineTextButton()) continue
                     // Buttons that wrap media (e.g. image-zoom overlays) — lift the media
@@ -796,6 +796,8 @@ private const val MIN_OUTBOUND_LINK_WORDS = 3
 private const val MIN_OUTBOUND_LINK_HOSTS = 3
 private const val MIN_LIST_INTRO_WORDS = 3
 private const val MIN_ORDINARY_LINK_LIST_SIBLINGS = 3
+
+private val GOOGLE_FOLLOW_LINK_SELECTORS = setOf(PREFERRED_SOURCE_LINK_SELECTOR, GOOGLE_NEWS_FOLLOW_LINK_SELECTOR)
 
 private val PROSE_LINK_BLOCK_TAGS = setOf("p", "li", "blockquote", "dd", "figcaption")
 private const val MIN_PROSE_TEXT_AROUND_LINK = 20

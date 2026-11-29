@@ -16,6 +16,8 @@ internal val EXACT_SELECTORS = listOf(
     SKIP_LINK_SELECTOR,
     // Google's "Prefer <site> on Google" source-preference button; kept when it is a link inside a sentence.
     PREFERRED_SOURCE_LINK_SELECTOR,
+    // Google News "Follow <site>" button; kept when it is a link inside a sentence.
+    GOOGLE_NEWS_FOLLOW_LINK_SELECTOR,
     // MB Favorite Posts renders its reusable WordPress action as a div, not a button.
     ".mbfp-btn",
     "input",
@@ -90,6 +92,7 @@ internal val EXACT_SELECTORS = listOf(
 internal const val BUTTON_ROLE_SELECTOR = "[role=button]"
 internal const val SKIP_LINK_SELECTOR = """a[href^="#"]"""
 internal const val PREFERRED_SOURCE_LINK_SELECTOR = """a[href*="google.com/preferences/source"]"""
+internal const val GOOGLE_NEWS_FOLLOW_LINK_SELECTOR = """a[href*="news.google.com/publications"]"""
 internal val SKIP_LINK_TEXT_PATTERN = Regex("""^skip\b""", RegexOption.IGNORE_CASE)
 
 internal val EXACT_SELECTOR_INDEX = SimpleSelectorIndex(EXACT_SELECTORS)
