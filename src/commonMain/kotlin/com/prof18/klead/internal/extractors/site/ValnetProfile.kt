@@ -28,5 +28,7 @@ internal object ValnetProfile : Extractor {
         ".w-gallery-carousel-fullscreen",
         ".bc-complement",
         ".bc-listing-categories",
+        ".w-display-card-vignette",
+        "[data-ig-vignette]",
     )
 }
