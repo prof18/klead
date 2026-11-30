@@ -20,11 +20,19 @@ class IPhoneItaliaProfileTest {
     }
 
     @Test
-    fun `product cleanup does not apply to other domains`() {
-        val result = parseHtmlForTest(pageHtml(), "https://example.com/story")
+    fun `site cleanup does not apply to other domains`() {
+        val markdown = parseHtmlForTest(pageHtml(), "https://example.com/story").content.requireMarkdown()
 
-        assertTrue(result.content.requireMarkdown().contains("Recommendation heading"))
-        assertTrue(result.content.requireMarkdown().contains("Product widget sentinel"))
+        assertTrue(markdown.contains("Recommendation heading"))
+        assertTrue(markdown.contains("Source pill sentinel"))
+    }
+
+    @Test
+    fun `AAWP product widget is removed on every domain`() {
+        val markdown = parseHtmlForTest(pageHtml(), "https://example.com/story").content.requireMarkdown()
+
+        assertFalse(markdown.contains("Product widget sentinel"))
+        assertTrue(markdown.contains("The final paragraph"))
     }
 
     private fun pageHtml() = """
@@ -38,6 +46,8 @@ class IPhoneItaliaProfileTest {
         <h4>Recommendation heading</h4>
         <div class="aawp"><p>Product widget sentinel includes a detailed recommendation
         with information about a different phone and its specifications.</p></div>
+        <div class="ipit-source-pill-wrap"><p>Source pill sentinel names the publication that first
+        reported the production news and links to its original coverage.</p></div>
         <p>The final paragraph continues the reporting after the product widget and must remain
         available to readers, including all its context about manufacturing.</p>
         </article></body></html>
