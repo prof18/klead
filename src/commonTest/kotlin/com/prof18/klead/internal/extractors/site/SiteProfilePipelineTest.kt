@@ -727,6 +727,56 @@ class SiteProfilePipelineTest {
     }
 
     @Test
+    fun `n-tv profile removes article head chrome and inline teasers`() {
+        val result = parseHtmlForTest(
+            html = """
+                <article class="article-index_article__eW6Sw">
+                  <div class="Title_title__MZ67h" title="Politik"><span>Politik</span></div>
+                  <div class="wrapper-article">
+                    <div class="article-detail-head_head__EWZfF">
+                      <h2 class="article-detail-head_headlines__wHL5h">
+                        <span>Noch mehr Geld für Ukraine-Krieg</span><span>Putins Haushalt lässt nur einen Schluss zu</span>
+                      </h2>
+                      <span>02.12.2026, 18:11 Uhr</span>
+                      <a href="/incoming/Artur-Weigandt-id30760145.html"><img src="https://www.n-tv.de/img/author.webp" alt="Artur Weigandt"><span>Von Artur Weigandt</span></a>
+                      <div class="AudioPlayer_audio__d6nzL"><span>00:00</span> / <span>10:57</span></div>
+                    </div>
+                    <figure>
+                      <img src="https://www.n-tv.de/img/622673455.webp" alt="622673455">
+                      <figcaption>Der russische Präsident Putin plant steigende Militärausgaben ein.</figcaption>
+                    </figure>
+                    <p>Am Montag erschien auf dem offiziellen Rechtsportal Russlands ein Dokument, das mehr über Moskaus Pläne verrät als jede Verhandlungsrunde.</p>
+                    <section class="widget-teaser-inline_teaser__ndZDg">
+                      <article title="Nato-Länder zögern bei Abschuss russischer Drohnen über Ukraine">
+                        <a href="/politik/Nato-Laender-zoegern-id31599611.html">
+                          <img src="/logo_grey.svg" alt="634405402">
+                          <span>Polen für Abfangmanöver</span><span>Nato-Länder zögern bei Abschuss russischer Drohnen über Ukraine</span>
+                        </a>
+                      </article>
+                    </section>
+                    <p>Das Parlament hatte ohne Widerspruch zugestimmt, und der Föderationsrat folgte drei Tage später mit 167 Ja-Stimmen und keiner Gegenstimme.</p>
+                  </div>
+                </article>
+            """.trimIndent(),
+            url = "https://www.n-tv.de/politik/Putins-Haushalt-laesst-nur-einen-Schluss-zu-id31601613.html",
+            options = testOptions(debug = true),
+        )
+
+        val markdown = result.content.requireMarkdown()
+        assertTrue(markdown.contains("Am Montag erschien"), markdown)
+        assertTrue(markdown.contains("Das Parlament hatte"), markdown)
+        assertTrue(markdown.contains("https://www.n-tv.de/img/622673455.webp"), markdown)
+        assertTrue(markdown.contains("steigende Militärausgaben"), markdown)
+        assertFalse(markdown.contains("Politik\n"), markdown)
+        assertFalse(markdown.contains("Ukraine-Krieg"), markdown)
+        assertFalse(markdown.contains("Artur Weigandt"), markdown)
+        assertFalse(markdown.contains("00:00"), markdown)
+        assertFalse(markdown.contains("Abfangmanöver"), markdown)
+        assertFalse(markdown.contains("logo_grey.svg"), markdown)
+        assertTrue((result.debug["extractorIds"] as List<*>).contains("n-tv"))
+    }
+
+    @Test
     fun `android police profile keeps feature image that sits outside article body`() {
         val result = parseHtmlForTest(
             html = """

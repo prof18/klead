@@ -77,6 +77,7 @@ import com.prof18.klead.internal.extractors.site.MinuteMediaSiProfile
 import com.prof18.klead.internal.extractors.site.Motor1Profile
 import com.prof18.klead.internal.extractors.site.MotorsportProfile
 import com.prof18.klead.internal.extractors.site.NASAProfile
+import com.prof18.klead.internal.extractors.site.NTvProfile
 import com.prof18.klead.internal.extractors.site.NilCoalescingProfile
 import com.prof18.klead.internal.extractors.site.NineToFiveProfile
 import com.prof18.klead.internal.extractors.site.NintendoEverythingProfile
@@ -263,6 +264,7 @@ internal object DefaultExtractors {
         IurySouzaProfile,
         DaringFireballProfile,
         DwProfile,
+        NTvProfile,
         SubstackProfile,
         BeehiivProfile,
         CitynewsProfile,
