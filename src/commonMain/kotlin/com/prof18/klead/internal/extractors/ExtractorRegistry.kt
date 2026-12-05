@@ -45,6 +45,7 @@ import com.prof18.klead.internal.extractors.site.GitHubBlogProfile
 import com.prof18.klead.internal.extractors.site.GitHubProfile
 import com.prof18.klead.internal.extractors.site.GitwebProfile
 import com.prof18.klead.internal.extractors.site.GolemProfile
+import com.prof18.klead.internal.extractors.site.GoogleBlogProfile
 import com.prof18.klead.internal.extractors.site.GrawlixComicProfile
 import com.prof18.klead.internal.extractors.site.GsmArenaProfile
 import com.prof18.klead.internal.extractors.site.GuardianNewsletterProfile
@@ -265,6 +266,7 @@ internal object DefaultExtractors {
         DaringFireballProfile,
         DwProfile,
         NTvProfile,
+        GoogleBlogProfile,
         SubstackProfile,
         BeehiivProfile,
         CitynewsProfile,
