@@ -1,3 +1,5 @@
+Karol Nawrocki napisał do Wołodymyra Zełenskiego z okazji 35. rocznicy niepodległości Ukrainy - przekazał prezydencki minister Marcin Przydacz. Jak wyjaśnił, prezydent zawarł w liście życzenia zwycięstwa w wojnie z Rosją i złagodzenia napięć w relacjach polsko-ukraińskich. - To, co najważniejsze, to to, że Polsce zależy na dobrosąsiedzkich relacjach - zadeklarował. Do listu odniósł się sam Zełenski.
+
 ---
 
 ## W skrócie
