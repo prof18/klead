@@ -85,6 +85,7 @@ import com.prof18.klead.internal.extractors.site.NineToFiveProfile
 import com.prof18.klead.internal.extractors.site.NintendoEverythingProfile
 import com.prof18.klead.internal.extractors.site.NixersNewsletterProfile
 import com.prof18.klead.internal.extractors.site.NprProfile
+import com.prof18.klead.internal.extractors.site.NuNlProfile
 import com.prof18.klead.internal.extractors.site.ObsidianPublishProfile
 import com.prof18.klead.internal.extractors.site.OpenNetProfile
 import com.prof18.klead.internal.extractors.site.PhoneArenaProfile
@@ -205,6 +206,7 @@ internal object DefaultExtractors {
         BBCProfile,
         AbcNewsProfile,
         NprProfile,
+        NuNlProfile,
         NilCoalescingProfile,
         BuzzFeedProfile,
         FortuneProfile,
