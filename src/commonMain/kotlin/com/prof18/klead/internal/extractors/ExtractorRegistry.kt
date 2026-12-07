@@ -104,6 +104,7 @@ import com.prof18.klead.internal.extractors.site.SimonWillisonProfile
 import com.prof18.klead.internal.extractors.site.SkyTg24Profile
 import com.prof18.klead.internal.extractors.site.SmartWorldProfile
 import com.prof18.klead.internal.extractors.site.SocketProfile
+import com.prof18.klead.internal.extractors.site.SpiegelProfile
 import com.prof18.klead.internal.extractors.site.SportskeedaProfile
 import com.prof18.klead.internal.extractors.site.StatistaProfile
 import com.prof18.klead.internal.extractors.site.SteamPartnerEventExtractor
@@ -207,6 +208,7 @@ internal object DefaultExtractors {
         AbcNewsProfile,
         NprProfile,
         NuNlProfile,
+        SpiegelProfile,
         NilCoalescingProfile,
         BuzzFeedProfile,
         FortuneProfile,
