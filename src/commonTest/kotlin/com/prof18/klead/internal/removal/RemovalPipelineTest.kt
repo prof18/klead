@@ -158,6 +158,29 @@ class RemovalPipelineTest {
     }
 
     @Test
+    fun `wordpress reply count link is removed while a comments link inside a sentence stays`() {
+        val document = Ksoup.parse(
+            """
+            <article>
+              <header>
+                <div class="comments-link"><a href="https://example.com/post/#comments">9 Replies</a></div>
+              </header>
+              <p>The article body stays in place after the reply count.</p>
+              <p>A reader explained the map in <a href="https://example.com/older-post/#comments">the comments</a> last year.</p>
+            </article>
+            """.trimIndent(),
+        )
+        val article = document.selectFirst("article") ?: error("missing article")
+
+        RemovalPipeline.apply(article, mutableListOf())
+
+        val text = article.text()
+        assertFalse(text.contains("9 Replies"))
+        assertTrue(text.contains("The article body stays in place after the reply count."))
+        assertNotNull(article.selectFirst("p a[href=https://example.com/older-post/#comments]"))
+    }
+
+    @Test
     fun `interactive quiz block is removed without taking surrounding article prose`() {
         val document = Ksoup.parse(
             """

@@ -54,6 +54,8 @@ internal val EXACT_SELECTORS = listOf(
     ".byline-box",
     ".writer-contact-block",
     """[class*=WriterContactBlock]""",
+    // WordPress themes wrap the "9 Replies" link to the comment section in this class.
+    ".comments-link",
     ".entry-meta",
     ".post-meta",
     ".post-meta-infos",
