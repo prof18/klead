@@ -1,0 +1,204 @@
+<div class="content-column content-column-post-body"><div id="tns-post-headline">
+
+
+<div id="tns-post-headline-title">
+
+	<div class="post-excerpt">
+		Engineers are losing the turf war over code diffs. Learn how to shift from reviewing AI output line-by-line to defending human judgment.	</div>
+</div>
+
+</div><div id="tns-post-key-media">
+				<img src="https://cdn.thenewstack.io/media/2026/12/ee9cf8d0-patrycja-jadach-avyepwvp5c8-unsplash-1024x683.jpg" alt="Featued image for: Why are we still fighting agents over code review?" width="1024" height="683">
+
+							<div class="image-disclosure">
+					Patrycja Jadach for Unsplash+
+				</div>
+			</div><div id="tns-post-body">
+	<div class="row">
+		<div class="copy-column">
+			<div id="tns-post-body-content">
+
+
+
+
+<p class="wp-block-paragraph">Engineers are fighting a turf war with agents, and most of us are defending the wrong territory. The part of the job we hold onto hardest is the part we were never very good at.</p>
+
+
+
+<p class="wp-block-paragraph">I see the friction on almost every team I talk to. Engineers worry that agents are coming for their jobs. Leadership wants AI doing more, engineers push back on how much it should touch, and the argument keeps coming back to the same two questions: who writes the code, and who reviews it.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“The part of the job we hold onto hardest is the part we were never very good at.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Those are the wrong things to fight over. The work worth protecting is judgment, and we keep burying it under work agents already handle better than we do.</p>
+
+
+
+<h2 id="h-humans-were-never-good-at-reviewing-diffs" class="wp-block-heading">Humans were never good at reviewing diffs</h2>
+
+
+
+<p class="wp-block-paragraph">Think about how a human reviews a pull request. One person opens one diff view, reads it once, and tries to hold the rest of the system in their head from memory. They don’t see the files that didn’t change. They skim the parts that look familiar and move on.</p>
+
+
+
+<p class="wp-block-paragraph">When someone tells me agents aren’t good at code review, my answer is that neither are we. Reviewing a diff is hard, and the diff is a bad place to do it.</p>
+
+
+
+<p class="wp-block-paragraph">Agents are getting better at exactly the part we struggle with. They can pull context from the whole codebase, run the checks a human would skip, and they keep getting better at <a href="https://thenewstack.io/ai-code-review-pipelines/" data-type="link" data-id="https://thenewstack.io/ai-code-review-pipelines/" class="local-link">finding bugs</a>. Many companies already run AI review on 50% to 80% of their PRs. I wrote about what that leaves for human review in <a href="https://thenewstack.io/kill-code-review-theater/" class="local-link">Kill the code review theater, keep the review</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Defending line-by-line review means defending the one job where we’re losing on merit. Tribal knowledge is still important. That is why companies seek out and retain tenured engineers. We ask for reviews from tenured engineers because they understand trade-offs or remember what broke production last time.</p>
+
+
+
+<p class="wp-block-paragraph">However, those are still the things that aren’t written down, or even if they exist in a postmortem, we forget them over time or don’t reference them. If we read it once, we might not remember every incident.</p>
+
+
+
+<h2 class="wp-block-heading">Losing the identity</h2>
+
+
+
+<p class="wp-block-paragraph">What sits under this turf war is actually an identity crisis. Most of us became engineers because we liked solving problems and building things. We liked holding a messy system in our heads and turning it into something that runs.</p>
+
+
+
+<p class="wp-block-paragraph">I spoke to <a href="https://www.aviator.co/podcast/from-software-engineers-to-agent-managers" class="ext-link" rel="external ">Annie Vella on The Hangar DX podcast</a>, and she best described that discomfort in one line: “We’re used to being the creators, not the <a href="https://thenewstack.io/engineers-become-process-engineers/" data-type="link" data-id="https://thenewstack.io/engineers-become-process-engineers/" class="local-link">managers of creators.</a>“</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<div class="youtube-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/z8JDaltttVQ" title="From Software Engineers to Agent Managers with Annie Vella, Distinguished Engineer at Westpac" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" data-klead-video-url="https://www.youtube.com/watch?v=z8JDaltttVQ"></iframe></div>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">In her recent post on <a href="https://annievella.com/posts/supervisory-engineering-work/" class="ext-link" rel="external ">supervisory engineering work</a>, Annie defines the new job as directing AI, evaluating its output, and correcting it when it’s wrong. She also names what that shift costs engineers: “It challenges <a href="https://thenewstack.io/ai-engineering-roles-emerging/" data-type="link" data-id="https://thenewstack.io/ai-engineering-roles-emerging/" class="local-link">the very identity</a> they’ve built their careers around.”</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“We’re used to being the creators, not the managers of creators.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">When that identity is gone, engineering stops being fun.</p>
+
+
+
+<h2 class="wp-block-heading">Give up or become a ‘meat proxy’</h2>
+
+
+
+<p class="wp-block-paragraph">Engineers deal with that identity crisis in several ways. Some of them have decided to surrender and become managers of <a href="https://www.aviator.co/podcast/ray-myers-dark-factory" class="ext-link" rel="external ">software factories</a>. They build the factory: write a specification, hand it to agents, and wait for the output. It feels like the end of the fight. In practice, they do the same amount of work, just in a boring way. The prototyping, the iterating, and the hours inside the code where you figure out what you actually want — all of that is gone.</p>
+
+
+
+<p class="wp-block-paragraph">In her post, Annie points to studies showing the same pattern in actual factories: operator workload didn’t drop even with full automation, and to Lisanne Bainbridge’s 1983 description of monitoring work as “very boring but very responsible.” That’s a fair description of running a software factory.</p>
+
+
+
+<p class="wp-block-paragraph">The second way is trying to keep the identity by fighting for every line. You don’t trust anything the agent produced, so you read all of it, and you become the ‘meat proxy’ and the bottleneck on your own team. You keep the code and lose the time to think about anything that matters.</p>
+
+
+
+<h2 class="wp-block-heading">Dancing with agents</h2>
+
+
+
+<p class="wp-block-paragraph">But what if we invested in a god harness? By harness I mean the tooling around an engineer: the context, the <a href="https://thenewstack.io/ai-code-review-burnout/" data-type="link" data-id="https://thenewstack.io/ai-code-review-burnout/" class="local-link">checks, the invariants, and the review loop</a>. A software factory works like a relay race. You hand off the baton and never think about it again. Working with agents in a good harness feels more like a dance. You give control, you take it back, and the skill is knowing which moment calls for which.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">“A software factory works like a relay race. You hand off the baton and never think about it again. Working with agents in a good harness feels more like a dance.”</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Annie’s research gives a hard reason to keep taking control back. In the studies she cites, situational awareness dropped as automation increased, and operators were slower to do the task by hand after the system broke down. An engineer who never takes control back loses the mental model they need on the day the agent gets it wrong.</p>
+
+
+
+<h2 class="wp-block-heading">Review decisions, not diffs.</h2>
+
+
+
+<p class="wp-block-paragraph">The part of the job worth keeping is decisions. A decision is any point where the change could have gone another way: where state lives, what happens when a dependency fails, whether to reuse a helper or write a new one.</p>
+
+
+
+<p class="wp-block-paragraph">I made the full case in <a href="https://thenewstack.io/review-decisions-not-code/" class="local-link">How to review AI code without reading the code</a>. The short version: humans shouldn’t have to worry about code correctness anymore. Automated checks and <a href="https://www.aviator.co/blog/ai-code-review-invariants/" class="ext-link" rel="external ">invariants</a> (or your anti-slop register, the standards your team keeps repeating in review, written down once and verified on every change) can make sure the code is correct. <a href="https://docs.aviator.co/verify/concepts/decisions" class="ext-link" rel="external ">Decisions</a> are where human-to-human collaboration happens, and a reviewer who knows them can explain a change without reading every line.</p>
+
+
+
+<p class="wp-block-paragraph">Judgment was always the part of engineering that belonged to us. It’s also the part that makes the work fun.</p>
+
+
+
+<h2 class="wp-block-heading">Separate the human work from the agent work</h2>
+
+
+
+<p class="wp-block-paragraph">Most of the friction comes from tools that can’t tell agents and humans apart.</p>
+
+
+
+<p class="wp-block-paragraph">When someone sends me a pull request today, I don’t know how much thinking went into it. It might be a change they spent a day reasoning through. It might be a Jira ticket they handed to an agent and forwarded straight to review. With no signal, I fall back to reading line by line, because I don’t trust the system. That loss of trust keeps the turf war going.</p>
+
+
+
+<p class="wp-block-paragraph">The fix is separation of identity and responsibility. A change should clearly separate what the agent did from what the human decided. A reviewer who can see that split can follow the author’s thinking and know where to push.</p>
+
+
+
+<p class="wp-block-paragraph">Review comments need the same split. Correctness comments from the AI review and judgment comments from teammates land in the same thread. Authors miss the judgment calls in the noise, or they hand the whole thread to their agent to fix. Either way, we’ve put a wall between author and reviewer by never separating what agents do from what humans do.</p>
+
+
+
+<p class="wp-block-paragraph">That’s how we imagine <a href="https://docs.aviator.co/verify/concepts/decisions" class="ext-link" rel="external ">Decisions</a> working in <a href="https://www.aviator.co/verify" class="ext-link" rel="external ">Aviator Verify</a>: Agents check correctness against invariants, and decisions surface for humans to debate.&nbsp;</p>
+
+
+
+
+
+
+
+
+
+
+
+	<!-- Inject YouTube Subscribe Block -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+		</div>
+
+	</div>
+</div></div>

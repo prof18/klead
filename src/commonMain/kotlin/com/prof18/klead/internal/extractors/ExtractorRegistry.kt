@@ -113,6 +113,7 @@ import com.prof18.klead.internal.extractors.site.SubstackProfile
 import com.prof18.klead.internal.extractors.site.SupercarBlondieProfile
 import com.prof18.klead.internal.extractors.site.TechCrunchProfile
 import com.prof18.klead.internal.extractors.site.TheHinduProfile
+import com.prof18.klead.internal.extractors.site.TheNewStackProfile
 import com.prof18.klead.internal.extractors.site.TimesOfIndiaProfile
 import com.prof18.klead.internal.extractors.site.TomshwProfile
 import com.prof18.klead.internal.extractors.site.TrtHaberProfile
@@ -290,6 +291,7 @@ internal object DefaultExtractors {
         DagelijkseStandaardProfile,
         TechCrunchProfile,
         TheHinduProfile,
+        TheNewStackProfile,
         TimesOfIndiaProfile,
         TomshwProfile,
         TrtHaberProfile,
