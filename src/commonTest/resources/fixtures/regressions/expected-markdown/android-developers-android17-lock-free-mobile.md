@@ -390,6 +390,9 @@ DeliQueue improves system and app performance by eliminating locks from MessageQ
 - Synthetic benchmarks: multi-threaded insertions into busy queues is up to 5,000x faster than the legacy MessageQueue, thanks to improved concurrency (the Treiber stack) and faster insertions (the min-heap).
 - In Perfetto traces acquired from internal beta testers, we see a reduction of 15% in app main thread time spent in lock contention.
 - On the same test devices, the reduced lock contention leads to significant improvements to the user experience, such as:
+	- -4% missed frames in apps.
+		- -7.7% missed frames in System UI and Launcher interactions.
+		- -9.1% in time from app startup to the first frame drawn, at the 95%ile.
 
 ## Next steps
 

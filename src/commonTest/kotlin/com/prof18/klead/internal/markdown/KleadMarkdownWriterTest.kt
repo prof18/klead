@@ -352,6 +352,26 @@ class KleadMarkdownWriterTest {
     }
 
     @Test
+    fun `stray block inside a list renders with the item before it`() {
+        val markdown = render(
+            """
+            <article>
+              <ul>
+                <li><a href="/one">First item</a></li>
+                <li>Second item</li>
+                <div><a href="/a.zip">a.zip</a><br><a href="/b.zip">b.zip</a></div>
+              </ul>
+            </article>
+            """.trimIndent(),
+        )
+
+        assertEquals(
+            "- [First item](https://example.com/one)\n- Second item  \n\t[a.zip](https://example.com/a.zip)\n\t[b.zip](https://example.com/b.zip)\n",
+            markdown,
+        )
+    }
+
+    @Test
     fun `list items with sign icons and paragraph bodies stay on one line`() {
         val markdown = render(
             """

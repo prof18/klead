@@ -355,7 +355,7 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
 
     private fun renderList(element: Element, ordered: Boolean, listDepth: Int): String {
         var number = element.attr("start").toIntOrNull() ?: 1
-        return element.children().filter { it.normalName() == "li" }.mapIndexedNotNull { itemIndex, item ->
+        return element.listItemNodes().mapIndexedNotNull { itemIndex, itemNodes ->
             val indent = listItemIndent(listDepth, itemIndex)
             val marker = if (ordered) "$number." else "-"
             val parts = mutableListOf<String>()
@@ -374,7 +374,7 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
                 }
             }
 
-            for (node in item.childNodes()) {
+            for (node in itemNodes) {
                 if (node is Element && node.normalName() in setOf("ul", "ol")) {
                     flushInlineNodes()
                     renderElementBlock(node, listDepth + 1).takeIf { it.isNotBlank() }?.let(parts::add)
@@ -387,6 +387,20 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
             if (ordered) number++
             parts.joinToString("\n")
         }.joinToString("\n")
+    }
+
+    // Browsers show a block misplaced directly inside a list (a closed <li> followed by a <div>)
+    // under the item before it, so it joins that item instead of being dropped.
+    private fun Element.listItemNodes(): List<List<Node>> {
+        val items = mutableListOf<MutableList<Node>>()
+        for (child in children()) {
+            when {
+                child.normalName() == "li" -> items += child.childNodes().toMutableList()
+                items.isEmpty() -> items += mutableListOf<Node>(child)
+                else -> items.last().add(child)
+            }
+        }
+        return items
     }
 
     private fun renderListItemInlineNodes(nodes: List<Node>): String {
