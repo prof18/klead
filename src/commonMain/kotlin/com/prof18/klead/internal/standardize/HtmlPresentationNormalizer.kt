@@ -31,7 +31,7 @@ internal object HtmlPresentationNormalizer {
 
                     property in LAYOUT_CONTEXT_PROPERTIES -> emptyList()
 
-                    isCollapsingZeroHeight(element, declaration, property, properties) -> emptyList()
+                    isUnfittingHeight(element, declaration, property, properties) -> emptyList()
 
                     property in LIST_WHITESPACE_PROPERTIES && element.normalName() in LIST_TAGS ->
                         listOf("white-space: normal")
@@ -55,21 +55,33 @@ internal object HtmlPresentationNormalizer {
     }
 
     /**
-     * Script-driven layouts (masonry grids, virtualized lists) ship `height: 0` and let their
-     * stylesheet or JavaScript size the box. Without them, the content is clipped away. Empty
-     * spacers and padding-based ratio boxes for embeds keep their zero height.
+     * A fixed height no longer fits once the reader restyles the box, so it is dropped:
+     * - Script-driven layouts (masonry grids, virtualized lists) ship `height: 0` and let their
+     *   stylesheet or JavaScript size the box. Without them, the content is clipped away.
+     * - A fixed length on a text block was sized for the publisher's fonts and floats. With the
+     *   reader's typography and full-width images the content outgrows it and overflows onto
+     *   whatever follows.
+     * Empty spacers, padding-based ratio boxes for embeds, media elements, boxes sized for
+     * absolutely positioned content and percentage heights keep their value.
      */
-    private fun isCollapsingZeroHeight(
+    private fun isUnfittingHeight(
         element: Element,
         declaration: String,
         property: String,
         properties: List<String>,
     ): Boolean {
-        if (property !in ZERO_HEIGHT_PROPERTIES) return false
+        if (property !in HEIGHT_PROPERTIES) return false
         val value = CssDeclarations.withoutComments(declaration).substringAfter(':', "").trim()
-        if (value.length > MAX_ZERO_LENGTH_CHARS || !ZERO_LENGTH.matches(value)) return false
-        if (properties.any { it in RATIO_PADDING_PROPERTIES }) return false
-        return element.hasText() || element.selectFirst(VISIBLE_MEDIA) != null
+        if (value.length > MAX_LENGTH_CHARS) return false
+        return when {
+            ZERO_LENGTH.matches(value) -> properties.none { it in RATIO_PADDING_PROPERTIES } &&
+                (element.hasText() || element.selectFirst(VISIBLE_MEDIA) != null)
+
+            FIXED_LENGTH.matches(value) -> element.normalName() !in MEDIA_TAGS && element.hasText() &&
+                element.selectFirst(OUT_OF_FLOW) == null
+
+            else -> false
+        }
     }
 
     private fun isVisualMarkup(element: Element): Boolean {
@@ -113,13 +125,20 @@ internal object HtmlPresentationNormalizer {
     // zero height and lets an overflow-clipping ancestor hide everything inside it.
     private val LAYOUT_CONTEXT_PROPERTIES = setOf("container", "container-type")
 
-    private val ZERO_HEIGHT_PROPERTIES = setOf("height", "max-height")
+    private val HEIGHT_PROPERTIES = setOf("height", "max-height")
     private val RATIO_PADDING_PROPERTIES = setOf("padding-top", "padding-bottom")
 
     // No overlapping zero runs: "0*\.?0+" backtracked polynomially over a long run of zeros.
     private val ZERO_LENGTH = Regex("""(?i)[+-]?(?:0+(?:\.0+)?|\.0+)(?:[a-z]+|%)?\s*(?:!important)?""")
-    private const val MAX_ZERO_LENGTH_CHARS = 64
+    private val FIXED_LENGTH = Regex("""(?i)(?:\d+(?:\.\d+)?|\.\d+)[a-z]+\s*(?:!important)?""")
+    private const val MAX_LENGTH_CHARS = 64
     private const val VISIBLE_MEDIA = "img, picture, video, iframe, svg, canvas"
+    private val MEDIA_TAGS = setOf(
+        "img", "picture", "video", "audio", "iframe", "svg", "canvas", "object", "embed", "textarea", "select",
+    )
+
+    // Absolutely positioned content takes no space, so the fixed height is all that sizes the box.
+    private const val OUT_OF_FLOW = "[style~=(?i)position\\s*:\\s*(absolute|fixed)]"
 
     private val READER_OWNED_PROPERTIES = setOf(
         "color",

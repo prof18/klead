@@ -163,8 +163,7 @@ class HtmlPresentationNormalizerTest {
     fun `keeps zero heights on empty spacers and intrinsic ratio embed wrappers`() {
         val document = Ksoup.parse(
             """<div id="spacer" style="height: 0; clear: both"></div>
-                <div id="ratio" style="height:0;padding-bottom:56.25%;position:relative"><iframe src="https://www.youtube.com/embed/x" style="position:absolute"></iframe></div>
-                <div id="sized" style="height: 0.5em">Text</div>""",
+                <div id="ratio" style="height:0;padding-bottom:56.25%;position:relative"><iframe src="https://www.youtube.com/embed/x" style="position:absolute"></iframe></div>""",
         )
 
         HtmlPresentationNormalizer.normalize(document.body())
@@ -174,7 +173,35 @@ class HtmlPresentationNormalizerTest {
             "height:0;padding-bottom:56.25%;position:relative",
             document.getElementById("ratio")!!.attr("style"),
         )
-        assertEquals("height: 0.5em", document.getElementById("sized")!!.attr("style"))
+    }
+
+    @Test
+    fun `removes fixed heights from text blocks so reflowed content cannot overflow onto what follows`() {
+        val document = Ksoup.parse(
+            """<p id="cover" style="height: 200px; display: block;"><img class="alignleft" width="150" src="cover.jpg"><br>Genres: Action<br>Repack Size: 59.7 GB</p>
+                <div id="sized" style="height: 0.5em">Text</div>
+                <div id="clipped" style="max-height: 12rem !important; overflow: hidden">Long text</div>
+                <div id="spacer" style="height: 40px"></div>
+                <div id="ratio" style="height: 300px; padding-bottom: 56.25%"><iframe src="https://www.youtube.com/embed/x"></iframe></div>
+                <div id="relative" style="height: 100%">Text</div>
+                <p id="padded" style="HEIGHT: 200PX; padding-bottom: 10px">Cover and details</p>
+                <div id="hero" style="position: relative; height: 300px"><img src="a.jpg" style="position:absolute; top: 0"><h2 style="position: absolute; bottom: 0">Title</h2></div>
+                <canvas id="chart" style="height: 300px">Chart</canvas>
+                <div id="auto" style="height: auto; max-height: none">Text</div>""",
+        )
+
+        HtmlPresentationNormalizer.normalize(document.body())
+
+        assertEquals("display: block", document.getElementById("cover")!!.attr("style"))
+        assertFalse(document.getElementById("sized")!!.hasAttr("style"))
+        assertEquals("overflow: hidden", document.getElementById("clipped")!!.attr("style"))
+        assertEquals("height: 40px", document.getElementById("spacer")!!.attr("style"))
+        assertEquals("height: 300px; padding-bottom: 56.25%", document.getElementById("ratio")!!.attr("style"))
+        assertEquals("height: 100%", document.getElementById("relative")!!.attr("style"))
+        assertEquals("padding-bottom: 10px", document.getElementById("padded")!!.attr("style"))
+        assertEquals("position: relative; height: 300px", document.getElementById("hero")!!.attr("style"))
+        assertEquals("height: 300px", document.getElementById("chart")!!.attr("style"))
+        assertEquals("height: auto; max-height: none", document.getElementById("auto")!!.attr("style"))
     }
 
     @Test
