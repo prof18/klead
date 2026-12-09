@@ -53,8 +53,9 @@ The result also exposes page metadata through `result.metadata`:
 - `language` is nullable. It contains the page's declared language in normalized form
   (for example, `it` or `it-IT`) when the source provides an unambiguous, valid
   declaration.
-- `fromSiteProfile` is true when a site extractor chose the content instead of generic
-  content detection. A short result with this flag set is the page's real content.
+- `fromSiteProfile` is true when a site extractor chose the content, or when generic
+  content detection returned short text that contains the page's full schema.org `articleBody`.
+  A short result with this flag set is the page's real content.
 
 To request both Markdown and cleaned HTML, list both outputs:
 

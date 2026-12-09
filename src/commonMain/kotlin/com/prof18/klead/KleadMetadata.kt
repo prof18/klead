@@ -8,6 +8,9 @@ data class KleadMetadata(
     val author: String?,
     val site: String?,
     val language: String? = null,
-    /** True when a site extractor chose the content instead of generic content detection. */
+    /**
+     * True when the content is known to be the complete story, so a short result is not page chrome:
+     * a site extractor chose it, or a short generic result contains the page's full schema.org `articleBody`.
+     */
     val fromSiteProfile: Boolean = false,
 )

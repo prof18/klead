@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `KleadMetadata.fromSiteProfile` is also true when generic extraction returns short text that contains the page's full schema.org `articleBody`. Short news flashes, such as ynet's, now count as complete content on sites without a profile.
+
 ## 1.0.2 — 2026-11-20
 
 - Fixed exceptions from `parseHtml` on a few small malformed pages, and parses that could take seconds to hours on hostile markup: long CSS values, nested links, crafted Reddit comment ids, many comments, cells, footnotes, images, tables, line breaks or sibling elements. Long-running loops now check for cancellation, so a cancelled parse stops promptly.

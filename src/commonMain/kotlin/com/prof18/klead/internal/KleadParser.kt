@@ -19,6 +19,7 @@ import com.prof18.klead.internal.content.textOutsideHeadings
 import com.prof18.klead.internal.dom.cloneDocument
 import com.prof18.klead.internal.dom.cloneElement
 import com.prof18.klead.internal.dom.limitDepth
+import com.prof18.klead.internal.dom.normalizeSpace
 import com.prof18.klead.internal.dom.parseKleadUri
 import com.prof18.klead.internal.extractors.DefaultExtractors
 import com.prof18.klead.internal.extractors.DomExtractor
@@ -318,6 +319,9 @@ internal object KleadParser {
         val wordCount = timings.measure("$timingPrefix.wordCount") {
             countBodyWords(content)
         }
+        val fromSiteProfile = extractorResult?.contentHtml != null ||
+            detected.debug.extractorContentSelector != null ||
+            timings.measure("$timingPrefix.schemaBodyMatch") { content.containsSchemaBody(schemaOrg) }
 
         return ParsedResult(
             wordCount = wordCount,
@@ -333,8 +337,7 @@ internal object KleadParser {
                     image = metadata.image,
                     author = metadata.author,
                     site = metadata.site,
-                    fromSiteProfile = extractorResult?.contentHtml != null ||
-                        detected.debug.extractorContentSelector != null,
+                    fromSiteProfile = fromSiteProfile,
                 ),
                 debug = buildDebug(
                     options,
@@ -389,6 +392,15 @@ internal object KleadParser {
 
     private fun SchemaOrgResult.contentText(): String? = firstString("articleBody")
         ?: firstString("text")
+
+    // The page's own structured data vouches for the whole body, so a short result is the complete story.
+    // Only short bodies are checked: long results need no vouching, and the bounds keep the search cheap.
+    private fun Element.containsSchemaBody(schemaOrg: SchemaOrgResult): Boolean {
+        val schemaBody = schemaOrg.firstString("articleBody")?.normalizeSpace()
+            ?.takeIf { it.length in SCHEMA_BODY_MIN_LENGTH..SCHEMA_BODY_MAX_LENGTH } ?: return false
+        val text = text().normalizeSpace()
+        return text.length in schemaBody.length..schemaBody.length * 2 && text.contains(schemaBody)
+    }
 
     private fun buildDebug(
         options: KleadOptions,
@@ -451,5 +463,7 @@ internal object KleadParser {
     // Words outside headings, read without copying or changing the content (see textOutsideHeadings).
     private fun countBodyWords(content: Element): Int = content.textOutsideHeadings().joinedWordCount()
 
+    private const val SCHEMA_BODY_MIN_LENGTH = 40
+    private const val SCHEMA_BODY_MAX_LENGTH = 2_000
     private const val KILL_THE_NEWSLETTER_HOST = "kill-the-newsletter.com"
 }
