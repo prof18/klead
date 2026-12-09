@@ -285,6 +285,7 @@ internal object RemovalPipeline {
             if (element.isNestedListContent()) continue
             if (element.isHeadedOutboundLinkList(links)) continue
             if (element.isProseIntroducedList()) continue
+            if (isDownloadLinkBlock(links)) continue
             val text = scan.text
             val linkText = links.sumOf { it.text().length }
             val linkDensity = if (text.isBlank()) 0.0 else linkText.toDouble() / text.length
@@ -789,7 +790,6 @@ private fun Element.isListIntroParagraph(): Boolean {
         !RECOMMENDATION_HEADING_PATTERN.containsMatchIn(text)
 }
 
-private val DOCUMENT_FILE_EXTENSIONS = listOf(".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".odt")
 private val OUTBOUND_LIST_HEADING_TAGS = setOf("h2", "h3", "h4", "h5", "h6")
 private val ABSOLUTE_LINK_HOST = Regex("""^https?://([^/:?#]+)""", RegexOption.IGNORE_CASE)
 private const val MIN_OUTBOUND_LINK_WORDS = 3

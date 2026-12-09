@@ -306,7 +306,7 @@ internal fun isGenericTrailingRecirculationLinkCluster(scan: BlockScan): Boolean
     if (text.isBlank() || text.length > RECIRCULATION_CLUSTER_MAX_LENGTH) return false
 
     val links = scan.hrefLinks
-    if (links.size < RECIRCULATION_CLUSTER_MIN_LINKS) return false
+    if (links.size < RECIRCULATION_CLUSTER_MIN_LINKS || isDownloadLinkBlock(links)) return false
 
     val linkTextLength = links.sumOf { it.text().trim().length }
     val linkDensity = linkTextLength.toDouble() / text.length

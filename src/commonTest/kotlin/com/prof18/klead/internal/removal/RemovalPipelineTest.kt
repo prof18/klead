@@ -473,6 +473,38 @@ class RemovalPipelineTest {
     }
 
     @Test
+    fun `download link lists are kept while an ordinary link-heavy list is still removed`() {
+        val document = Ksoup.parse(
+            """
+            <article>
+              <p>Body paragraph with enough words to clearly be the article content and remain present here.</p>
+              <ul>
+                <li><a href="https://index.example.org/item/1">Index</a> | [<a href="magnet:?xt=urn:btih:0000">magnet</a>]</li>
+                <li><a href="https://forum.example.net/topic/1">Forum</a></li>
+              </ul>
+              <div class="parts">
+                <a href="https://files.example.com/a1/Example_Archive.part01.rar">Example_Archive.part01.rar</a><br>
+                <a href="https://files.example.com/a2/Example_Archive.part02.rar">Example_Archive.part02.rar</a><br>
+                <a href="https://other.example.com/b3#Example_Archive.part03.rar">Example_Archive.part03.rar</a><br>
+              </div>
+              <div class="site-links">
+                <a href="/news">News</a> <a href="/reviews">Reviews</a> <a href="/about">About us</a>
+              </div>
+              <p>Closing paragraph with enough words to clearly be the article content and remain here.</p>
+            </article>
+            """.trimIndent(),
+        )
+        val article = document.selectFirst("article") ?: error("missing article")
+
+        RemovalPipeline.apply(article, mutableListOf())
+
+        assertNotNull(article.selectFirst("""a[href^="magnet:"]"""))
+        assertTrue(article.text().contains("Forum"))
+        assertEquals(3, article.select("div.parts a").size)
+        assertTrue(article.select("div.site-links").isEmpty())
+    }
+
+    @Test
     fun `delimiter-less anchor id is kept even when it contains a clutter token`() {
         val document = Ksoup.parse(
             """

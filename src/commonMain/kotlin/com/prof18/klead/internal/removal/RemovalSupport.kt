@@ -22,6 +22,27 @@ private fun Element.hasCalloutProtectionHint(): Boolean {
     return "callout" in hints || "admonition" in hints
 }
 
+// A post's download section: a mirror list offering a magnet link, or a list of file links
+// (often split archive parts, named in the path, the fragment or the link text). Navigation and
+// share lists never link to files, so these stay even though they are all links.
+internal fun isDownloadLinkBlock(links: List<Element>): Boolean =
+    links.any { it.attr("href").startsWith("magnet:", ignoreCase = true) } ||
+        (links.isNotEmpty() && links.all { it.linksToDownloadFile() })
+
+private fun Element.linksToDownloadFile(): Boolean {
+    val href = attr("href").lowercase()
+    val path = href.substringBefore('#').substringBefore('?')
+    val fragment = href.substringAfter('#', "")
+    val label = text().trim().lowercase()
+    return sequenceOf(path, fragment, label).any { candidate ->
+        DOWNLOAD_FILE_EXTENSIONS.any { candidate.endsWith(it) }
+    }
+}
+
+internal val DOCUMENT_FILE_EXTENSIONS = listOf(".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".odt")
+private val DOWNLOAD_FILE_EXTENSIONS = DOCUMENT_FILE_EXTENSIONS +
+    listOf(".zip", ".rar", ".7z", ".tar", ".gz", ".iso", ".exe", ".msi", ".dmg", ".apk", ".bin", ".torrent")
+
 internal fun Element.isNestedListContent(): Boolean =
     normalName() in setOf("ul", "ol") && parent()?.normalName() == "li"
 
