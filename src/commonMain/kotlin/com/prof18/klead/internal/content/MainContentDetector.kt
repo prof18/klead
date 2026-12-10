@@ -57,6 +57,13 @@ internal object MainContentDetector {
         val scoreOf: (Element) -> ContentScore = { element ->
             scoreCache.getOrPut(element) { ContentScorer.scoreElement(element) }
         }
+        // Siblings share ancestors, so each element's itemtype is classified once per detection.
+        val commentSectionCache = mutableMapOf<Element, Boolean>()
+        val inCommentSection: (Element) -> Boolean = { element ->
+            (sequenceOf(element) + element.parents().asSequence()).any { ancestor ->
+                commentSectionCache.getOrPut(ancestor) { ancestor.isCommentSection() }
+            }
+        }
 
         extractorContentSelector?.takeIf { it.isNotBlank() }?.let { selector ->
             document.selectFirstSafe(selector)?.let { element ->
@@ -88,17 +95,24 @@ internal object MainContentDetector {
                 )
             }
         }.distinctByIdentity().withoutReplyArticles()
+        // Comments are never the content, but structural checks (uniqueness, empty landmarks) still see every
+        // candidate, so setting a thread aside cannot narrow a page differently from one without that markup.
+        val contentCandidates = candidates.filterNot { inCommentSection(it.element) }
 
-        if (candidates.isEmpty()) {
+        if (contentCandidates.isEmpty()) {
             val body = document.body()
             return detected(body, "body", emptyList())
         }
 
-        val sorted = candidates.sortedByDescending { it.score }
+        val sorted = contentCandidates.sortedByDescending { it.score }
         var selected = refineListingParent(sorted.first(), sorted, scoreOf)
-        refineBroadContainerToDirectArticle(selected, sorted, scoreOf)?.let { selected = it }
-        refineBroadContainerToFocusedDescendant(selected, sorted, scoreOf)?.let { selected = it }
-        refineBroadContainerToNestedArticle(selected, sorted, scoreOf)?.let { selected = it }
+        refineBroadContainerToDirectArticle(selected, sorted, scoreOf, inCommentSection)?.let { selected = it }
+        refineBroadContainerToFocusedDescendant(selected, candidates, scoreOf)
+            ?.takeUnless { inCommentSection(it.element) }
+            ?.let { selected = it }
+        refineBroadContainerToNestedArticle(selected, candidates, scoreOf)
+            ?.takeUnless { inCommentSection(it.element) }
+            ?.let { selected = it }
         if (selected.element.tagName() == "body") {
             refineBodyToFocusedCandidate(selected, sorted, scoreOf)?.let { refined ->
                 // A body that falls back to <main> narrows to its lone article when the article's
@@ -107,7 +121,7 @@ internal object MainContentDetector {
                 // article keeps the whole <main>.
                 selected = refined
                     .takeIf { it.element.hasOnlyWidgetSiblingsOfLoneArticle() || it.element.hasCommentArticleChild() }
-                    ?.let { refineBroadContainerToDirectArticle(it, sorted, scoreOf) }
+                    ?.let { refineBroadContainerToDirectArticle(it, sorted, scoreOf, inCommentSection) }
                     ?: refined
             }
         }
@@ -124,7 +138,7 @@ internal object MainContentDetector {
         if (selected.element.tagName() == "body") {
             refineWithSchemaText(document, schemaText, scoreOf)?.let { selected = it }
         }
-        if (selected.element.tagName() == "body" && hasOnlyNearlyEmptyMainLandmarks(sorted, scoreOf)) {
+        if (selected.element.tagName() == "body" && hasOnlyNearlyEmptyMainLandmarks(candidates, scoreOf)) {
             // The page declares where its main content lives and that landmark holds almost no text (a video or
             // gallery page). Falling back to the body would return navigation, header and footer as the article.
             return detected(document.createElement("div"), NO_CONTENT_SELECTOR, sorted)
@@ -215,15 +229,14 @@ internal object MainContentDetector {
         selected: Candidate,
         candidates: List<Candidate>,
         scoreOf: (Element) -> ContentScore,
+        inCommentSection: (Element) -> Boolean,
     ): Candidate? {
         if (selected.selector !in BROAD_CONTAINER_SELECTORS) return null
         val articles = selected.element.children().filter { it.isArticleElement() }
         val (commentArticles, postArticles) = articles.partition { it.isCommentArticle() }
         // Only set comments aside next to a post: a lone article an opinion section marks "comment" is still the post.
         val directArticles = postArticles.ifEmpty { articles }
-        if (directArticles.size != 1) return null
-
-        val article = directArticles.single()
+        val article = directArticles.singleOrNull()?.takeUnless(inCommentSection) ?: return null
         val selectedScore = scoreOf(selected.element)
         val articleScore = scoreOf(article)
         // Setting replies aside must not also drop content the author placed around the post in the same container.
@@ -421,6 +434,11 @@ internal object MainContentDetector {
         }
     }
 
+    // A thread the page marks up as schema.org UserComments or Comment is reader discussion even when it also claims a
+    // landmark role (Tom's Hardware Italia puts role="main" on its comment section), so it is never the content.
+    private fun Element.isCommentSection(): Boolean =
+        attr("itemtype").split(WHITESPACE).any { COMMENT_SECTION_ITEMTYPE_PATTERN.matches(it) }
+
     private fun detectTableLayout(body: Element, scoreOf: (Element) -> ContentScore): Candidate? {
         val bodyWords = scoreOf(body).wordCount
         if (bodyWords < 15) return null
@@ -586,6 +604,9 @@ internal object MainContentDetector {
     )
 
     private val COMMENT_ID_PATTERN = Regex("""(?:div-)?comment-\d+""")
+    private val WHITESPACE = Regex("""\s+""")
+    private val COMMENT_SECTION_ITEMTYPE_PATTERN =
+        Regex("""https?://schema\.org/(?:UserComments|Comment)""", RegexOption.IGNORE_CASE)
     private const val COMPANION_MIN_WORDS = 25
     private const val BROAD_REFINEMENT_MIN_SCORE_RATIO = 0.45
     private const val BROAD_REFINEMENT_MIN_WORD_RATIO = 0.35

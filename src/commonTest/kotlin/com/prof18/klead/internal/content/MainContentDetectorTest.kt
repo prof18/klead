@@ -191,6 +191,24 @@ class MainContentDetectorTest {
     }
 
     @Test
+    fun `a comment landmark beside a video-only main still counts as landmark text`() {
+        val comment = "A reader reply about the clip and the story shown below it. ".repeat(5)
+        val story = "The story under the clip carries the reporting readers want. ".repeat(12)
+        val document = Ksoup.parse(
+            """
+            <main><video src="/clip.mp4"></video><p>Short caption</p></main>
+            <div class="story"><p>$story</p></div>
+            <div itemscope itemtype="https://schema.org/UserComments" role="main"><p>$comment</p></div>
+            """.trimIndent(),
+        )
+
+        val detected = MainContentDetector.detect(document)
+
+        assertTrue(detected.selectedSelector != "main:empty")
+        assertTrue("reporting readers want" in detected.element.text())
+    }
+
+    @Test
     fun `body fallback without a main landmark still returns the body`() {
         val document = Ksoup.parse(
             """
@@ -987,6 +1005,117 @@ class MainContentDetectorTest {
 
         assertEquals("article-block", detected.element.id())
         assertEquals("schema-text", detected.selectedSelector)
+    }
+
+    @Test
+    fun `a comment section that claims the main landmark is never selected`() {
+        val comment = "A reader reply arguing about the story at some length in the thread. ".repeat(8)
+        val document = Ksoup.parse(
+            """
+            <div class="sidebar"><p>${"Latest headlines from the rest of the site. ".repeat(12)}</p></div>
+            <div class="related"><p>${"Related coverage the editors picked for this story. ".repeat(12)}</p></div>
+            <div class="newsletter"><p>${"Sign up for the daily briefing in your inbox. ".repeat(12)}</p></div>
+            <article id="story"><p>$STORY</p></article>
+            <div itemscope itemtype="https://schema.org/UserComments" role="main" aria-label="Comments">
+              <article class="xf-comment" itemscope itemtype="https://schema.org/Comment"><p>$comment</p></article>
+              <article class="xf-comment" itemscope itemtype="https://schema.org/Comment"><p>$comment</p></article>
+              <article class="xf-comment" itemscope itemtype="https://schema.org/Comment"><p>$comment</p></article>
+            </div>
+            """.trimIndent(),
+        )
+
+        val detected = MainContentDetector.detect(document, schemaText = STORY)
+
+        assertTrue("reader reply" !in detected.element.text())
+        assertTrue("reporting the reader came for" in detected.element.text())
+    }
+
+    @Test
+    fun `a main landmark keeps the post when schema org replies sit inside it`() {
+        val document = Ksoup.parse(
+            """
+            <div class="sidebar"><p>${"Latest headlines from the rest of the site. ".repeat(4)}</p></div>
+            <main id="content">
+              <p>$STORY</p>
+              <div itemscope itemtype="https://schema.org/UserComments">
+                <div itemscope itemtype="https://schema.org/Comment"><p>A short reader reply.</p></div>
+              </div>
+            </main>
+            """.trimIndent(),
+        )
+
+        assertEquals("content", MainContentDetector.detect(document).element.id())
+    }
+
+    @Test
+    fun `a long schema org reply is never chosen over the story beside it`() {
+        val reply = "A reader reply arguing about the story at some length in the thread. ".repeat(20)
+        val document = Ksoup.parse(
+            """
+            <main id="content">
+              <p>$STORY</p>
+              <article itemscope itemtype="https://schema.org/Comment"><p>$reply</p></article>
+            </main>
+            """.trimIndent(),
+        )
+
+        val detected = MainContentDetector.detect(document)
+
+        assertTrue("reporting the reader came for" in detected.element.text())
+    }
+
+    @Test
+    fun `a comment section is recognized among several microdata types`() {
+        val comment = "A reader reply arguing about the story at some length in the thread. ".repeat(8)
+        val document = Ksoup.parse(
+            """
+            <div class="sidebar"><p>${"Latest headlines from the rest of the site. ".repeat(12)}</p></div>
+            <div class="related"><p>${"Related coverage the editors picked for this story. ".repeat(12)}</p></div>
+            <div class="newsletter"><p>${"Sign up for the daily briefing in your inbox. ".repeat(12)}</p></div>
+            <article id="story"><p>$STORY</p></article>
+            <div itemscope itemtype="https://schema.org/UserComments https://schema.org/CreativeWork" role="main">
+              <article><p>$comment</p></article>
+              <article><p>$comment</p></article>
+              <article><p>$comment</p></article>
+            </div>
+            """.trimIndent(),
+        )
+
+        val detected = MainContentDetector.detect(document, schemaText = STORY)
+
+        assertTrue("reader reply" !in detected.element.text())
+    }
+
+    @Test
+    fun `a short schema org reply does not make main drop the lead beside the story`() {
+        val document = Ksoup.parse(
+            """
+            <main id="content">
+              <p>A short lead introduces the story below.</p>
+              <article id="story"><p>$STORY</p></article>
+              <article itemscope itemtype="https://schema.org/Comment"><p>Great piece, thanks.</p></article>
+            </main>
+            """.trimIndent(),
+        )
+
+        assertTrue("A short lead" in MainContentDetector.detect(document).element.text())
+    }
+
+    @Test
+    fun `a nested schema org reply does not make main narrow to the story and drop the lead`() {
+        val reply = "A reader reply arguing about the story at some length in the thread. ".repeat(6)
+        val document = Ksoup.parse(
+            """
+            <main id="content">
+              <header><nav><a href="/">Home</a><a href="/news">News</a></nav></header>
+              <p>A short lead introduces the story below.</p>
+              <div><article id="story"><p>$STORY</p></article></div>
+              <div><article itemscope itemtype="https://schema.org/Comment"><p>$reply</p></article></div>
+            </main>
+            """.trimIndent(),
+        )
+
+        assertTrue("A short lead" in MainContentDetector.detect(document).element.text())
     }
 
     private companion object {

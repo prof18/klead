@@ -114,6 +114,14 @@ class LinearGrowthTest {
     }
 
     @Test
+    fun `many articles under a long itemtype scale linearly`() = assertScalesLinearly(1_000) { n ->
+        page(
+            "<div itemscope itemtype=\"https://schema.org/WebPage" + " ".repeat(n * 100) + "\">" +
+                "<article><p>Short entry.</p></article>".repeat(n) + "<p>$LEAD_TEXT</p></div>",
+        )
+    }
+
+    @Test
     fun `many empty articles scale linearly`() = assertScalesLinearly(2_500) { n ->
         page("<article></article>".repeat(n))
     }
