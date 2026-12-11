@@ -17,6 +17,7 @@ import com.prof18.klead.internal.extractors.site.BBCProfile
 import com.prof18.klead.internal.extractors.site.BeehiivProfile
 import com.prof18.klead.internal.extractors.site.BloggerProfile
 import com.prof18.klead.internal.extractors.site.BlueskyProfile
+import com.prof18.klead.internal.extractors.site.BntNewsProfile
 import com.prof18.klead.internal.extractors.site.BrendanGreggProfile
 import com.prof18.klead.internal.extractors.site.BusinessInsiderProfile
 import com.prof18.klead.internal.extractors.site.BuzzFeedProfile
@@ -206,6 +207,7 @@ internal object DefaultExtractors {
         BusinessInsiderProfile,
         MashableProfile,
         BBCProfile,
+        BntNewsProfile,
         AbcNewsProfile,
         NprProfile,
         NuNlProfile,
