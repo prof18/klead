@@ -119,6 +119,7 @@ import com.prof18.klead.internal.extractors.site.TimesOfIndiaProfile
 import com.prof18.klead.internal.extractors.site.TomshwProfile
 import com.prof18.klead.internal.extractors.site.TrtHaberProfile
 import com.prof18.klead.internal.extractors.site.TunjidProfile
+import com.prof18.klead.internal.extractors.site.UltimateGuitarProfile
 import com.prof18.klead.internal.extractors.site.ValnetProfile
 import com.prof18.klead.internal.extractors.site.VarietyProfile
 import com.prof18.klead.internal.extractors.site.VoxProfile
@@ -208,6 +209,7 @@ internal object DefaultExtractors {
         MashableProfile,
         BBCProfile,
         BntNewsProfile,
+        UltimateGuitarProfile,
         AbcNewsProfile,
         NprProfile,
         NuNlProfile,
