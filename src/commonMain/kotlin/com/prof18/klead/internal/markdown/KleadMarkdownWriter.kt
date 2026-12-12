@@ -452,6 +452,7 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
                     .joinToString(" ") { it.text().trim() }
             }.trim()
         }
+        renderRowHeaderTable(element)?.let { return it }
         val rows = element.select("tr").map { row -> row.select("th, td").map { renderInline(it).escapeTableCell() } }
         if (rows.isEmpty()) return element.text()
         // A markdown table's width is fixed by its separator row; parsers drop body
@@ -475,6 +476,30 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
             }
         }
     }
+
+    // A table with no header row whose rows each open with a <th> (a label/value metadata table) has no
+    // GFM form: GFM always styles the first row as the column header. Each row becomes a list item instead.
+    private fun renderRowHeaderTable(element: Element): String? {
+        if (element.selectFirst("thead") != null) return null
+        val rows = element.select("tr").map { it.select("th, td") }
+        val isRowHeaderTable = rows.isNotEmpty() && rows.all { cells ->
+            cells.size > 1 && cells[0].normalName() == "th" && cells.drop(1).all { it.normalName() == "td" }
+        }
+        if (!isRowHeaderTable) return null
+        return rows.mapNotNull { cells ->
+            val label = renderInline(cells[0]).toSingleLine()
+            val value = cells.drop(1).map { renderInline(it).toSingleLine() }.filter { it.isNotBlank() }
+                .joinToString(" · ")
+            when {
+                label.isBlank() && value.isBlank() -> null
+                label.isBlank() -> "- $value"
+                value.isBlank() -> "- **$label**"
+                else -> "- **$label**: $value"
+            }
+        }.joinToString("\n")
+    }
+
+    private fun String.toSingleLine(): String = lines().map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" ")
 
     private fun renderCallout(element: Element, listDepth: Int): String {
         // Page markup: keep only characters a callout type can hold, so "]" or a newline cannot end the marker.

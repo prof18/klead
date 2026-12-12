@@ -977,6 +977,45 @@ class KleadMarkdownWriterTest {
     }
 
     @Test
+    fun `row header tables without a header row render as label value items`() {
+        val markdown = render(
+            """
+            <article>
+              <table><tbody>
+                <tr><th scope="row">Published Date</th><td><time datetime="2026-08-22">Aug 22, 2026</time></td></tr>
+                <tr><th scope="row">Authors</th><td>Stella Sparkles</td></tr>
+                <tr><th scope="row">Word count</th><td>1210</td></tr>
+                <tr><th scope="row">Tags</th><td>Kotlin</td><td>Compose</td></tr>
+              </tbody></table>
+            </article>
+            """.trimIndent(),
+        )
+
+        assertEquals(
+            """
+            - **Published Date**: Aug 22, 2026
+            - **Authors**: Stella Sparkles
+            - **Word count**: 1210
+            - **Tags**: Kotlin · Compose
+            """.trimIndent() + "\n",
+            markdown,
+        )
+    }
+
+    @Test
+    fun `row header tables with a header row stay GFM tables`() {
+        val headerRow = render(
+            """<article><table><tr><th>Name</th><th>Score</th></tr><tr><th>Ada</th><td>9</td></tr></table></article>""",
+        )
+        assertEquals("| Name | Score |\n| --- | --- |\n| Ada | 9 |\n", headerRow)
+
+        val thead = render(
+            """<article><table><thead><tr><th>Name</th><td>Score</td></tr></thead><tbody><tr><th>Ada</th><td>9</td></tr></tbody></table></article>""",
+        )
+        assertEquals("| Name | Score |\n| --- | --- |\n| Ada | 9 |\n", thead)
+    }
+
+    @Test
     fun `table cells separate block children`() {
         val markdown = render(
             """

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Markdown output renders a table that has no header row and opens every row with a `<th>`, such as a label and value metadata table, as a `- **Label**: value` list. As a GFM table, its first row was shown as the column header.
 - `KleadMetadata.fromSiteProfile` is also true when generic extraction returns short text that contains the page's full schema.org `articleBody`. Short news flashes, such as ynet's, now count as complete content on sites without a profile.
 
 ## 1.0.2 — 2026-11-20
