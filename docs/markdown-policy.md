@@ -13,6 +13,7 @@ Output rules:
 - dangerous links rendered as text or skipped
 - simple rectangular tables emitted as GFM tables
 - complex tables emitted as readable text fallback
+- tables with no header row whose rows each open with a `th` emitted as `- **Label**: value` list items
 - callouts emitted as Markdown alert blockquotes
 - footnotes emitted as Markdown footnote definitions
 - image captions emitted as italic Markdown
