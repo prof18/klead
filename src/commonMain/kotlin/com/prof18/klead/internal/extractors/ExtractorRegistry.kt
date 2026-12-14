@@ -31,6 +31,7 @@ import com.prof18.klead.internal.extractors.site.DagelijkseStandaardProfile
 import com.prof18.klead.internal.extractors.site.DaringFireballProfile
 import com.prof18.klead.internal.extractors.site.DexertoProfile
 import com.prof18.klead.internal.extractors.site.DiyPhotographyProfile
+import com.prof18.klead.internal.extractors.site.DvadesetCetiriSataProfile
 import com.prof18.klead.internal.extractors.site.DwProfile
 import com.prof18.klead.internal.extractors.site.ElementorArchiveProfile
 import com.prof18.klead.internal.extractors.site.EntrepreneurProfile
@@ -285,6 +286,7 @@ internal object DefaultExtractors {
         IlFattoQuotidianoProfile,
         GeopopProfile,
         AlJazeeraProfile,
+        DvadesetCetiriSataProfile,
         AnsaProfile,
         IPhoneItaliaProfile,
         ISpazioProfile,
