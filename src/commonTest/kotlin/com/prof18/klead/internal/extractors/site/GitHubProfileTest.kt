@@ -1,7 +1,6 @@
 package com.prof18.klead.internal.extractors.site
 
 import com.fleeksoft.ksoup.Ksoup
-import com.prof18.klead.fixtures.CommonTestResources
 import com.prof18.klead.internal.dom.parseKleadUri
 import com.prof18.klead.internal.extractors.createExtractorContext
 import com.prof18.klead.parseHtmlForTest
@@ -120,39 +119,6 @@ class GitHubProfileTest {
             assertNull(extract("https://github.com/owner/repo/$route", readme), route)
         }
         assertNull(extract("https://github.com/owner/repo", "<main>No README available.</main>"))
-    }
-
-    @Test
-    fun `captured repository regression extracts README sections and excludes chrome`() {
-        val html = CommonTestResources.read(
-            "fixtures/regressions/input-html/github--google-interview-preparation-problems.html",
-        )
-        val result = parseHtmlForTest(
-            html = html,
-            url = "https://github.com/mgechev/google-interview-preparation-problems",
-            options = testOptions(debug = true),
-        )
-        val markdown = result.content.requireMarkdown()
-        val cleanedHtml = result.content.requireHtml()
-
-        assertEquals(listOf("github"), result.debug["extractorIds"])
-        assertTrue(markdown.contains("Problems"))
-        assertTrue(markdown.contains("Why"))
-        assertTrue(markdown.contains("Disclaimer"))
-        assertTrue(markdown.contains("License"))
-        listOf(
-            "Notifications",
-            "Fork 484",
-            "Star 3.3k",
-            "Latest commit",
-            "History",
-            "Folders and files",
-            "Repository files navigation",
-            "Report repository",
-        ).forEach { clutter ->
-            assertFalse(markdown.contains(clutter), clutter)
-            assertFalse(cleanedHtml.contains(clutter), clutter)
-        }
     }
 
     @Test

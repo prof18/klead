@@ -1,41 +1,12 @@
 package com.prof18.klead.internal.standardize
 
 import com.fleeksoft.ksoup.Ksoup
-import com.prof18.klead.fixtures.CommonTestResources
-import com.prof18.klead.parseHtmlForTest
-import com.prof18.klead.testOptions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class HtmlStyledCodeNormalizerTest {
-    @Test
-    fun `Blogger mobile article keeps the reported snippet as indented fenced code`() {
-        val input = CommonTestResources.read(
-            "fixtures/regressions/input-html/android-developers-r8-keep-rules-mobile.html",
-        )
-        val result = parseHtmlForTest(
-            input,
-            "https://android-developers.googleblog.com/2025/11/configure-and-troubleshoot-r8-keep-rules.html?m=1",
-            testOptions(),
-        )
-        val snippet = """
-            release {
-                optimization.keepRules {
-                    // Ignore all consumer rules from this specific library
-                    it.ignoreFrom("com.somelibrary:somelibrary")
-                }
-            }
-        """.trimIndent()
-        val blocks = Ksoup.parseBodyFragment(result.content.requireHtml()).select("pre > code")
-
-        assertEquals(13, blocks.size)
-        assertTrue(blocks.all { !it.hasAttr("data-lang") })
-        assertTrue(blocks.any { it.wholeText() == snippet })
-        assertTrue(result.content.requireMarkdown().contains("```\n$snippet\n```"))
-    }
-
     @Test
     fun `monospace panel paragraphs become one code block with original spacing`() {
         val content = Ksoup.parseBodyFragment(

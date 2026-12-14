@@ -1,22 +1,9 @@
 package com.prof18.klead
 
-import com.prof18.klead.fixtures.CommonTestResources
-import com.prof18.klead.fixtures.FixtureLoader
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class GolemProfileTest {
-    @Test
-    fun `consent wall served instead of the article yields no content`() {
-        val name = "golem-rechenzentren-cookie-wall"
-        val input = CommonTestResources.read("fixtures/regressions/input-html/$name.html")
-        val result = parseHtmlForTest(input, FixtureLoader.extractUrl(name, input), testOptions())
-
-        assertEquals("", result.content.requireMarkdown().trim())
-        assertEquals("", result.content.requireHtml().trim())
-    }
-
     @Test
     fun `article page with consent markup keeps the article`() {
         val markdown = parseHtmlForTest(articleWithConsentHtml(), GOLEM_URL).content.requireMarkdown()

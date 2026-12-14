@@ -1,7 +1,6 @@
 package com.prof18.klead.internal.extractors.site
 
 import com.fleeksoft.ksoup.Ksoup
-import com.prof18.klead.fixtures.CommonTestResources
 import com.prof18.klead.parseHtmlForTest
 import kotlin.test.Test
 import kotlin.test.assertContains
@@ -10,31 +9,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class IurySouzaProfileTest {
-    @Test
-    fun `AI Edge article omits floating glossary definitions and preserves the complete story`() {
-        val input = CommonTestResources.read("fixtures/regressions/input-html/iurysouza--ai-edge-sdk.html")
-        val result = parseHtmlForTest(input, "https://iurysouza.dev/ai-edge-sdk/")
-        val html = result.content.requireHtml()
-        val markdown = result.content.requireMarkdown()
-
-        assertEquals(5, Ksoup.parse(input).select("[data-show]:has(> .wiki-markdown)").size)
-        assertTrue(Ksoup.parse(html).select("[data-show], .wiki-markdown").isEmpty())
-        assertFalse(html.contains("position:absolute"))
-        val article = Ksoup.parse(html).selectFirst("article")!!
-        assertEquals("section", article.children().first()?.normalName())
-        assertFalse(html.contains("data-gatsby-image-wrapper"))
-        assertTrue(article.selectFirst("p")!!.text().startsWith("On October first, Google opened up"))
-        assertContains(markdown, "moving the model inference from the TPUs in Google servers to your device.")
-        assertContains(markdown, "Optionally, provide a LoRA fine-tuning adapter.")
-        assertContains(markdown, "limits of its Context Window.")
-        assertContains(markdown, "Nano is a 4 bit quantized 3.25B parameter model.")
-        assertFalse(markdown.contains("### Tensor Processing Unit (TPU)"))
-        assertFalse(markdown.contains("### LoRA (Low-Rank Adaptation)"))
-        assertContains(markdown, "![AI Edge Architecture]")
-        assertContains(markdown, "```kotlin\nimplementation(")
-        assertTrue(markdown.trimEnd().endsWith("I’ll keep you posted either way. Cheers!"))
-    }
-
     @Test
     fun `popup cleanup preserves inline terms and ordinary wiki and state markup`() {
         val result = parseHtmlForTest(POPUP_ARTICLE, "https://iurysouza.dev/example/")

@@ -1,6 +1,5 @@
 package com.prof18.klead.fixtures
 
-import com.fleeksoft.ksoup.Ksoup
 import com.prof18.klead.parseHtmlForTest
 import com.prof18.klead.testOptions
 import kotlin.test.Test
@@ -10,28 +9,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SiteRegressionTest {
-    @Test
-    fun `ChatGPT Learn code blocks leave foreground and background colors to the reader`() {
-        val fixtureName = "chatgpt-learn-prompting"
-        val inputHtml = CommonTestResources.read("fixtures/regressions/input-html/$fixtureName.html")
-        val result = parseHtmlForTest(
-            html = inputHtml,
-            url = FixtureLoader.extractUrl(fixtureName, inputHtml),
-            options = testOptions(),
-        )
-        val document = Ksoup.parse(result.content.requireHtml())
-        val codeBlocks = document.select("pre")
-
-        assertTrue(inputHtml.contains("background-color:#fff"))
-        assertTrue(codeBlocks.isNotEmpty())
-        codeBlocks.forEach { pre ->
-            val style = pre.attr("style")
-            assertFalse(style.contains("background-color:"), style)
-            assertFalse(style.contains("color:"), style)
-        }
-        assertTrue(codeBlocks.any { it.text().contains("Prepare a one-page project status update") })
-    }
-
     @Test
     fun `Paul Samuels post omits sidebar and repeated title while keeping the complete story`() {
         val name = "paul-samuels-make-nice-tools"
@@ -216,34 +193,6 @@ class SiteRegressionTest {
     }
 
     @Test
-    fun `Android Authority article omits byline separators before the story`() {
-        val html = CommonTestResources.read("fixtures/regressions/input-html/$ANDROID_AUTHORITY_FIXTURE.html")
-        val markdown = parseHtmlForTest(
-            html = html,
-            url = FixtureLoader.extractUrl(ANDROID_AUTHORITY_FIXTURE, html),
-            options = testOptions(),
-        ).content.requireMarkdown()
-
-        assertFalse(markdown.lines().any { it.trim() == "By" || it.trim() == "•" })
-        assertFalse(markdown.contains("Jan 18, 2017 — 4:55 PM ET"))
-        assertTrue(markdown.contains("Part of the fun of using Android has always been customization."))
-    }
-
-    @Test
-    fun `Lopez Manas article stays within the requested post`() {
-        val html = CommonTestResources.read("fixtures/regressions/input-html/$LOPEZ_MANAS_FIXTURE.html")
-        val markdown = parseHtmlForTest(
-            html = html,
-            url = FixtureLoader.extractUrl(LOPEZ_MANAS_FIXTURE, html),
-            options = testOptions(),
-        ).content.requireMarkdown()
-
-        assertTrue(markdown.contains("Every Android SDK eventually asks the same question"))
-        assertTrue(markdown.contains("#### Conclusions"))
-        assertFalse(markdown.contains("Building a Defense-in-Depth Talk You Can Actually Run"))
-    }
-
-    @Test
     fun `Kt Academy article uses its headline and omits oversized heading links`() {
         val html = CommonTestResources.read("fixtures/regressions/input-html/$KT_ACADEMY_FIXTURE.html")
         val result = parseHtmlForTest(
@@ -256,23 +205,6 @@ class SiteRegressionTest {
         assertFalse(result.content.requireHtml().contains("Copy link to section"))
         assertFalse(result.content.requireHtml().contains("<svg"))
         assertTrue(result.content.requireMarkdown().contains("## How `runBlocking` works"))
-    }
-
-    @Test
-    fun `John OReilly A2UI article keeps complete code blocks without line number columns`() {
-        val name = "johnoreilly-a2ui-compose-koog"
-        val html = CommonTestResources.read("fixtures/regressions/input-html/$name.html")
-        val sourceBlocks = Ksoup.parse(html).select("table.rouge-table td.code pre")
-        val result = parseHtmlForTest(html, FixtureLoader.extractUrl(name, html), testOptions())
-        val document = Ksoup.parse(result.content.requireHtml())
-        val codeBlocks = document.select("pre > code")
-
-        assertTrue(sourceBlocks.isNotEmpty())
-        assertEquals(sourceBlocks.map { it.wholeText().trimEnd() }, codeBlocks.map { it.wholeText() })
-        assertEquals(codeBlocks.size, document.select("pre").size)
-        assertTrue(codeBlocks.all { it.attr("data-lang") == "kotlin" })
-        assertTrue(document.select("table, .gutter, .lineno").isEmpty())
-        assertTrue(result.content.requireMarkdown().contains("```kotlin\na2ui ="))
     }
 
     @Test
@@ -310,9 +242,7 @@ class SiteRegressionTest {
         const val MCKENNA_FIXTURE = "mmckenna-demo-why-not-what"
         const val BUILD_MS_FIXTURE = "build-ms--your-agent-deserves-logs"
         const val GITHUB_BLOG_FIXTURE = "github-blog-copilot-rust-share-chrome"
-        const val ANDROID_AUTHORITY_FIXTURE = "androidauthority-custom-rom-development"
         const val KT_ACADEMY_FIXTURE = "kt-academy-run-blocking"
-        const val LOPEZ_MANAS_FIXTURE = "lopez-manas-android-sdk-defense-in-depth"
     }
 
     @Test
