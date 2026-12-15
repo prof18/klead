@@ -102,6 +102,7 @@ import com.prof18.klead.internal.extractors.site.ReutersProfile
 import com.prof18.klead.internal.extractors.site.RockstarGamesProfile
 import com.prof18.klead.internal.extractors.site.RollingStoneProfile
 import com.prof18.klead.internal.extractors.site.ScpWikiProfile
+import com.prof18.klead.internal.extractors.site.SecProfile
 import com.prof18.klead.internal.extractors.site.SimonWillisonProfile
 import com.prof18.klead.internal.extractors.site.SkyTg24Profile
 import com.prof18.klead.internal.extractors.site.SmartWorldProfile
@@ -262,6 +263,7 @@ internal object DefaultExtractors {
         ElementorArchiveProfile,
         FramerProfile,
         ScpWikiProfile,
+        SecProfile,
         SimonWillisonProfile,
         LucumrProfile,
         BrendanGreggProfile,
