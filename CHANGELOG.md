@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `KleadMetadata.fromSiteProfile` is also true when generic extraction returns short text that contains the page's full schema.org `articleBody`. Short news flashes, such as ynet's, now count as complete content on sites without a profile.
+- Bluesky posts keep their attached images, and posts with only images are extracted.
 
 ## 1.0.2 — 2026-11-20
 

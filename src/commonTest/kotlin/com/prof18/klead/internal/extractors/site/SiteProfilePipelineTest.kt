@@ -1928,6 +1928,79 @@ class SiteProfilePipelineTest {
     }
 
     @Test
+    fun `bluesky extractor keeps every attached image of a post without text`() {
+        val result = parseHtmlForTest(
+            html = """
+                <meta property="og:image" content="https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:a/avatar">
+                <script type="application/ld+json">
+                  {"@type": "WebPage", "mainEntity": {
+                    "@type": "DiscussionForumPosting",
+                    "image": [
+                      "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:a/first",
+                      "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:a/second"
+                    ],
+                    "comment": [{
+                      "@type": "Comment",
+                      "image": ["https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:b/reply"]
+                    }]
+                  }}
+                </script>
+                <div id="root"></div>
+                <noscript>
+                  <div id="bsky_post_summary">
+                    <h3>Post</h3>
+                    <p id="bsky_display_name">Test Account</p>
+                    <p id="bsky_handle">test.example</p>
+                    <p id="bsky_post_text"></p>
+                  </div>
+                </noscript>
+            """.trimIndent(),
+            url = "https://bsky.app/profile/test.example/post/abc123",
+            options = testOptions(),
+        )
+
+        val images = Regex("""!\[[^]]*]\(([^)]*)\)""").findAll(result.content.requireMarkdown())
+            .map { it.groupValues[1] }
+            .toList()
+        assertEquals(
+            listOf(
+                "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a/first",
+                "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a/second",
+            ),
+            images,
+        )
+    }
+
+    @Test
+    fun `bluesky extractor does not pass off a video poster as the whole post`() {
+        val result = parseHtmlForTest(
+            html = """
+                <script type="application/ld+json">
+                  {"@type": "WebPage", "mainEntity": {
+                    "@type": "DiscussionForumPosting",
+                    "image": ["https://video.bsky.app/watch/did/clip/thumbnail.jpg"],
+                    "video": {
+                      "@type": "VideoObject",
+                      "thumbnailUrl": "https://video.bsky.app/watch/did/clip/thumbnail.jpg"
+                    }
+                  }}
+                </script>
+                <div id="root"></div>
+                <noscript>
+                  <div id="bsky_post_summary">
+                    <p id="bsky_handle">test.example</p>
+                    <p id="bsky_post_text"></p>
+                  </div>
+                </noscript>
+            """.trimIndent(),
+            url = "https://bsky.app/profile/test.example/post/abc123",
+            options = testOptions(),
+        )
+
+        assertFalse(result.metadata.fromSiteProfile)
+    }
+
+    @Test
     fun `reddit extractor reads current reddit posts with full size media and comments`() {
         val result = parseHtmlForTest(
             html = """
