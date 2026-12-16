@@ -452,7 +452,10 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
                     .joinToString(" ") { it.text().trim() }
             }.trim()
         }
-        renderRowHeaderTable(element)?.let { return it }
+        return renderRowHeaderTable(element) ?: renderGfmTable(element)
+    }
+
+    private fun renderGfmTable(element: Element): String {
         val rows = element.select("tr").map { row -> row.select("th, td").map { renderInline(it).escapeTableCell() } }
         if (rows.isEmpty()) return element.text()
         // A markdown table's width is fixed by its separator row; parsers drop body
