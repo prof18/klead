@@ -127,6 +127,7 @@ import com.prof18.klead.internal.extractors.site.VarietyProfile
 import com.prof18.klead.internal.extractors.site.VoxProfile
 import com.prof18.klead.internal.extractors.site.WallStreetJournalExtractor
 import com.prof18.klead.internal.extractors.site.WikipediaExtractor
+import com.prof18.klead.internal.extractors.site.WixBlogProfile
 import com.prof18.klead.internal.extractors.site.WordPressFamilyProfile
 import com.prof18.klead.internal.extractors.site.XProfile
 import kotlinx.coroutines.CancellationException
@@ -262,6 +263,7 @@ internal object DefaultExtractors {
         SportskeedaProfile,
         ElementorArchiveProfile,
         FramerProfile,
+        WixBlogProfile,
         ScpWikiProfile,
         SecProfile,
         SimonWillisonProfile,

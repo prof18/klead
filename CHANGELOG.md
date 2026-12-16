@@ -4,6 +4,7 @@
 
 - `KleadMetadata.fromSiteProfile` is also true when generic extraction returns short text that contains the page's full schema.org `articleBody`. Short news flashes, such as ynet's, now count as complete content on sites without a profile.
 - Bluesky posts keep their attached images, and posts with only images are extracted.
+- Wix Blog posts show full-size images instead of blurred placeholders and Giphy GIFs instead of a dead video, keep line breaks inside paragraphs and quotes, and no longer start with the author, dates and reading time.
 
 ## 1.0.2 — 2026-11-20
 
