@@ -15,6 +15,10 @@ Output rules:
 - complex tables emitted as readable text fallback
 - tables with no header row whose rows each open with a `th` emitted as `- **Label**: value` list items
 - callouts emitted as Markdown alert blockquotes
+- `<details>` emitted as literal `<details>` and `<summary>` tags on their own lines around a
+  Markdown body. The `open` attribute is kept and the summary is HTML-escaped plain text. Blocks
+  inside list items and table cells, with an image in the summary, or without a body are emitted as
+  plain content
 - footnotes emitted as Markdown footnote definitions
 - image captions emitted as italic Markdown
 - footnote punctuation and spacing follow Klead's deterministic formatting rules

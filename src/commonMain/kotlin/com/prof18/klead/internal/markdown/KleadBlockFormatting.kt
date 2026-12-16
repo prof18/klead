@@ -25,6 +25,16 @@ internal fun blockquote(markdown: String): String {
     }.joinToString("\n")
 }
 
+// The blank lines around the body end the HTML block, so CommonMark parses the body as Markdown.
+internal fun detailsBlock(summary: String, body: String, open: Boolean): String = buildString {
+    append(if (open) "<details open>\n" else "<details>\n")
+    if (summary.isNotBlank()) {
+        val escaped = summary.trim().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        append("<summary>$escaped</summary>\n")
+    }
+    append("\n$body\n\n</details>")
+}
+
 // Whether the nearest non-blank line before or after each line is a "---" rule, in two linear passes:
 // searching outwards from every blank line made long quotes quadratic.
 private fun List<String>.horizontalRuleSeparators(): BooleanArray {

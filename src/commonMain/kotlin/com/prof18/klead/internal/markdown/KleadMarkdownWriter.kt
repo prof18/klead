@@ -152,6 +152,8 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
 
             "blockquote" -> blockquote(renderChildBlocks(element, listDepth))
 
+            "details" -> renderDetails(element, listDepth)
+
             "ul" -> renderList(element, ordered = false, listDepth = listDepth)
 
             "ol" -> renderList(element, ordered = true, listDepth = listDepth)
@@ -176,6 +178,15 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
 
             else -> renderChildBlocks(element, listDepth).ifBlank { renderInline(element).trimInlineBlock() }
         }
+    }
+
+    private fun renderDetails(element: Element, listDepth: Int): String {
+        val summary = element.children().firstOrNull { it.normalName() == "summary" }
+        // Markdown is not parsed inside <summary>, so an image there would be lost.
+        if (summary?.selectFirst("img") != null) return renderChildBlocks(element, listDepth)
+        val body = renderBlocks(element.childNodes().filter { it !== summary }, listDepth)
+        if (body.isBlank()) return renderChildBlocks(element, listDepth)
+        return detailsBlock(summary = summary?.text().orEmpty(), body = body, open = element.hasAttr("open"))
     }
 
     private fun renderPreformattedBlock(element: Element): String =
