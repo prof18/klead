@@ -29,7 +29,9 @@ internal fun blockquote(markdown: String): String {
 internal fun detailsBlock(summary: String, body: String, open: Boolean): String = buildString {
     append(if (open) "<details open>\n" else "<details>\n")
     if (summary.isNotBlank()) {
-        val escaped = summary.trim().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        // The summary has to stay on one line, and <pre> text keeps its line breaks.
+        val escaped = summary.lines().map(String::trim).filter(String::isNotEmpty).joinToString(" ")
+            .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         append("<summary>$escaped</summary>\n")
     }
     append("\n$body\n\n</details>")

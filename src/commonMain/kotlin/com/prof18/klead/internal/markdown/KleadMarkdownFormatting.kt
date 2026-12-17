@@ -134,11 +134,16 @@ internal fun String.normalizedImageFamily(): String = substringBefore('?')
     .replace(imageDimensionSuffixPattern, "")
     .replace(imageFileExtensionPattern, "")
 
-internal fun codeSpan(text: String): String {
+internal fun codeSpan(content: String): String {
+    // A details tag on a line of its own would open or close a block. CommonMark shows the break as a space anyway.
+    val text = if (content.hasDetailsTagLine()) content.lines().joinToString(" ") else content
     val maxTicks = backtickRunPattern.findAll(text).maxOfOrNull { it.value.length } ?: 0
     val ticks = "`".repeat(maxTicks + 1)
     return if ("`" in text) "$ticks $text $ticks" else "$ticks$text$ticks"
 }
+
+private fun String.hasDetailsTagLine(): Boolean = "details" in this &&
+    lineSequence().drop(1).map(String::trimStart).any { it.startsWith("<details") || it.startsWith("</details") }
 
 internal fun renderCodeSpanContent(element: Element): String = element.childNodes().joinToString("") { node ->
     when (node) {
@@ -207,7 +212,7 @@ private const val INLINE_ESCAPED_CHARACTERS = "\\`*_[]"
 // following content. Only "<" directly followed by an (optional "/") tag name and
 // then whitespace, "/", or ">" is escaped \u2014 autolinks like <a@b.com> or <https://x>
 // have "@"/":" after the name and "a < b" has a space, so both are left intact.
-private fun String.escapeTagLikeOpeners(): String = tagLikeOpenerPattern.replace(this) { "\\<" }
+internal fun String.escapeTagLikeOpeners(): String = tagLikeOpenerPattern.replace(this) { "\\<" }
 
 private val tagLikeOpenerPattern = Regex("""<(?=/?[A-Za-z][A-Za-z0-9-]*(?:\s|/?>))""")
 

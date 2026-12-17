@@ -73,11 +73,56 @@ class MarkdownDetailsTest {
     }
 
     @Test
-    fun articleTextCannotCloseTheBlock() = runTest {
+    fun keepsTheSummaryOnOneLine() = runTest {
         assertEquals(
-            "<details>\n<summary>Markup</summary>\n\nEnd with \\</details> here.\n\n</details>",
+            "<details>\n<summary>One two</summary>\n\nBody.\n\n</details>",
+            detailsMarkdown("<details><summary><pre>One\ntwo</pre></summary><p>Body.</p></details>"),
+        )
+    }
+
+    @Test
+    fun writesWrappedDetailsInAListItemAsPlainContent() = runTest {
+        val markdown = detailsMarkdown("<ul><li>Item <div>$DETAILS</div></li><li>Next</li></ul>")
+
+        val lines = markdown.lines().map(String::trim).filter(String::isNotEmpty)
+        assertEquals(listOf("- Item", "Sum", "Body.", "- Next"), lines)
+    }
+
+    @Test
+    fun writesWrappedDetailsInATableCellAsPlainContent() = runTest {
+        val markdown = detailsMarkdown("<table><tr><th>A</th></tr><tr><td><div>$DETAILS</div></td></tr></table>")
+
+        assertEquals("| Sum  Body. |", markdown.lines().last())
+    }
+
+    @Test
+    fun articleTextCannotOpenOrCloseABlock() = runTest {
+        assertEquals(
+            """
+            <details>
+            <summary>Markup</summary>
+
+            \</details>
+
+            Use `a </details> b` and `c <details> d` here.
+
+            \<details>
+            one two
+
+            \</details>
+
+            [link](https://example.com/x "x </details> y")
+
+            </details>
+            """.trimIndent(),
             detailsMarkdown(
-                "<details><summary>Markup</summary><p>End with &lt;/details&gt; here.</p></details>",
+                "<details><summary>Markup</summary><p>&lt;/details&gt;</p>" +
+                    "<p>Use <code>a\n&lt;/details&gt;\nb</code> and " +
+                    "<code>c&#13;&lt;details&gt;&#13;d</code> here.</p>" +
+                    "<table><tr><td colspan=\"2\">&lt;details&gt;</td></tr><tr><td>one</td><td>two</td></tr></table>" +
+                    "<p><math>&lt;/details&gt;</math></p>" +
+                    "<p><a href=\"/x\" title=\"x&#10;&lt;/details&gt;&#10;y\">link</a></p>" +
+                    "</details>",
             ),
         )
     }
@@ -92,6 +137,7 @@ class MarkdownDetailsTest {
     }
 
     private companion object {
+        const val DETAILS = "<details><summary>Sum</summary><p>Body.</p></details>"
         const val BEFORE = "The opening paragraph holds enough ordinary prose, with commas and words, to be the article."
         const val AFTER = "The closing paragraph also holds enough ordinary prose, with commas and words, to be kept."
     }

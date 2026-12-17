@@ -24,6 +24,9 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
     // remembering blank subtrees, chains of empty wrappers (<aside>, <p>&nbsp;</p>) cost exponential time.
     private val blankChildBlocks = HashSet<Pair<Element, Int>>()
 
+    // List items and table cells render their blocks as inline flow, where tags cannot sit on their own lines.
+    private var insideInlineFlow = false
+
     fun write(root: Element): String {
         collectFootnotes(root)
         val body = renderBlocks(root.childNodes(), listDepth = 0)
@@ -183,7 +186,7 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
     private fun renderDetails(element: Element, listDepth: Int): String {
         val summary = element.children().firstOrNull { it.normalName() == "summary" }
         // Markdown is not parsed inside <summary>, so an image there would be lost.
-        if (summary?.selectFirst("img") != null) return renderChildBlocks(element, listDepth)
+        if (insideInlineFlow || summary?.selectFirst("img") != null) return renderChildBlocks(element, listDepth)
         val body = renderBlocks(element.childNodes().filter { it !== summary }, listDepth)
         if (body.isBlank()) return renderChildBlocks(element, listDepth)
         return detailsBlock(summary = summary?.text().orEmpty(), body = body, open = element.hasAttr("open"))
@@ -270,13 +273,13 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
 
         "del", "s" -> renderDelimitedInline(element, inLink, "~~")
 
-        "math" -> element.text()
+        "math" -> element.text().escapeTagLikeOpeners()
 
         "svg" -> renderSvg(element)
 
         else -> {
             if (element.normalName() in blockFlowTags) {
-                renderChildBlocks(element, listDepth = 0)
+                renderInlineFlowBlocks(element)
                     .trim()
                     .takeIf { it.isNotBlank() }
                     ?.let { "\n$it\n" }
@@ -285,6 +288,12 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
                 renderInlineNodes(element.childNodes(), inLink)
             }
         }
+    }
+
+    private fun renderInlineFlowBlocks(element: Element): String {
+        val wasInsideInlineFlow = insideInlineFlow
+        insideInlineFlow = true
+        return renderChildBlocks(element, listDepth = 0).also { insideInlineFlow = wasInsideInlineFlow }
     }
 
     private fun renderDelimitedInline(element: Element, inLink: Boolean, delimiter: String): String {
@@ -460,7 +469,7 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
             // Only this table's rows and cells: a nested table's text is already in its enclosing cell.
             return element.select("tr").filter { it.closest("table") === element }.joinToString("\n") { row ->
                 row.children().filter { it.normalName() == "th" || it.normalName() == "td" }
-                    .joinToString(" ") { it.text().trim() }
+                    .joinToString(" ") { it.text().trim().escapeTagLikeOpeners() }
             }.trim()
         }
         return renderRowHeaderTable(element) ?: renderGfmTable(element)

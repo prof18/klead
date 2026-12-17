@@ -74,8 +74,8 @@ internal fun Element.safeResolvedHref(baseUrl: String): String? {
 
 internal fun linkDestination(url: String, title: String, visibleText: String): String {
     val destination = escapeDestination(url)
-    val cleanTitle = title.trim().takeIf { it.isNotBlank() } ?: return destination
-    if (cleanTitle.normalizedLinkTitleText().equals(visibleText.normalizedLinkTitleText(), ignoreCase = true)) {
+    val cleanTitle = title.normalizedLinkTitleText().ifBlank { return destination }
+    if (cleanTitle.equals(visibleText.normalizedLinkTitleText(), ignoreCase = true)) {
         return destination
     }
     return "$destination \"${escapeTitle(cleanTitle)}\""

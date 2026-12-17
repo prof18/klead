@@ -4,6 +4,7 @@
 
 - Markdown output renders a table that has no header row and opens every row with a `<th>`, such as a label and value metadata table, as a `- **Label**: value` list. As a GFM table, its first row was shown as the column header.
 - Markdown output keeps `<details>` blocks as `<details>` and `<summary>` tags around a Markdown body, so an app can show them collapsed. They used to become plain blocks.
+- Markdown output escapes tag-like text in complex tables, so article text cannot be read as HTML tags.
 - `KleadMetadata.fromSiteProfile` is also true when generic extraction returns short text that contains the page's full schema.org `articleBody`. Short news flashes, such as ynet's, now count as complete content on sites without a profile.
 - Bluesky posts keep their attached images, and posts with only images are extracted.
 - Wix Blog posts show full-size images instead of blurred placeholders and Giphy GIFs instead of a dead video, keep line breaks inside paragraphs and quotes, and no longer start with the author, dates and reading time.
