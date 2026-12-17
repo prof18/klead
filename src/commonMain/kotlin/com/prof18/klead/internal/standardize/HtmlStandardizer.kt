@@ -21,6 +21,7 @@ internal object HtmlStandardizer {
             { HtmlTitleNormalizer.normalizeHeadings(content, title) },
             { HtmlArxivNormalizer.normalize(content) },
             { HtmlChromeNormalizer.removeMetadataChrome(content) },
+            { HtmlChromeNormalizer.removeNewWindowLabels(content) },
             { HtmlCodeNormalizer.normalizeCodeBlocks(content) },
             { HtmlImageNormalizer.normalizeImages(content) },
             { HtmlImageNormalizer.normalizeGalleryImageLists(content) },

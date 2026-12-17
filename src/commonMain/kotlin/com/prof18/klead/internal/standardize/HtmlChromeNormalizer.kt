@@ -16,6 +16,19 @@ internal object HtmlChromeNormalizer {
         removeEdgeDividers(content)
     }
 
+    // Sites label external links for screen readers ("Opens in a new window") and hide the label with CSS, so
+    // without their stylesheet it reads as part of the link. A link with nothing but the label keeps it.
+    fun removeNewWindowLabels(content: Element) {
+        val labels = content.select("a[href]").flatMap { link ->
+            val spans = link.select("span").filter { it.isNewWindowLabel() }
+            if (spans.isEmpty() || link.isNewWindowLabel()) emptyList() else spans
+        }
+        removeAllBatched(labels)
+    }
+
+    private fun Element.isNewWindowLabel(): Boolean =
+        NEW_WINDOW_LABEL_PATTERN.matches(text().trim()) && selectFirst("img, picture") == null
+
     fun removeTrailingSectionHeadings(content: Element) {
         val tails = TrailingSiblingSummaries()
         content.select(HEADING_TAG_SELECTOR).forEach { heading ->
@@ -305,6 +318,8 @@ internal object HtmlChromeNormalizer {
         """(?:mon|tues|wednes|thurs|fri|satur|sun)day,\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2},\s+\d{4}""",
         RegexOption.IGNORE_CASE,
     )
+    private val NEW_WINDOW_LABEL_PATTERN =
+        Regex("""[(\[]?opens (?:in )?(?:a )?new (?:window|tab)[)\]]?""", RegexOption.IGNORE_CASE)
     private val TRAILING_REMOVABLE_SECTION_HEADING = Regex("""(?i)^(further reading|next steps|see also|references)$""")
     private const val FURTHER_READING_HEADING = "Further Reading"
     private val TAIL_CONTAINER_TAGS = setOf("article", "main", "section", "div", "body")

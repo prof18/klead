@@ -1,0 +1,1462 @@
+<!-- {"url":"https://www.spiceworks.com/security/2026-was-the-year-the-breach-stopped-being-yours/"} -->
+<!DOCTYPE html>
+<html lang="en-US" itemscope itemtype="https://schema.org/WebPage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Data Layer Code starts -->	
+        <!-- Data Layer Code ends -->	
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PGLF8G');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- NEW Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KTKRL68F');</script>
+    <!-- NEW End Google Tag Manager -->
+
+            <!-- Begin Comscore Tag -->
+    <script>
+        var _comscore = _comscore || [];
+        _comscore.push({
+            c1: "2", c2: "6036202",
+            options: {
+                enableFirstPartyCookie: true
+            }
+        });
+
+        (function() {
+            var s = document.createElement("script"), el = document.getElementsByTagName("script")[0]; s.async = true;
+            s.src = "https://sb.scorecardresearch.com/cs/6036202/beacon.js";
+            el.parentNode.insertBefore(s, el);
+        })();
+    </script>
+    <noscript>
+        <img src="https://sb.scorecardresearch.com/p?c1=2&c2=6036202&cv=3.6&cj=1" alt="Comscore Tag">
+    </noscript>
+    <!-- End Comscore Tag -->
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js" async="true"></script>
+        <script type="text/javascript">
+      window.COMMUNITY_URL = 'https://community.spiceworks.com';
+      window.IDENTITY_URL = 'https://accounts.spiceworks.com';
+      window.NEWS_INSIGHT_URL = 'https://www.spiceworks.com';
+      jQuery('a.site-footer_link.site-footer_brand').append('Footer Logo');
+    </script>
+        <script src="https://edge.spiceworksstatic.com/service.identity/vite/assets/global-nav.js" crossorigin="anonymous" type="module" defer="defer"></script>
+        <link rel="profile" href="https://gmpg.org/xfn/11" />
+    <link rel="icon" href="/wp-content/themes/spiceworks_main/assets/images/favicon.ico" type="image/x-icon">
+    <!-- zdconsent.js & z0WVjCBSEeGLoxIxOQVEwQ.min.js for EU user popup -->
+        <!-- Core Pixel Code Starts -->
+        <!-- Code for Core Pixel End-->
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script>
+(function () {
+	var renderedLoggedIn = false;
+	var cookieName = "identity_service";
+	var param = "swzd_auth";
+	var accountsHost = "accounts.spiceworks.com";
+
+	// Login/Join links send the visitor back to `success` / `referer` on this
+	// site, which would be the cached guest page. Make those return URLs
+	// cache-busting, so the first page after login reaches PHP. Done at click
+	// time (capture phase) so it wins over other scripts that rewrite
+	// `referer` and covers links the navbar script adds later.
+	document.addEventListener('click', function (event) {
+		var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+		if (!link) { return; }
+		try {
+			var href = new URL(link.href);
+			if (href.hostname !== accountsHost || !/\/(sign_in|join)\/?$/.test(href.pathname)) { return; }
+			var stamp = String(Date.now());
+			['success', 'referer'].forEach(function (key) {
+				var back = href.searchParams.get(key);
+				if (!back) { return; }
+				var backUrl = new URL(back, window.location.href);
+				if (backUrl.hostname !== window.location.hostname) { return; }
+				backUrl.searchParams.set(param, stamp);
+				href.searchParams.set(key, backUrl.toString());
+			});
+			link.href = href.toString();
+		} catch (e) {}
+	}, true);
+
+	if (renderedLoggedIn) { return; }
+	if (!new RegExp('(?:^|;\\s*)' + cookieName + '=[^;]').test(document.cookie)) { return; }
+	try {
+		if (sessionStorage.getItem('swzdAuthReload')) { return; }
+		sessionStorage.setItem('swzdAuthReload', '1');
+	} catch (e) { return; }
+	var url = new URL(window.location.href);
+	url.searchParams.set(param, Date.now());
+	window.location.replace(url.toString());
+})();
+</script>
+	    <meta name="keywords" content="2026 breaches" />
+    
+	<!-- This site is optimized with the Yoast SEO Premium plugin v28.8 (Yoast SEO v28.8) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>2026 was the year the breach stopped being yours - Spiceworks</title>
+	<meta name="description" content="Non-human identities and forgotten OAuth tokens drove 2026&#039;s biggest security breaches. Learn how IT teams can audit access and prevent supply chain attacks." />
+	<link rel="canonical" href="https://www.spiceworks.com/security/2026-was-the-year-the-breach-stopped-being-yours/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="2026 was the year the breach stopped being yours - Spiceworks Inc" />
+	<meta property="og:description" content="Non-human identities and forgotten OAuth tokens drove 2026&#039;s biggest security breaches. Learn how IT teams can audit access and prevent supply chain attacks." />
+	<meta property="og:url" content="https://www.spiceworks.com/security/2026-was-the-year-the-breach-stopped-being-yours/" />
+	<meta property="og:site_name" content="Spiceworks Inc" />
+	<meta property="article:publisher" content="https://www.facebook.com/SpiceworksNews/" />
+	<meta property="article:published_time" content="2026-12-15T13:56:03+00:00" />
+	<meta property="article:modified_time" content="2026-12-15T13:56:04+00:00" />
+	<meta property="og:image" content="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/2026-breaches.jpg" />
+	<meta property="og:image:width" content="2309" />
+	<meta property="og:image:height" content="1299" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="author" content="Tanvi Bagadiya" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:creator" content="@SpiceworksNews" />
+	<meta name="twitter:site" content="@SpiceworksNews" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Tanvi Bagadiya" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="6 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/#article","isPartOf":{"@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/"},"author":{"name":"Tanvi Bagadiya","@id":"https:\/\/www.spiceworks.com\/#\/schema\/person\/b17b80c916ab802af008853a6a94d1d0"},"headline":"2026 was the year the breach stopped being yours","datePublished":"2026-12-15T13:56:03+00:00","dateModified":"2026-12-15T13:56:04+00:00","mainEntityOfPage":{"@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/"},"wordCount":1113,"image":{"@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/#primaryimage"},"thumbnailUrl":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/12\/2026-breaches.jpg","articleSection":["Articles","Security"],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/","url":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/","name":"2026 was the year the breach stopped being yours - Spiceworks Inc","isPartOf":{"@id":"https:\/\/www.spiceworks.com\/#website"},"primaryImageOfPage":{"@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/#primaryimage"},"image":{"@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/#primaryimage"},"thumbnailUrl":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/12\/2026-breaches.jpg","datePublished":"2026-12-15T13:56:03+00:00","dateModified":"2026-12-15T13:56:04+00:00","author":{"@id":"https:\/\/www.spiceworks.com\/#\/schema\/person\/b17b80c916ab802af008853a6a94d1d0"},"description":"Non-human identities and forgotten OAuth tokens drove 2026's biggest security breaches. Learn how IT teams can audit access and prevent supply chain attacks.","breadcrumb":{"@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/#primaryimage","url":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/12\/2026-breaches.jpg","contentUrl":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/12\/2026-breaches.jpg","width":2309,"height":1299,"caption":"Attackers are logging in via stolen OAuth tokens rather than breaking in. Discover how non-human identities and vendor credentials shaped 2026's cyber breaches."},{"@type":"BreadcrumbList","@id":"https:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.spiceworks.com\/"},{"@type":"ListItem","position":2,"name":"2026 was the year the breach stopped being yours"}]},{"@type":"WebSite","@id":"https:\/\/www.spiceworks.com\/#website","url":"https:\/\/www.spiceworks.com\/","name":"Spiceworks Inc","description":"Everything IT - Community, Insights, Research and Tools","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.spiceworks.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Person","@id":"https:\/\/www.spiceworks.com\/#\/schema\/person\/b17b80c916ab802af008853a6a94d1d0","name":"Tanvi Bagadiya","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/03\/profile.jpg?w=96","url":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/03\/profile.jpg?w=96","contentUrl":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/03\/profile.jpg?w=96","caption":"Tanvi Bagadiya"},"description":"Tanvi Bagadiya is an editor who works on shaping complex and refining stories about technology and IT. She's interested in making complex ideas clearer and more accessible. Outside of work, she enjoys reading, exploring new cafes, and keeping up with culture and media","jobTitle":"Staff Editor","worksFor":"Spiceworks","url":"https:\/\/www.spiceworks.com\/user\/about\/tanvibagadiya\/"}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//www.google.com' />
+<link rel='dns-prefetch' href='//cdn.parsely.com' />
+<link rel='dns-prefetch' href='//edge.spiceworksstatic.com' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.spiceworks.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.spiceworks.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='ids_navigation_css-css' href='https://edge.spiceworksstatic.com/service.identity/assets/navigation.css?defer&#038;ver=2.7.8' media='all' />
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://www.spiceworks.com/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://www.spiceworks.com/wp-includes/blocks/heading/style.min.css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='all-css-16' href='https://www.spiceworks.com/wp-content/plugins/social-share/css/social-share.css?m=d011df527137g' type='text/css' media='all' />
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='all-css-18' href='https://www.spiceworks.com/_static/??-eJylkNEKwjAMRX/IGpnim/gp0jXpDHZNaTLH/Hqn6IP4IMynJHDPIVwYiwuSjbKBnaknBS0caJR60VPvOYPalGgdVFfwO+xVyRTmNCjnbhEYvFEndVqARhGj6rK/LoAf9xdW0tBxVrihI2STyj65yJRQoR04IZhvEzmJb2T+oj43XCBD1pBEh0r/WIqouVcXxds88ofu2B82DTVxS7hvcHcHoKjFjw==' type='text/css' media='all' />
+<script id="jquery-core-js" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js?ver=3.7.1"></script>
+<script type="text/javascript" src="https://www.spiceworks.com/wp-includes/js/jquery/jquery-migrate.min.js?m=5d64b9e4164dg" ></script><link rel="https://api.w.org/" href="https://www.spiceworks.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.spiceworks.com/wp-json/wp/v2/posts/3185691" /><meta name="generator" content="WordPress 7.2" />
+<link rel='shortlink' href='https://www.spiceworks.com/?p=3185691' />
+<script type="application/ld+json" class="wp-parsely-metadata">{"@context":"https:\/\/schema.org","@type":"NewsArticle","headline":"2026 was the year the breach stopped being yours","url":"http:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/","mainEntityOfPage":{"@type":"WebPage","@id":"http:\/\/www.spiceworks.com\/security\/2026-was-the-year-the-breach-stopped-being-yours\/"},"thumbnailUrl":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/12\/2026-breaches.jpg?w=150&h=150&crop=1","image":{"@type":"ImageObject","url":"https:\/\/www.spiceworks.com\/wp-content\/uploads\/sites\/3\/2026\/12\/2026-breaches.jpg"},"articleSection":"Articles","author":[{"@type":"Person","name":"Tanvi Bagadiya"}],"creator":["Tanvi Bagadiya"],"publisher":{"@type":"Organization","name":"Spiceworks Inc","logo":""},"keywords":[],"dateCreated":"2026-12-15T13:56:03Z","datePublished":"2026-12-15T13:56:03Z","dateModified":"2026-12-15T13:56:04Z"}</script>    <!--PogoConfig-->
+    <script>
+    window.PogoConfig = {
+      'template': 'post',
+      'category': 'articles',
+      'isNewsAndInsight': true,
+      'isLoggedIn': false,
+      'tags': []      
+    }
+    </script>
+    <!--PogoConfig-->
+<link rel="icon" href="https://www.spiceworks.com/wp-content/uploads/sites/3/2024/07/spiceworks-logo-icon.jpg?w=27" sizes="32x32" />
+<link rel="icon" href="https://www.spiceworks.com/wp-content/uploads/sites/3/2024/07/spiceworks-logo-icon.jpg?w=41" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.spiceworks.com/wp-content/uploads/sites/3/2024/07/spiceworks-logo-icon.jpg?w=41" />
+<meta name="msapplication-TileImage" content="https://www.spiceworks.com/wp-content/uploads/sites/3/2024/07/spiceworks-logo-icon.jpg?w=41" />
+<style id="wp-custom-css">
+/*.rss-feed-iframe{width:100%;min-height:240px}
+.contact-main .card_social-icon a.twitter i.fa::before {
+    font-size: 0;
+}*/
+.article-details-ads, .sw-single .new_recommended_reads {
+    z-index: 3;
+    position: relative;
+}
+@media (min-width:1024px) {
+article.article-main-col.article-content .gp-presented-by-banner {
+    margin-left: -94px;
+}
+}
+
+.chd-header-menu ul.chd-header-nav span.external-link-icon{
+	display: none !important;
+}
+header.gp-page-header.gp-standard-header.new-home-banner {
+    display: table;
+    width: 100%;
+}
+.meta-description .sponsor-logo span img[src*="dell-intel-xeon-logos-300x57.png"] {
+    max-width: 300px;
+    max-height: none;
+      margin-top: -3px;
+}
+.meta-description .sponsor-logo span img[src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/10/dell-intel-xeon-logos.png"] {
+    max-width: 300px;
+    max-height: none;
+      margin-top: -3px;
+}
+.meta-description .sponsor-logo span:has(img[src*="dell-intel-xeon-logos"])::after {
+    content: "Accelerate with Intel\00AE" " Xeon\00AE" " 6 processor";
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+@media (min-width: 992px) {
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        align-items: center;
+        column-gap: 16px;
+        row-gap: 6px;
+			position: relative
+    }
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) > span {
+        padding: 0;
+    }
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) > span:has(img) {
+        display: contents;
+    }
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) > span:has(img)::after {
+        grid-column: 2;
+        margin-top: 0;
+        text-align: center;
+    }
+}
+@media (min-width:1166px) {
+  .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) > span:has(img)::after {position: absolute;
+      left:30%;
+		top:28px;
+  }
+}
+@media (min-width: 460px) and (max-width: 990px) {
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) {
+        display: grid;
+        grid-template-columns: auto minmax(0, auto);
+        justify-content: start;
+        align-items: center;
+        column-gap: 12px;
+        row-gap: 6px;
+    }
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) > span {
+        padding: 0;
+    }
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) > span:has(img) {
+        display: contents;
+    }
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) img {
+        max-width: 100%;
+        height: auto;
+    }
+    .meta-description .sponsor-logo:has(img[src*="dell-intel-xeon-logos"]) > span:has(img)::after {
+        grid-column: 2;
+        margin-top: 0;
+        text-align: center;
+    }
+}
+
+.meta-description .sponsor-logo span:has(img[src*="dell-intel-xeon-logos"])::after {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='22'%3E%3Ctext x='0' y='16' font-family='Roboto,Arial,sans-serif' font-weight='700' font-size='14' fill='%23000'%3EAccelerate with Intel%3Ctspan font-size='9' dy='-5'%3E%26%23174;%3C/tspan%3E%3Ctspan dy='5'%3E Xeon%3C/tspan%3E%3Ctspan font-size='9' dy='-5'%3E%26%23174;%3C/tspan%3E%3Ctspan dy='5'%3E 6 processor%3C/tspan%3E%3C/text%3E%3C/svg%3E");
+    display: block;
+    margin-top: 6px;
+    line-height: 0;
+}
+</style>
+        <meta name="zd_ptax_version" content="zdb2bV1" />
+    <meta name="zd_ptax" content="" />
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <!-- Pogo and ZDConsent snippets starts-->
+    <link rel="preload" href="https://cdn.ziffstatic.com/jst/zdconsent.js" as="script">
+    <script type="text/javascript">window.zdconsent = window.zdconsent || {'run': [], 'cmd':[], 'analytics':[], 'functional':[], 'social':[] };</script>
+    <script type="text/javascript" src="https://cdn.ziffstatic.com/jst/zdconsent.js" async="true"></script>
+    <link rel="preload" as="script" href="https://cdn.ziffstatic.com/pg/toolbox.js">
+    <script type="text/javascript" id="pogo" src="https://cdn.ziffstatic.com/pg/toolbox.js" async="true"></script>
+    <link rel="preload" as="script" href="https://cdn.ziffstatic.com/pg/toolbox.prebid.js">
+    <link rel="preload" as="style" href="https://cdn.ziffstatic.com/pg/toolbox.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="script" href="https://securepubads.g.doubleclick.net/tag/js/gpt.js">
+    <script type="text/javascript" src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" async="true"></script>
+    <link rel="preload" href="https://cdn.static.zdbb.net/js/z0WVjCBSEeGLoxIxOQVEwQ.min.js" as="script">
+    <script type="text/javascript" src="https://cdn.static.zdbb.net/js/z0WVjCBSEeGLoxIxOQVEwQ.min.js" async></script>
+    <!-- Pogo and ZDConsent snippets ends-->
+    <script type="text/javascript">
+    jQuery(document).ready(function() {
+	jQuery('#prop-sw .prop-sw-icon').click(function() {
+		 jQuery('.using-focus .prop-sw-wrapper').attr('style', 'display:block');
+     jQuery('#prop-sw .prop-sw-wrapper a:last-child').addClass("keyfocout");
+    });
+    jQuery(".prop-sw-wrapper").focusout(function(){
+        //alert('Hello World');
+        jQuery('.using-focus .prop-sw-wrapper').attr('style', 'display:none'); // adding active class
+        });
+        jQuery(".join-login_change-view-link").focusout(function(e) {
+                jQuery(this).next('.join-login_modal_close').focus();
+        //jQuery().focusin();
+    });
+    jQuery('.popular-insights-item').each(function() {
+        jQuery(this).parents('.popular-section').show();
+    });
+    jQuery('.popular-list').each(function() {
+        jQuery(this).parents('.popular-section').show();
+    });
+                            });
+    jQuery(document).ready(function() {
+    jQuery('.lean-navbar-drawer__submenu-items li a, .lean-navbar-drawer__menu li a, .search-wrapper .trending-topics a, .prop-sw-wrapper a, .mo-openid-app-icons .horizontal a, .alm-btn-wrap .alm-load-more-btn a, .homepage-popular-listing a, .search-wrapper input, .prop-sw-link').attr('tabindex', '0');
+    /*jQuery('.prop-sw-arrow').attr('role','button').attr('tabindex', '0');*/
+    jQuery('.lean-navbar-drawer__submenu-items li').removeAttr('tabindex', '0');
+    /*jQuery(".prop-sw-icon").replaceWith("<button class='prop-sw-icon' tabindex='0' type='button'><span class='prop-sw-icon-top-left'></span><span class='prop-sw-icon-top-right'></span><span class='prop-sw-icon-bot-left'></span><span class='prop-sw-icon-bot-right'></span></button>");*/
+    jQuery("#prop-sw").appendTo($(".lean-navbar-drawer"));
+    jQuery('.lean-navbar-drawer__submenu-items li:last-child').addClass('keyfocout');
+    document.body.addEventListener('keydown', function(event) {
+    if (event.keyCode === 9) {
+    document.body.classList.add('using-focus');
+    }
+    });
+    document.body.addEventListener('keydown', function(event) {
+    if (event.keyCode === 27) {
+    document.body.classList.remove('using-focus');
+    }
+    });
+    document.body.addEventListener('click', function(event) {
+    if (event.button == 0) {
+    document.body.classList.remove('using-focus');
+    }
+    });
+    jQuery(".prop-sw-icon").focus(function(){
+    jQuery(this).addClass("prop-sw-icon-active"); // adding active class
+    jQuery('.prop-sw-arrow').addClass("prop-sw-arrow-active"); // adding active class
+    });
+    jQuery(".prop-sw-icon").focusout(function(){
+    jQuery(this).removeClass("prop-sw-icon-active"); // adding active class
+    jQuery('.prop-sw-arrow').removeClass("prop-sw-arrow-active"); // adding active class
+    });
+
+    $(document).keydown(function(e) {
+        if (e.keyCode == 9) {
+                jQuery(".lean-navbar-drawer__submenu-items li.keyfocout").focusout(function(){
+                    jQuery(".lean-navbar-drawer__submenu").removeClass("lean-navbar-drawer__submenu--open"); // adding active class
+                });
+        }
+    });
+    document.addEventListener('keyup', function(event) {
+    if (event.key === 'Escape') {
+        jQuery(".lean-navbar-drawer__submenu").removeClass("lean-navbar-drawer__submenu--open"); // adding active class
+    }
+    });
+    jQuery('.lean-navbar-drawer__submenu, .mo-openid-app-icons .horizontal a, .alm-load-more-btn, .prop-sw-icon, .prop-sw-arrow, .gp-entry-text img').keypress(function(event) {
+    if (event.keyCode === 13) {
+        jQuery(this).click();
+    }
+    });
+    jQuery('.prop-sw-footer:last-child').focusout(
+    function () {
+        jQuery('.prop-sw-wrapper').addClass('hidden');
+    }
+    );
+    function switchTag(e, toTag) {
+        var outerHTML = e.outerHTML;
+        outerHTML = outerHTML.replace(/^<([a-z])(.*?)>(.*?)<\/\1>$/ig, "<" + toTag + "$2>$3</" + toTag + ">");
+        e.outerHTML = outerHTML;
+    };
+    $('.right-section-1 h3').replaceWith(function() {
+    return $('<h2>').append($(this).html())
+    });
+    $('.gp-entry-text').find('tr:first-child td').each(function() {
+    $(this).replaceWith($('<th>' + $(this).html() + '</th>'));
+    });
+    });
+    </script>
+    </head>
+<body class="wp-singular post-template-default single single-post postid-3185691 single-format-standard wp-theme-spiceworks_main">
+        <script type="text/javascript">
+        var __zddecc = __zddecc || {};
+    </script>	
+    <script src="https://zdstatic.spiceworks.com/decc/www_sw.js" async></script>
+    
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe aria-label="googletagmanager" aria-hidden="true" src="https://www.googletagmanager.com/ns.html?id=GTM-PGLF8G"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- NEW Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTKRL68F "
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- NEW End Google Tag Manager (noscript) -->
+
+    <script type="text/javascript">
+        jQuery(document).ready(function(){
+        jQuery('.lean-navbar-drawer').attr('role', 'navigation');
+        jQuery('form').attr('role', 'form');
+        jQuery('.as-main .author-thumnail a, .author-details a, .gp-entry-text img').attr('tabindex', '0');
+        jQuery('.lean-navbar-drawer').attr('id', 'topMenu');
+        jQuery('.gp-page-header.gp-standard-header').attr('role', 'banner');
+        jQuery('#skiptocontent').hide();
+        jQuery('#skiptocontent').delay(3000).fadeIn(100);
+        });
+    </script>
+
+		<div id="skiptocontent" style="display:none">
+			<div class="container">
+				<a href="#topMenu">Skip to Main Navigation</a>
+				<a href="#gp-content">Skip to Main Content</a>
+				<a href="#footer-main">Skip to Footer</a>
+			</div>
+		</div>
+
+
+		
+
+
+
+        
+<div class="lean-navbar">
+  <!-- insert lean nav mobile trigger button here -->
+  <span class="lean-navbar-header__actions">
+  <span></span>
+  <span class="lean-navbar-header__drawer-trigger lean-navbar-header__drawer-trigger--loading">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+  </span>
+
+  <!-- insert spiceworks logo here -->
+  <!-- spiceworks logo -->
+  <div class="lean-navbar-header">
+    <a href="https://www.spiceworks.com" class="lean-navbar-header__spiceworks-icon">Home<span class="lean-navbar-header__brand"></span></a>
+  </div>
+  
+    <!-- insert avatar/user menu base state here (only if user is logged in) -->
+    
+  <nav class="lean-navbar-drawer">
+    <!-- insert navigation menus here (using id service response) -->
+    <ul class="lean-navbar-drawer__menu">
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            
+              
+
+              <a class="lean-navbar-drawer__submenu-title--link" href="https://www.spiceworks.com/news-insights/">Articles</a>
+                                    </a>
+          </div>
+                  </li>
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            
+              
+
+              <a class="lean-navbar-drawer__submenu-title--link" href="https://community.spiceworks.com/">Community</a>
+                                    </a>
+          </div>
+                  </li>
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            
+              
+
+              <a class="lean-navbar-drawer__submenu-title--link" href="https://www.spiceworks.com/research/">Research</a>
+                                    </a>
+          </div>
+                  </li>
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+                          <a href="#" tabindex="0" class="NIC-menu lean-navbar-drawer__submenu-title--without-link">IT Tools                                      <span class="lean-navbar-drawer__submenu-title-dropdown_arrow"></span>
+                        </a>
+          </div>
+          
+            <ul class="lean-navbar-drawer__submenu-items">
+              
+                  
+                <li>
+                  
+                  <a class="lean-navbar-drawer__submenu-item lean-navbar-drawer__submenu-item-link" href="https://www.spiceworks.com/free-cloud-help-desk-software/"  >
+                                        Cloud Help Desk                  </a>
+                </li>
+              
+                  
+                <li>
+                  
+                  <a class="lean-navbar-drawer__submenu-item lean-navbar-drawer__submenu-item-link" href="https://www.spiceworks.com/tools/remote-support/"  >
+                                        Remote Support                  </a>
+                </li>
+              
+                  
+                <li>
+                  
+                  <a class="lean-navbar-drawer__submenu-item lean-navbar-drawer__submenu-item-link" href="https://www.spiceworks.com/free-pc-network-inventory-software/"  >
+                                        Inventory Online                  </a>
+                </li>
+              
+                  
+                <li>
+                  
+                  <a class="lean-navbar-drawer__submenu-item lean-navbar-drawer__submenu-item-link" href="https://apps.spiceworks.com/tools/contracts/"  >
+                                        Contracts                  </a>
+                </li>
+              
+                  
+                <li>
+                  
+                  <a class="lean-navbar-drawer__submenu-item lean-navbar-drawer__submenu-item-link" href="https://www.spiceworks.com/free-network-troubleshooting-tool/"  >
+                                        Connectivity Dashboard                  </a>
+                </li>
+              
+                  
+                <li>
+                  
+                  <a class="lean-navbar-drawer__submenu-item lean-navbar-drawer__submenu-item-link" href="https://www.spiceworks.com/tools/"  >
+                                        All IT Tools                  </a>
+                </li>
+                          </ul>
+                  </li>
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            
+              
+
+              <a class="lean-navbar-drawer__submenu-title--link" href="https://accounts.spiceworks.com/pages/newsletters/">Newsletters</a>
+                                    </a>
+          </div>
+                  </li>
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            
+              
+
+              <a class="lean-navbar-drawer__submenu-title--link" href="https://community.spiceworks.com/vendors/directory">Vendors</a>
+                                    </a>
+          </div>
+                  </li>
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            
+              
+
+              <a class="lean-navbar-drawer__submenu-title--link" href="https://www.spiceworks.com/spiceworld/">SpiceWorld</a>
+                                    </a>
+          </div>
+                  </li>
+              <li class="lean-navbar-drawer__submenu">
+          <div class="lean-navbar-drawer__submenu-title" data-lean-navbar-trigger="submenu">
+            <span class="lean-navbar-drawer__submenu-back-button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            
+              
+
+              <a class="lean-navbar-drawer__submenu-title--link" href="https://aberdeen.co1.qualtrics.com/jfe/form/SV_80ohHe7VlVDrzEO?source=4&Q_lang=EN">State of IT 2027</a>
+                                    </a>
+          </div>
+                  </li>
+          </ul>   
+
+    <!-- insert search box base state here-->
+    <div class="search-wrapper">
+        <form >
+            <i class="mag-glass"></i>
+            <input class="search-input" autocomplete="off" placeholder="Search Spiceworks" disabled></input>
+            <i class="clean-icon" style="display:none" tabindex="0"></i>
+            <i class="clean-icon" tabindex="0"></i>
+            <div class="search-box-results"></div>
+        </form>
+    </div>
+
+    
+    <!-- insert guest actions inside drawer base state here (only if user is guest) -->
+        <div class="lean-navbar-inside-drawer lean-navbar-drawer__user-actions lean-navbar-drawer__user-actions--logged-out">
+        <a href="https://accounts.spiceworks.com/sign_in/?referrer_source=newsinsights&referrer_reference=topnav&referer=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F&success=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F" rel="nofollow" class="lean-navbar-drawer__login-button">Login<!-- insert login text here --></a>
+        <a href="https://accounts.spiceworks.com/join/?referrer_source=newsinsights&referrer_reference=topnav&referer=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F" rel="nofollow" class="lean-navbar-drawer__join-button">Join<!-- insert join text here --></a>
+    </div>
+        </nav>
+  
+    <!-- insert guest actions outside drawer base state here (only if user is guest) -->
+        <div class="lean-navbar-outside-drawer lean-navbar-drawer__user-actions lean-navbar-drawer__user-actions--logged-out">
+        <a href="https://accounts.spiceworks.com/sign_in/?referrer_source=newsinsights&referrer_reference=topnav&referer=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F&success=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F" rel="nofollow" class="lean-navbar-drawer__login-button">Login<!-- insert login text here --></a>
+        <a href="https://accounts.spiceworks.com/join/?referrer_source=newsinsights&referrer_reference=topnav&referer=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F" rel="nofollow" class="lean-navbar-drawer__join-button">Join<!-- insert join text here --></a>
+    </div>
+    
+</div>
+
+<div id='join-login-modal-wrapper' class='join-login-wrapper'>
+  <join-login-main-content
+    :version='version'
+    is-connect-product='0'
+    display-type='modal'
+    :is-shown.sync='isShown'
+
+    :recaptcha-enabled='true'
+    recaptcha-key='6LcGSvYiAAAAAEIee_n3eNYguqzTe_TJfCH4YuLj' 
+    signup-type='default' 
+    user-country='N/A' 
+    source='Modal'
+
+  ></join-login-main-content>
+</div>
+        <header class="gp-page-header gp-standard-header" role="banner">
+    <div class="gp-container">
+        <div data-pogo="top"></div>
+    </div>
+</header>
+<main id="gp-content" class="sw-single">
+                <section class="post-entry">
+                <div class="sw-container">
+                    <hr>
+                    <div class="article-layout">
+                        <!-- ==================== MAIN ARTICLE COLUMN ==================== -->
+                        <article class="article-main-col article-content">
+                            <!-- Title -->
+                            <header class="article-headline-block">
+                                <h1 id="title" class="article-title">2026 was the year the breach stopped being yours</h1>
+                            </header>
+                                                                                                                <div class="article-byline article-byline-contributors">
+                                <div class="row as-main">
+                                    <div class="col-md-9 author-details-8">
+                                        <div class="multiple-author1">
+    <div class="gp-entry-meta single-author"><span class="author-thumnail"><a href="https://www.spiceworks.com/user/about/mastufa/" data-cms-ai="0" title="Mastufa Ahmed" tabindex="0">
+        <img src="https://secure.gravatar.com/avatar/0863f755b574670c4cc0395eeb901458bee33028a8edbd909266a262c6e9c5d9?s=96&d=404&r=g" alt="Mastufa Ahmed" class="author-thum-img" width="40" height="40" onerror="this.onerror=null;this.src='/wp-content/themes/spiceworks_main/assets/images/Default-Pic-150x150.png';"></a></span><span class="author-details top-margin-15">
+    <span class="mobile-width">
+    <span class="multi-authors"><a href="https://www.spiceworks.com/user/about/mastufa/" data-cms-ai="0" tabindex="0">Mastufa Ahmed</a></span>
+    </span>
+    </span><span class="author_company_details mar-left-5"></span></div>
+    </div>                                                                            </div>
+                                    <div class="col-md-3 author-details-4">
+                                        <span class="publish-date">
+                                            December 15, 2026                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <!-- Share rail + Featured image -->
+                            <div class="lead-row">
+                                <div class="social-share social-share-icons">
+                                    <h4 class="share-title">Share This Article:</h4>
+                                                                        	<div class="social-share-icons">
+					<a
+				href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F"
+				class="social-share-icon social-share-facebook"
+				data-social-share="facebook"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Share on Facebook"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>			</a>
+					<a
+				href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F&#038;text=2026%20was%20the%20year%20the%20breach%20stopped%20being%20yours"
+				class="social-share-icon social-share-x"
+				data-social-share="x"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Share on X"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-7.4 8.46L23.3 22H16.6l-5.2-6.6L5.4 22H2.3l7.9-9.03L1.3 2h6.9l4.7 6.03L18.9 2Zm-1.2 18h1.7L7.4 4h-1.8l12.1 16Z"/></svg>			</a>
+					<a
+				href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F"
+				class="social-share-icon social-share-linkedin"
+				data-social-share="linkedin"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Share on LinkedIn"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>			</a>
+			</div>
+	                                </div>
+
+                                <div class="ArticleMain-lead1" id="article-featured-img">
+                                                                                                                                                            <figure class="article-featured-thum">
+                                                <img src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/2026-breaches.jpg?w=711" width="800" height="400" data-src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/2026-breaches.jpg?w=711" class="lazyloaded decs article-img-size" alt="Attackers are logging in via stolen OAuth tokens rather than breaking in. Discover how non-human identities and vendor credentials shaped 2026's cyber breaches." data-size="Lede">
+                                                                                                    <figcaption class="img-credit">(Credits: akinbostanci/Getty)</figcaption>
+                                                                                            </figure>
+                                                                                                            </div>
+                            </div>
+                            <!-- Article body -->
+                            <div class="article-body">
+                                <?xml encoding="utf-8" ?><nav class="zd-toc" aria-label="Table of Contents" data-toc-enabled>
+	<div class="zd-toc__container">
+		<button type="button" class="zd-toc__toggle" aria-expanded="false" aria-controls="zd-toc-dropdown" data-zd-track-event="element_clicked" data-zd-track-name="toc|expand-content" data-zd-track-element-label="Expand symbol" data-zd-track-type="DROPDOWN" data-zd-track-location="TABLE OF CONTENTS">
+			<span class="zd-toc__toggle-icon zd-toc__toggle-icon--start" aria-hidden="true">
+				<svg height="20" width="20" class="svg-icon-list zd-toc__icon" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.79999 3.8C4.79999 3.46863 5.06862 3.2 5.39999 3.2H13.8C14.1314 3.2 14.4 3.46863 14.4 3.8C14.4 4.13137 14.1314 4.4 13.8 4.4H5.39999C5.06862 4.4 4.79999 4.13137 4.79999 3.8ZM4.79999 8C4.79999 7.66863 5.06862 7.4 5.39999 7.4H13.8C14.1314 7.4 14.4 7.66863 14.4 8C14.4 8.33137 14.1314 8.6 13.8 8.6H5.39999C5.06862 8.6 4.79999 8.33137 4.79999 8ZM4.79999 12.2C4.79999 11.8686 5.06862 11.6 5.39999 11.6H13.8C14.1314 11.6 14.4 11.8686 14.4 12.2C14.4 12.5314 14.1314 12.8 13.8 12.8H5.39999C5.06862 12.8 4.79999 12.5314 4.79999 12.2Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.59198 3.8C1.59198 3.35817 1.95015 3 2.39198 3H2.39998C2.84181 3 3.19998 3.35817 3.19998 3.8V3.808C3.19998 4.24983 2.84181 4.608 2.39998 4.608H2.39198C1.95015 4.608 1.59198 4.24983 1.59198 3.808V3.8Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.59198 12.2C1.59198 11.7582 1.95015 11.4 2.39198 11.4H2.39998C2.84181 11.4 3.19998 11.7582 3.19998 12.2V12.208C3.19998 12.6498 2.84181 13.008 2.39998 13.008H2.39198C1.95015 13.008 1.59198 12.6498 1.59198 12.208V12.2Z" fill="currentColor"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.59198 8C1.59198 7.55817 1.95015 7.2 2.39198 7.2H2.39998C2.84181 7.2 3.19998 7.55817 3.19998 8V8.008C3.19998 8.44983 2.84181 8.808 2.39998 8.808H2.39198C1.95015 8.808 1.59198 8.44983 1.59198 8.008V8Z" fill="currentColor"></path>
+</svg>
+			</span>
+			<span class="zd-toc__title">Table of Contents</span>
+			<span class="zd-toc__toggle-icon zd-toc__toggle-icon--end" aria-hidden="true">
+				<svg height="20" width="20" class="svg-icon-chevron-down zd-toc__chevron" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="currentColor">
+    <path fill-rule="evenodd" d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z" clip-rule="evenodd"></path>
+</svg>			</span>
+		</button>
+		<div id="zd-toc-dropdown" class="zd-toc__dropdown" hidden>
+			<div class="zd-toc__list">
+									<div class="zd-toc__item">
+					<a href="#h-the-most-breached-sector-isn-t-the-one-that-hurts-most" class="zd-toc__link" data-zd-track-event="element_clicked" data-zd-track-name="toc|the-most-breached-sector-isn't-the-one-that-hurts-most" data-zd-track-element-label="The most-breached sector isn't the one that hurts most" data-zd-track-type="JUMPLINK" data-zd-track-location="TABLE OF CONTENTS">
+						The most-breached sector isn't the one that hurts most					</a>
+					</div>
+									<div class="zd-toc__item">
+					<a href="#h-attackers-are-logging-in-not-breaking-in" class="zd-toc__link" data-zd-track-event="element_clicked" data-zd-track-name="toc|attackers-are-logging-in,-not-breaking-in" data-zd-track-element-label="Attackers are logging in, not breaking in" data-zd-track-type="JUMPLINK" data-zd-track-location="TABLE OF CONTENTS">
+						Attackers are logging in, not breaking in					</a>
+					</div>
+									<div class="zd-toc__item">
+					<a href="#h-what-a-small-team-can-actually-do" class="zd-toc__link" data-zd-track-event="element_clicked" data-zd-track-name="toc|what-a-small-team-can-actually-do" data-zd-track-element-label="What a small team can actually do" data-zd-track-type="JUMPLINK" data-zd-track-location="TABLE OF CONTENTS">
+						What a small team can actually do					</a>
+					</div>
+									<div class="zd-toc__item">
+					<a href="#h-2027-makes-it-worse" class="zd-toc__link" data-zd-track-event="element_clicked" data-zd-track-name="toc|2027-makes-it-worse" data-zd-track-element-label="2027 makes it worse" data-zd-track-type="JUMPLINK" data-zd-track-location="TABLE OF CONTENTS">
+						2027 makes it worse					</a>
+					</div>
+							</div>
+		</div>
+	</div>
+</nav><p class="wp-block-paragraph">When <a href="https://klue.com/blog/an-update-on-recent-klue-security-incident" rel="noopener" title="Opens a new window" target="_blank">Klue was breached in June<span class="external-link-icon">Opens a new window <em class="fas fa-external-link-alt" aria-hidden="true"></em></span></a>, nobody guessed a password or tricked an employee. The attackers used a credential the company had created to prototype an integration, then abandoned &mdash; and never switched off. From there they harvested <a href="https://www.spiceworks.com/security/why-password-resets-wont-save-you-from-oauth-consent-phishing/">OAuth</a> tokens and reached customer data at 195 organizations.</p><p class="wp-block-paragraph">In similar fashion, in October, a vendor credential at <a href="https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access" rel="noopener" title="Opens a new window" target="_blank">ConnectWise Cloud Backup<span class="external-link-icon">Opens a new window <em class="fas fa-external-link-alt" aria-hidden="true"></em></span></a> was used against Microsoft 365 tenants, with unauthorized sign-ins confirmed in 162 tenants as of Oct 16. </p><p class="wp-block-paragraph">These attacks weren&rsquo;t unique to 2026. In August 2025, Salesloft reported 700 compromised tokens through its integration with the chatbot Drift. </p><p class="read-more-article"><span>READ MORE:</span>
+                <a href="https://www.spiceworks.com/security/what-happens-when-your-cyber-insurance-stops-covering-you/">What happens when cyber insurance stops covering modern ransomware risks?</a></p><p class="wp-block-paragraph">The common thread in these intrusions isn&rsquo;t sophistication; it&rsquo;s standing access nobody owned.</p><h2 class="wp-block-heading" id="h-the-most-breached-sector-isn-t-the-one-that-hurts-most"><strong>The most-breached sector isn&rsquo;t the one that hurts most</strong></h2><p class="wp-block-paragraph">In its <a href="https://www.kroll.com/en/publications/cyber/data-breach-outlook-2026" rel="noopener" title="Opens a new window" target="_blank">Data Breach Outlook 2026<span class="external-link-icon">Opens a new window <em class="fas fa-external-link-alt" aria-hidden="true"></em></span></a> report, the advisory firm Kroll examined the cases it handled between June 2025 and June 2026. Finance was among the most breached sectors, accounting for 20% of cases, tied with professional services. But the picture changes when we look at the number of people affected: 60% of all individuals impacted in Kroll&rsquo;s cases were affected by a breach at a technology company.</p><p class="wp-block-paragraph">After we asked how Kroll calculated its figures, it shared the full report with Spiceworks. Kroll defines a third-party breach broadly as &ldquo;a security breach at an outside organization that a business relies on, such as a vendor, contractor, or service provider, which affects or may affect that business&rsquo;s data or operations.&rdquo;</p><p class="wp-block-paragraph">Looking at individuals instead of sectors, Kroll found that 69% were caught in a third-party breach&mdash;and of those, 79% were in the technology sector, compared with 9% in finance, 6% in insurance, and 5% in healthcare.</p><p class="wp-block-paragraph">&ldquo;A stolen credential or remote connection belonging to a vendor can look like legitimate activity,&rdquo; Eric Strom, Kroll&rsquo;s global head of threat intelligence, writes in the report, &ldquo;which is how one compromised supplier can open the door to many customers.&rdquo;</p><p class="wp-block-paragraph">The scale lands hardest on companies that never touched the vulnerable system. When the Japanese newsletter vendor <a href="https://teleport.jp/dataiscity/en/feature-breach-wave-2026/" rel="noopener" title="Opens a new window" target="_blank">ARARA<span class="external-link-icon">Opens a new window <em class="fas fa-external-link-alt" aria-hidden="true"></em></span></a> was breached, roughly 380 client companies had to disclose. Video game giant Sega, a government office, and the city of Osaka all had to notify people whose data they had handed over.</p><p class="read-more-article"><span>READ MORE:</span>
+                <a href="https://www.spiceworks.com/it-hardware/microsoft-wants-you-to-rent-a-pc-instead-of-buying-one/">Microsoft wants you to rent a PC instead of buying one</a></p><h2 class="wp-block-heading" id="h-attackers-are-logging-in-not-breaking-in"><strong>Attackers are logging in, not breaking in</strong></h2><p class="wp-block-paragraph">Kroll&rsquo;s July 2026 incident response work found that valid accounts were the most common way attackers entered networks, accounting for 31% of cases. Phishing links followed at 20%, and external remote services at 16%. Strom&rsquo;s line for it is blunt: &ldquo;Attackers are logging in rather than breaking in.&rdquo;</p><p class="wp-block-paragraph">That&rsquo;s why these run for days. Mathew Woodyard, director of Okta Threat Intelligence, told Spiceworks via email why the alerts don&rsquo;t fire.</p><p class="wp-block-paragraph">&ldquo;Most identity alerting was historically built around people,&rdquo; he said. &ldquo;It looks for things like impossible travel, failed MFA prompts or a login from an untrusted device. Integration traffic doesn&rsquo;t look like that. It&rsquo;s supposed to be automated, it runs on a schedule from cloud infrastructure, and it never sees an MFA prompt.&rdquo;</p><p class="wp-block-paragraph">&ldquo;A stolen OAuth token or client secret reaches the API already authorized, with scopes someone approved months or years ago. Unless something about the request is out of place, it looks like the integration is doing its job.&rdquo;</p><p class="wp-block-paragraph">Which leaves MFA, conditional access, and sign-in alerts with nothing to act on. The <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-shinyhunters-oauth-saas-abuse-20260716-csa/" rel="noopener" title="Opens a new window" target="_blank">Cloud Security Alliance<span class="external-link-icon">Opens a new window <em class="fas fa-external-link-alt" aria-hidden="true"></em></span></a> found that standard sign-in monitoring flagged none of the Salesloft, Gainsight, or Klue incidents because the queries arrived through connected app sessions that were already authorized, not as new logins. Attribution across the campaign remains contested.</p><h2 class="wp-block-heading" id="h-what-a-small-team-can-actually-do"><strong>What a small team can actually do</strong></h2><p class="wp-block-paragraph">Woodyard&rsquo;s answer is less about technology than ownership. &ldquo;The gap is less about OAuth itself and more about whether anyone is managing the security posture of the apps holding those tokens.&rdquo;</p><p class="wp-block-paragraph">The gap is common. In CSA&rsquo;s 2025-26 survey of 420 security professionals, 58% said they struggle to enforce least-privilege access across their SaaS integrations, and 46% said they lack adequate visibility into non-human identities such as OAuth-connected applications.</p><p class="wp-block-paragraph">Start with what attackers go for: email, collaboration tools, your CRM. Many platforms export a list of connected apps and OAuth grants natively. Look for apps with broad read/write scopes, or none used in 90 days. Give every app you keep a named owner, and remove the ones nobody claims.</p><p class="wp-block-paragraph">Then rehearse the bad day. &ldquo;Find out now where token revocation lives in each app and who has permission to use it,&rdquo; Woodyard said. &ldquo;Resetting user passwords won&rsquo;t stop an attacker holding a valid token. You have to revoke the token itself, and an incident is a bad time to learn how.&rdquo;</p><p class="wp-block-paragraph">There&rsquo;s also a control most teams haven&rsquo;t used: restricting tokens to the IP ranges the vendor publishes. &ldquo;Both Drift and Gainsight had published theirs before they were breached,&rdquo; he said, and Salesforce lets customers restrict connected-app access by IP. Once an integration has a predictable footprint, a token arriving from a new address stands out.</p><p class="wp-block-paragraph">Kroll&rsquo;s advice points the same way: lock down vendor and remote-access accounts, keep logs that let you reconstruct what happened, and agree notification terms with suppliers before an incident rather than after one.</p><h2 class="wp-block-heading" id="h-where-this-goes-in-2027"><strong><strong>Where this goes in 2027</strong></strong></h2><p class="wp-block-paragraph">Non-human identities accounted for <a href="https://startwithidentity.com/reports/identity-breach-report-2026/" rel="noopener" title="Opens a new window" target="_blank">roughly a third of the identity breaches<span class="external-link-icon">Opens a new window <em class="fas fa-external-link-alt" aria-hidden="true"></em></span></a> analyzed for 2025-26, up from about 15% in 2021-22, and fan-out incidents &mdash; one credential reaching many customers &mdash; climbed to a fifth of cases.</p><p class="wp-block-paragraph">Now add agents. Every AI assistant wired into your CRM, drive, or mailbox holds exactly this kind of standing access: granted once, reviewed rarely, and useful to anyone who steals it. Kroll&rsquo;s report notes one open-source browser project that went from 25 security fixes a month in 2025 to 423 in April 2026, 271 of them produced by an AI model &mdash; vulnerabilities now found by machines faster than people can fix them.</p><p class="wp-block-paragraph">The insurance market is already asking the right question. As Katherine Keefe, Kroll&rsquo;s global cyber insurance industry lead, puts it, insurers and policyholders are moving from &ldquo;could this vendor be breached?&rdquo; to &ldquo;how many other relationships does one breach take down with it?&rdquo;</p><p class="wp-block-paragraph">If there is a single lesson to carry into 2027, it&rsquo;s that the dangerous credentials are the ones nobody remembers creating. CSA&rsquo;s guidance is to search specifically for access tied to abandoned pilots, proof-of-concept integrations, and deprecated tools, because those entries are the least likely to appear in a routine access review &mdash; and a four-year-old dormant credential is precisely what let the Klue breach happen.</p><p class="wp-block-paragraph">Start there. Put the review on the calendar for the first week of every quarter, and treat every new integration as something a named person has to own. It&rsquo;s the difference between reading about the next Klue breach and being named in it.</p><p class="wp-block-paragraph"></p>
+                                <!-- In-content advertisement placeholder -->
+                                <div class="my-cta listing-ads">
+                                    <div data-pogo='main'>
+                                                                            </div>
+                                </div>
+
+                                <p class="cat-tag-line">Categories: <a href="https://www.spiceworks.com/./articles/" rel="category tag">Articles</a>, <a href="https://www.spiceworks.com/./security/" rel="category tag">Security</a></p>
+                                <div class="article-tags">
+                                                                    </div>
+                                                                <!-- Newsletter subscription -->
+                                <div class="newsletter-box">
+                                    <div class="newsletter-subscribe">
+    <div class="img-loading">
+        <!--<img src="https://zd-brightspot.s3.us-east-1.amazonaws.com/wp-content/uploads/2026/03/25063728/img-loading.gif" width="80" height="80" alt="img loading" class="ani-loading">-->
+        <img src="https://zd-brightspot.s3.us-east-1.amazonaws.com/wp-content/uploads/2026/03/25073958/img-loading-circle-1-final.gif" width="400" height="300" alt="img loading">
+    </div>
+    <h2>Your Essential Daily Tech Brief</h2>
+    <p>Sign up for the Spiceworks Newsletter and stay ahead with a curated mix of expert advice, technical tips, and the trending discussions your peers are having right now.</p>
+
+    <div class="sucess-message" style="display: none;" id="response-message">
+        <i class="fa fa-check" data-unicode="f00c"></i>
+    </div>
+    <div class="error-message" style="display: none;" id="response-error">
+        <i class="fa fa-exclamation-triangle" data-unicode="f071"></i>
+    </div>
+    <form action="#" id="newsletter-form" method="post">
+        <!--<label for="email">Email</label>-->
+
+        <input name="email" id="txtUserEnteredEmail" type="email" class="emailaddress" placeholder="Email address" require />
+        <input type="submit" class="subcribe-button" disabled id="nlsubscribe" value="Subscribe" />
+        <span id="emailFeedback" class="email-error-m" ></span>
+        <div class="tacbox">
+            <input id="terms_policy" type="checkbox" name="terms" required />
+            <label for="checkbox">By subscribing to the Spiceworks Newsletter, you confirm that you are 18 years of age or older and agree to our <a href='https://www.ziffdavis.com/terms-of-use' target='_blank'>Terms of Use</a> and <a href='https://www.spiceworks.com/privacy' target='_blank'>Privacy Policy</a>.</label>
+        </div>
+    </form>
+
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+    form#newsletter-form {max-width: 525px;margin: 0px auto;}
+    .article-description .newsletter-subscribe {background: #F6F7F8;padding: 25px;text-align:center;position: relative;}
+    .article-description .newsletter-subscribe h2 {font-size:32px !important;color:#E5722D !important;line-height:38px !important;text-transform: uppercase;font-family:"Roboto Condensed"!important;margin: 0 0 10px;}
+    .article-description .newsletter-subscribe p {font-family: "Roboto" !important;font-size: 16px !important;line-height: 25px !important;margin: 0 auto 12px !important;max-width: 675px;display: table;}
+    .article-description .newsletter-subscribe .tacbox {padding:10px 0 6px 0;max-width:520px;margin: 0px auto;display: table;width: 100%;text-align: left;color: #000000;position:relative;}
+    .article-description .newsletter-subscribe .tacbox input, .article-description .newsletter-subscribe .tacbox label {display: inline-block;vertical-align: top;}
+    .article-description .newsletter-subscribe .tacbox input {width: 18px;margin:5px 5px 0px 0px;position: absolute;left: 0px;}
+    .article-description .newsletter-subscribe .tacbox label {width:100%; font-weight: normal;font-size: 14px;line-height: 20px;font-weight: normal !important;padding: 0 0 0 24px;}
+    .article-description .newsletter-subscribe .tacbox label a {font-size: 14px !important;line-height: 20px !important;font-family: "Roboto" !important;color: #000000 !important;text-decoration: underline;}
+    .article-description .newsletter-subscribe form input.emailaddress {border: 1px solid #BABCBD;font-size: 14px;color: #76797A;max-width: 410px;width: 100%;height:36px;line-height:28px;border-radius:3px;padding: 10px;margin: 0 10px 0 0px !important;}
+    .article-description .newsletter-subscribe input.subcribe-button {background-color: #EE7123 !important;border-radius:3px !important;font-size: 16px !important;line-height: 22px !important;padding: 7px 8px;height: 36px !important;width: 96px;font-weight: 500 !important;}
+    .sucess-message {font-size: 16px;color: #ffffff;background-color:#008841; border: 1px solid #008841;padding: 10px 12px;margin: 10px auto;border-radius: 3px;color: #ffffff;line-height: 19px;max-width: 520px;text-align: left;}
+    .error-message {font-size: 16px;background-color: #E51E17;border: 1px solid #E51E17;padding: 10px 12px;margin: 10px auto;border-radius: 3px;color: #ffffff;line-height: 19px;max-width: 520px;text-align: left;}
+    span.email-error-m {display: table;width: 100%;text-align:left;color: #D8000C;font-size: 14px;padding:6px 11px 0px;line-height: normal;max-width:520px;margin:0px auto;}
+    .article-description .newsletter-subscribe input.subcribe-button[disabled] {opacity: 0.7;}
+    .error-message i.fa.fa-exclamation-triangle {padding: 0 10px 0 0;}
+    .sucess-message i.fa.fa-check {border-radius: 100%;border: 2px solid #fff;padding:3px !important;font-size: 13px;vertical-align: top;margin-top: -2px;margin-right: 10px;}
+    .newsletter-subscribe .img-loading {overflow-x: hidden;overflow-y: hidden;animation: img-loading 2s ease-out infinite;margin-top: -130px;position: absolute;width: 100%;height: 100%;text-align: center;
+    background:#fcfcfc;opacity: 0.7;left: 0;top: 50%;display:none;}
+    .newsletter-subscribe .img-loading img {margin-top: -21px;opacity: 100%;position: relative;}
+    @media (max-width: 767px) {
+    .article-description .newsletter-subscribe form input.emailaddress {margin-right: 0px !important;}
+    .article-description .newsletter-subscribe input.subcribe-button {width: 100%;margin: 10px 0 0;max-width: 410px;}
+    .article-description .newsletter-subscribe .tacbox {max-width: 410px;}
+    }
+    </style>
+</div>                                </div>
+                                <!-- Bottom social share -->
+                                <div class="social-share-bottom">
+                                    <h4 class="share-title">Share This Article:</h4>
+                                    	<div class="social-share-icons">
+					<a
+				href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F"
+				class="social-share-icon social-share-facebook"
+				data-social-share="facebook"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Share on Facebook"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>			</a>
+					<a
+				href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F&#038;text=2026%20was%20the%20year%20the%20breach%20stopped%20being%20yours"
+				class="social-share-icon social-share-x"
+				data-social-share="x"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Share on X"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-7.4 8.46L23.3 22H16.6l-5.2-6.6L5.4 22H2.3l7.9-9.03L1.3 2h6.9l4.7 6.03L18.9 2Zm-1.2 18h1.7L7.4 4h-1.8l12.1 16Z"/></svg>			</a>
+					<a
+				href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.spiceworks.com%2Fsecurity%2F2026-was-the-year-the-breach-stopped-being-yours%2F"
+				class="social-share-icon social-share-linkedin"
+				data-social-share="linkedin"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Share on LinkedIn"
+			>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>			</a>
+			</div>
+	                                </div>
+                                                                                                                                <div class="gp-author-info-main gp-author-info-contributors">
+                                    <div class="gp-author-info">
+
+		<img  src= "https://secure.gravatar.com/avatar/0863f755b574670c4cc0395eeb901458bee33028a8edbd909266a262c6e9c5d9?s=96&d=404&r=g" alt="Mastufa Ahmed" class="avatar avatar-110 wp-user-avatar wp-user-avatar-110 alignnone photo" onerror="this.onerror=null;this.src='/wp-content/themes/spiceworks_main/assets/images/Default-Pic-150x150.png';">
+		<div class="gp-author-meta">
+
+			<div class="gp-author-name f-left"><a href="https://www.spiceworks.com/user/about/mastufa/" data-cms-ai="0" title="Mastufa Ahmed">Mastufa Ahmed</a><p class="em-company-name"></p></div>
+			<div class="f-right for-desktop"></div>
+				</div>
+			
+			<div class="gp-author-desc full-width">		
+				<div class="f-right for-mobile row"></div><div class="mobile-space"></div></div>
+
+    </div>                                </div>
+                                                                <!-- Community CTA -->
+                                <div class="take-me-to-community">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <svg class="community-icon" xmlns="http://www.w3.org/2000/svg" width="100" height="101" viewBox="0 0 100 101">
+                                                <image href="data:image/png;base64,UklGRsYBAABXRUJQVlA4TLkBAAAvYwAZEFehqG0kZ+43xx/hsVj1ciTmX4kANBFMbSP7/weemEwSSNrYfDz5FaZtw2S3p9R/wJRL5A4XgNKkGhhEAySu6zlAHQWMFTBWQJk6lCn7/6cjIaFEQkJCCegnJcCybTttc22HmUGJrLBaz3+KdvTu8yv+RPR/AjIT8R969NJfyd19G4aeUOXb8Sp0bYnSBP8T9RyzXjQF0A40lYUF/vpRcX4EVdp/a549jZOSLEDng6wsdNzIfHhpvHo27V+A6pX2cW2X9N1gAXBlG87pOyDtlnX54axwS4JH3e6sckVyqTvpOADFXf7q6886HdD1zD8y+45o3yUJ8gk6kF2kYOyGt4ZCGx14vOVWc8nNSUl4i90BxVW+9Pq6nvnbcZwNOZ2uPkinJix0hBo351w5HbGGnav8hJ60sVGFpu2CaAKijJsPKedODFGkD9KpHKJEpz0QBY5DzpljQEzHLoRoAqIJiCYgpnHLOeXyRIOYpA/SFQ+KFB2WIVHzmn2/Qzl0uth/Vo5sTseebamjz4a54zsMoXfTZI3WbrKGAWsYsIYBaxiwhgFrGLCGAWsYsIYBaxjYwf/2zEQA" width="100" height="101" />
+                                            </svg>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="take-me-text">
+                                                <span>Do you still have questions? Head over to the Spiceworks Community to find answers.</span>
+                                                <div><a href="https://community.spiceworks.com/" class="take-me-btn">Take me to Community</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        <!-- ==================== SIDEBAR ==================== -->
+                        <div class="article-sidebar">
+                            <aside role="complementary">
+                                <div class="adcode-sidebar-one article-mobile-ads">
+                                    <div data-pogo="sidebar"></div>
+                                </div>
+                                                                                                <div class="sidebar-widget community-widget">
+                                        <div class="spiceworks-section">
+        <div class="popular-section-h5">Spiceworks Community</div>
+                                <div class="left-content-home">
+                <div class="content-description">
+                    <div class="MixedUseItem-content">
+                        <div class="MixedUseItem-headline popular-list" style="padding-bottom:8px;margin-bottom:8px;">
+                            <p><a class="feedlink0" href="https://community.spiceworks.com/t/cool-or-weird-humanoid-battle-bots-real-steel-for-real/1260836" title="Cool or Weird? Humanoid Battle Bots (Real Steel, for real)" rel="noopener" target="_blank">Cool or Weird? Humanoid Battle Bots (Real Steel, for real)</a></p>
+                            <div class="feedc">Last week, in my Cool or Weird poll about robot delivery drones and bots, opinions were mixed on whether or not you would want...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                <div class="left-content-home">
+                <div class="content-description">
+                    <div class="MixedUseItem-content">
+                        <div class="MixedUseItem-headline popular-list" style="padding-bottom:8px;margin-bottom:8px;">
+                            <p><a class="feedlink1" href="https://community.spiceworks.com/t/spark-pro-series-16-december-2026/1261010" title="Spark! Pro Series - 16 December 2026" rel="noopener" target="_blank">Spark! Pro Series - 16 December 2026</a></p>
+                            <div class="feedc">Today in History: 16 December 1431 – King Henry VI of England, aged seven, is crowned King of France at Notre Dame, Paris, becoming...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                <div class="left-content-home">
+                <div class="content-description">
+                    <div class="MixedUseItem-content">
+                        <div class="MixedUseItem-headline popular-list" style="padding-bottom:8px;margin-bottom:8px;">
+                            <p><a class="feedlink2" href="https://community.spiceworks.com/t/when-your-company-picked-a-new-erp-did-it-get-a-real-say/1260993" title="When your company picked a new ERP, did IT get a real say?" rel="noopener" target="_blank">When your company picked a new ERP, did IT get a real say?</a></p>
+                            <div class="feedc">Seeing a lot of threads where finance or ops chooses the ERP and IT inherits it afterwards: the integrations, the user accounts, the data...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <a class="coc" href="https://community.spiceworks.com" target="_blank" rel="noopener"> Check out the Community</a>
+    </div>
+                                    </div>
+                                <div class="sidebar-widget recent-articles-widget">
+                                            <div class="recent-posts-section popular-section">
+        <div class="recent-posts-section-h5 popular-section-h5">Recent Articles</div>        
+        <ul class="custom-recent-posts">
+                            <li>
+                                <div class="recent-pleft">    
+                    <a href="https://www.spiceworks.com/ai/how-native-ai-workflows-are-replacing-glue-code-in-2027/">How native AI workflows are replacing glue code in 2027</a>
+                    <span class="post-date recent-Adate">December 15, 2026</span>
+                </div>
+                    <a href="https://www.spiceworks.com/ai/how-native-ai-workflows-are-replacing-glue-code-in-2027/" class="recent-pright">
+                        <img src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/glue-codes.jpg?w=150&h=150&crop=1" alt="How native AI workflows are replacing glue code in 2027" title="How native AI workflows are replacing glue code in 2027" width="150" height="auto" />
+                    </a>                
+                
+                </li>
+                            <li>
+                                <div class="recent-pleft">    
+                    <a href="https://www.spiceworks.com/ai/your-microsoft-365-tenant-is-filling-up-with-ai-agents-nobody-owns/">Your Microsoft 365 tenant is filling up with AI agents nobody owns</a>
+                    <span class="post-date recent-Adate">December 14, 2026</span>
+                </div>
+                    <a href="https://www.spiceworks.com/ai/your-microsoft-365-tenant-is-filling-up-with-ai-agents-nobody-owns/" class="recent-pright">
+                        <img src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/Microsoft-365-agents.jpg?w=150&h=150&crop=1" alt="Your Microsoft 365 tenant is filling up with AI agents nobody owns" title="Your Microsoft 365 tenant is filling up with AI agents nobody owns" width="150" height="auto" />
+                    </a>                
+                
+                </li>
+                            <li>
+                                <div class="recent-pleft">    
+                    <a href="https://www.spiceworks.com/ai/your-ai-assistant-has-a-supply-chain-you-havent-audited/">Your AI assistant has a supply chain you haven&#8217;t audited</a>
+                    <span class="post-date recent-Adate">December 14, 2026</span>
+                </div>
+                    <a href="https://www.spiceworks.com/ai/your-ai-assistant-has-a-supply-chain-you-havent-audited/" class="recent-pright">
+                        <img src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/AI-supply-chain.jpg?w=150&h=150&crop=1" alt="Your AI assistant has a supply chain you haven&#8217;t audited" title="Your AI assistant has a supply chain you haven&#8217;t audited" width="150" height="auto" />
+                    </a>                
+                
+                </li>
+                            <li>
+                                <div class="recent-pleft">    
+                    <a href="https://www.spiceworks.com/ai/how-ai-agents-will-reshape-enterprise-collaboration-in-2027/">How AI agents will reshape enterprise collaboration in 2027</a>
+                    <span class="post-date recent-Adate">December 11, 2026</span>
+                </div>
+                    <a href="https://www.spiceworks.com/ai/how-ai-agents-will-reshape-enterprise-collaboration-in-2027/" class="recent-pright">
+                        <img src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/AI-enterprise-collaboration.jpg?w=150&h=150&crop=1" alt="How AI agents will reshape enterprise collaboration in 2027" title="How AI agents will reshape enterprise collaboration in 2027" width="150" height="auto" />
+                    </a>                
+                
+                </li>
+                            <li>
+                                <div class="recent-pleft">    
+                    <a href="https://www.spiceworks.com/it-careers/it-job-watch-general-it-incident-manager/">IT Job Watch: General IT incident manager</a>
+                    <span class="post-date recent-Adate">December 11, 2026</span>
+                </div>
+                    <a href="https://www.spiceworks.com/it-careers/it-job-watch-general-it-incident-manager/" class="recent-pright">
+                        <img src="https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/General-IT-incident-manager.jpg?w=150&h=150&crop=1" alt="IT Job Watch: General IT incident manager" title="IT Job Watch: General IT incident manager" width="150" height="auto" />
+                    </a>                
+                
+                </li>
+                    </ul>
+                                        </div>
+                                                                <div class="adcode-sidebar-two">
+                                    <script type="text/javascript">
+    $stick = $('.adcode-sidebar-two');
+    jQuery(function($) {
+      function fixDiv() {
+        var $cache = $('#sidebar-bottom-ad');
+        if ($(window).scrollTop() > $stick.offset().top)
+          $cache.css({
+            'position': 'fixed',
+            'top': '30px',
+            'padding': '0px 20px 0px 0px',
+            'margin': '0px 0px 0px 0px'
+          });
+        else
+          $cache.css({
+            'position': 'static',
+            'padding': '30px 0px 0px 0px',
+            'margin': '0px 0px 0px 0px'
+          });
+      }
+      $(window).scroll(fixDiv);
+      fixDiv();
+    });
+</script>
+                                    <div data-pogo="sidebar" id="sidebar-bottom-ad"></div>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Bottom full-width advertisement -->
+            <div class="article-details-ads">
+                <div style="margin-top: 20px" class="centerthe1">
+                    <div data-pogo="footer"></div>
+                </div>
+            </div>
+            <!-- start Recommended Reads section -->
+            <div class="new_recommended_reads">
+                <div class="sw-container">
+                    <div class="r-reads-footer">
+                        <h2>Recommended Reads</h2>
+                        <div class="r-read-main"><div class="r-read-container">            
+            <div class="r-read-list">
+                <div class="r-read-list-inner">
+                    <a href="https://www.spiceworks.com/security/finding-and-fixing-p-256-certificate-chains-before-the-2027-deadlines/" class="content-page-recommended-article-0" title="Finding and fixing P-256 certificate chains before the 2027 deadlines">
+                                                    <div class="related-thumb r-reads-thum">
+                                <img alt="P Certifucates" src='https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/P-256-certifucates.jpg?w=356' width='400' >                                    
+                                </div>
+                                            </a>
+                    <div class="show-category">
+                        <a href="https://www.spiceworks.com/./security/">Security</a>                    </div>
+                    <a href="https://www.spiceworks.com/security/finding-and-fixing-p-256-certificate-chains-before-the-2027-deadlines/" class="content-page-recommended-article-0" title="Finding and fixing P-256 certificate chains before the 2027 deadlines">
+                        <span class="r-reads-title"><h3>Finding and fixing P-256 certificate chains before the 2027 deadlines</h3></span>
+                    </a>                    
+                </div>
+            </div>
+                        
+            <div class="r-read-list">
+                <div class="r-read-list-inner">
+                    <a href="https://www.spiceworks.com/it-spending/what-does-the-44b-crowdstrike-zscaler-deal-mean-for-sme/" class="content-page-recommended-article-0" title="What does the $44B CrowdStrike–Zscaler deal mean for SME">
+                                                    <div class="related-thumb r-reads-thum">
+                                <img alt="Crowdstrike Zscaler Deal" src='https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/Crowdstrike-Zscaler-deal.jpg?w=300' width='400' >                                    
+                                </div>
+                                            </a>
+                    <div class="show-category">
+                        <a href="https://www.spiceworks.com/./it-spending/">IT Spending</a>                    </div>
+                    <a href="https://www.spiceworks.com/it-spending/what-does-the-44b-crowdstrike-zscaler-deal-mean-for-sme/" class="content-page-recommended-article-0" title="What does the $44B CrowdStrike–Zscaler deal mean for SME">
+                        <span class="r-reads-title"><h3>What does the $44B CrowdStrike–Zscaler deal mean for SME</h3></span>
+                    </a>                    
+                </div>
+            </div>
+                        
+            <div class="r-read-list">
+                <div class="r-read-list-inner">
+                    <a href="https://www.spiceworks.com/ai/agentic-ai-poses-new-security-risks-for-it/" class="content-page-recommended-article-0" title="What are the security risks of agentic AI for IT teams?">
+                                                    <div class="related-thumb r-reads-thum">
+                                <img alt="Shutterstock 2026 was the year the breach stopped being yours" src='https://www.spiceworks.com/wp-content/uploads/sites/3/2026/03/shutterstock_2447740509.jpg?w=356' width='400' >                                    
+                                </div>
+                                            </a>
+                    <div class="show-category">
+                        <a href="https://www.spiceworks.com/./ai/">AI</a>                    </div>
+                    <a href="https://www.spiceworks.com/ai/agentic-ai-poses-new-security-risks-for-it/" class="content-page-recommended-article-0" title="What are the security risks of agentic AI for IT teams?">
+                        <span class="r-reads-title"><h3>What are the security risks of agentic AI for IT teams?</h3></span>
+                    </a>                    
+                </div>
+            </div>
+                        
+            <div class="r-read-list">
+                <div class="r-read-list-inner">
+                    <a href="https://www.spiceworks.com/ai/why-shadow-ai-policies-are-failing-in-enterprises/" class="content-page-recommended-article-0" title="Why shadow AI policies are failing enterprises">
+                                                    <div class="related-thumb r-reads-thum">
+                                <img alt="Shadow Ai" src='https://www.spiceworks.com/wp-content/uploads/sites/3/2026/06/Shadow-AI.jpg?w=251' width='400' >                                    
+                                </div>
+                                            </a>
+                    <div class="show-category">
+                        <a href="https://www.spiceworks.com/./ai/">AI</a>                    </div>
+                    <a href="https://www.spiceworks.com/ai/why-shadow-ai-policies-are-failing-in-enterprises/" class="content-page-recommended-article-0" title="Why shadow AI policies are failing enterprises">
+                        <span class="r-reads-title"><h3>Why shadow AI policies are failing enterprises</h3></span>
+                    </a>                    
+                </div>
+            </div>
+                        
+            <div class="r-read-list">
+                <div class="r-read-list-inner">
+                    <a href="https://www.spiceworks.com/ai/ai-has-transformed-network-monitoring-heres-how-to-adapt/" class="content-page-recommended-article-0" title="How has AI redefined network monitoring for modern Infrastructure teams?">
+                                                    <div class="related-thumb r-reads-thum">
+                                <img alt="Shutterstock 2026 was the year the breach stopped being yours" src='https://www.spiceworks.com/wp-content/uploads/sites/3/2025/08/shutterstock_2216535685.jpg?w=356' width='400' >                                    
+                                </div>
+                                            </a>
+                    <div class="show-category">
+                        <a href="https://www.spiceworks.com/./ai/">AI</a>                    </div>
+                    <a href="https://www.spiceworks.com/ai/ai-has-transformed-network-monitoring-heres-how-to-adapt/" class="content-page-recommended-article-0" title="How has AI redefined network monitoring for modern Infrastructure teams?">
+                        <span class="r-reads-title"><h3>How has AI redefined network monitoring for modern Infrastructure teams?</h3></span>
+                    </a>                    
+                </div>
+            </div>
+                        
+            <div class="r-read-list">
+                <div class="r-read-list-inner">
+                    <a href="https://www.spiceworks.com/security/why-post-quantum-readiness-belongs-in-your-2027-hardware-budget/" class="content-page-recommended-article-0" title="Why post-quantum readiness belongs in your 2027 hardware budget">
+                                                    <div class="related-thumb r-reads-thum">
+                                <img alt="Post Quantum Readiness" src='https://www.spiceworks.com/wp-content/uploads/sites/3/2026/12/post-quantum-readiness.jpg?w=379' width='400' >                                    
+                                </div>
+                                            </a>
+                    <div class="show-category">
+                        <a href="https://www.spiceworks.com/./security/">Security</a>                    </div>
+                    <a href="https://www.spiceworks.com/security/why-post-quantum-readiness-belongs-in-your-2027-hardware-budget/" class="content-page-recommended-article-0" title="Why post-quantum readiness belongs in your 2027 hardware budget">
+                        <span class="r-reads-title"><h3>Why post-quantum readiness belongs in your 2027 hardware budget</h3></span>
+                    </a>                    
+                </div>
+            </div>
+            </div></div>                    </div>
+                </div>
+            </div>
+            <!-- end Recommended Reads section -->
+    </main>
+    <script>
+    $(document).ready(function () {
+        var relUrl = "h";
+        $('.check-email-verification .close').click(function(e) {
+            window.location.href = relUrl;
+        });
+    }); 
+    </script>
+    <script>
+    jQuery(document).ready(function(){
+    var submitIcon = jQuery('.searchbox-icon');
+    var inputBox = jQuery('.searchbox-input');
+    var searchBox = jQuery('.searchbox');
+    var isOpen = false;
+    submitIcon.click(function(){
+        if(isOpen == false){
+            searchBox.addClass('searchbox-open');
+            inputBox.focus();
+            isOpen = true;
+        } else {
+            searchBox.removeClass('searchbox-open');
+            inputBox.focusout();
+            isOpen = false;
+        }
+    });
+        submitIcon.mouseup(function(){
+            return false;
+        });
+    searchBox.mouseup(function(){
+            return false;
+        });
+        jQuery(document).mouseup(function(){
+            if(isOpen == true){
+                jQuery('.searchbox-icon').css('display','block');
+                submitIcon.click();
+            }
+        });
+    });
+    function buttonUp(){
+        var inputVal = jQuery('.searchbox-input').val();
+        inputVal = $.trim(inputVal).length;
+        if( inputVal !== 0){
+            jQuery('.searchbox-icon').css('display','none');
+        } else {
+            jQuery('.searchbox-input').val('');
+            jQuery('.searchbox-icon').css('display','block');
+        }
+    }
+    jQuery(document).ready(function() {
+        jQuery('.searchBox-clear-q button, .search-results-form .searchBox-clear').keypress(function(event) {
+            if (event.keyCode === 13) {
+                jQuery(this).click();
+            }
+        });
+        jQuery('.lean-navbar-drawer .search-wrapper label.search-icon input, .search-results-form .search-icon input').on('focus', function(){
+            jQuery('.fa-search').addClass('focus');
+        });
+        jQuery('.lean-navbar-drawer .search-wrapper label.search-icon input, .search-results-form .search-icon input').on('focusout', function(){
+            jQuery('.fa-search').removeClass('focus');
+        });
+        jQuery(".search-box-results .search-box-results-entry:last-child").focusout(function(){
+            jQuery('.search-box-results').hide();
+        });
+    });
+    </script>
+<footer id="footer-main" data-footer="site-footer" class="site-footer" role="contentinfo">
+    <div class="site-footer--auxiliary">
+                 <div id="block-8" class="widget widget_block"><a data-text="spiceworks-logo" class="site-footer_link site-footer_brand" href="https://www.spiceworks.com/"><span class="external-link-icon">spiceworks</span></a></div>        <ul class="site-footer_menu site-footer_menu--auxiliary-links">
+            <li id="menu-item-3176771" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176771 site-footer_menu-item"><a href="/about/" class="site-footer_link">About</a></li>
+<li id="menu-item-3176772" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176772 site-footer_menu-item"><a href="/contact/" class="site-footer_link">Contact</a></li>
+<li id="menu-item-3176773" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176773 site-footer_menu-item"><a target="_blank" rel="noopener" href="https://community.spiceworks.com/c/spiceworks-support/34/" class="site-footer_link">Support</a></li>
+<li id="menu-item-3176774" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176774 site-footer_menu-item"><a target="_blank" rel="noopener" href="https://swzd.com/" class="site-footer_link">Advertise</a></li>
+<li id="menu-item-3176776" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176776 site-footer_menu-item"><a href="https://spiceworks.com/press/" class="site-footer_link">Press / Media</a></li>
+<li id="menu-item-3176777" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176777 site-footer_menu-item"><a target="_blank" rel="noopener" href="https://swzd.com/careers/" class="site-footer_link">Careers</a></li>
+<li id="menu-item-3176778" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176778 site-footer_menu-item"><a href="/spiceworld/" class="site-footer_link">SpiceWorld</a></li>
+<li id="menu-item-3176780" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176780 site-footer_menu-item"><a href="/about-editorial/" class="site-footer_link">About Editorial</a></li>
+            <li class="site-footer_menu-item site-footer_menu-item--social-links">
+                <ul class="site-footer_menu site-footer_menu--social-links">
+                    <div id="block-9" class="widget widget_block"><ul class="site-footer_menu site-footer_menu--social-links">
+<li class="site-footer_menu-item site-footer_menu-item--social-facebook"><a data-text="social-facebook" class="site-footer_link " href="https://www.facebook.com/Spiceworks/" rel="dofollow" title="Follow on facebook"><span class="external-link-icon">Follow on Facebook</span></a></li><li class="site-footer_menu-item site-footer_menu-item--social-twitter"><a data-text="social-twitter" class="site-footer_link " href="https://x.com/Spiceworks/" rel="dofollow" title="Follow on twitter"> <svg viewBox="0 0 24 24" aria-hidden="true" class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-1plcrui r-lrvibr r-18jsvk2 r-rxcuwo r-1777fci r-m327ed r-494qqr"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></g></svg> </a></li><li class="site-footer_menu-item site-footer_menu-item--social-linkedin"><a data-text="social-linkedin" class="site-footer_link " href="https://www.linkedin.com/company/spiceworks/" rel="dofollow" title="Follow on linkedin"><span class="external-link-icon">Follow on Linkedin</span></a></li><li class="edfm-icon-youtube rss site-footer_menu-item site-footer_menu-item--social"><a class="site-footer_link " rel="dofollow" href="https://www.youtube.com/@spiceworks/" data-text="social-youtube" title="Follow on youtube"><i class="fa fa-youtube" style="margin:8px 0px 0px 6px"></i></a></li><li class="edfm-icon-linkedin rss site-footer_menu-item site-footer_menu-item--social"><a class="site-footer_link " href="https://www.spiceworks.com/rss-feeds/" data-text="social-rss" rel="dofollow" title="RSS feed"><i class="fa fa-rss" style="margin:8px 0px 0px 7px"></i></a></li>
+</ul></div>                </ul>
+            </li>
+        </ul>
+        <ul class="site-footer_menu site-footer_menu--legal">
+            <li id="menu-item-3176781" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176781 site-footer_menu-item"><a href="/sitemap/" class="site-footer_link">Sitemap</a></li>
+<li id="menu-item-3176782" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176782 site-footer_menu-item"><a href="/privacy/" class="site-footer_link">Privacy Policy</a></li>
+<li id="menu-item-3176783" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176783 site-footer_menu-item"><a target="_blank" rel="noopener" href="https://www.ziffdavis.com/terms-of-use" class="site-footer_link">Terms of Use</a></li>
+<li id="menu-item-3176784" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176784 site-footer_menu-item"><a href="/privacy/cookies/" class="site-footer_link">Cookie Policy</a></li>
+<li id="menu-item-3176785" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176785 site-footer_menu-item"><a target="_blank" rel="noopener" href="https://community.spiceworks.com/faq" class="site-footer_link">Guidelines</a></li>
+<li id="menu-item-3176786" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176786 site-footer_menu-item"><a href="/accessibility-statement/" class="site-footer_link">Accessibility Statement</a></li>
+<li id="menu-item-3176787" class="site-footer_link menu-item menu-item-type-custom menu-item-object-custom menu-item-3176787 site-footer_menu-item"><a target="_blank" rel="noopener" href="https://dsar.spiceworks.com/" class="site-footer_link">Do Not Sell my Personal Information</a></li>
+            <li class="site-footer_menu-item site-footer_copyright">
+                <div id="block-7" class="widget widget_block widget_text">
+<p class="wp-block-paragraph"></p>
+</div><div id="block-10" class="widget widget_block">© Copyright 2006 - 2026 Spiceworks Inc.</div>            </li>
+        </ul>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/sites/3/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/spiceworks_main/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="recaptcha-js-js" src="https://www.google.com/recaptcha/api.js??render=6LcGSvYiAAAAAEIee_n3eNYguqzTe_TJfCH4YuLj&#038;ver=2.2"></script>
+<script id="newsletter-ajax-script-js-extra">
+var newsletterAjax = {"ajaxurl":"https://www.spiceworks.com/wp-admin/admin-ajax.php","nonce":"817be11ac6","client_ip":"172.71.160.26","id_service_newsletter_api_token":"Q_KmPfPBhI0Zg0R4pgD_Td9kMToEvfxis_VVaD6zOfo","id_service_newsletter_api_endpoint":"https://accounts.spiceworks.com/api/public/v1/newsletters/community_user_newsletters_subscribe"};
+//# sourceURL=newsletter-ajax-script-js-extra
+</script>
+<script type="text/javascript" src="https://www.spiceworks.com/_static/??-eJxtjEkOAjEMBD9ExiziiHhLFsM4JE6U9mh4PswBwYFjqbqa1u5iU2M16mW5i4LiAmvVKa8obMaDMuhLzmf/dIhDuk0ZO/pzgRbFF4fZD97qX/40orEsibH5JDCaW3tgqqLvxbVeQjikczrtw+2Y8gtHgD7r" ></script><script id="wp-i18n-js" src="https://www.spiceworks.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-parsely-loader-js-before">
+window.wpParselySiteId = 'spiceworks.com';
+//# sourceURL=wp-parsely-loader-js-before
+</script>
+<script id="wp-parsely-loader-js" src="https://www.spiceworks.com/wp-content/mu-plugins/wp-parsely-3.26/build/loader.js?ver=ecf94842061bea03d54b"></script>
+<script id="parsely-cfg" data-parsely-site="spiceworks.com" src="https://cdn.parsely.com/keys/spiceworks.com/p.js?ver=3.26.1"></script>
+<script type="text/javascript" src="https://www.spiceworks.com/_static/??-eJyVjEEKwkAMAD9kjGA99CC+JWmyZUvcLJsUwdcrguDV08xlBh8dFm+pLbHbvtYW+BRQqemjkkGpahLIezXBJDYFL98ksIyPyXGLA/716h4JxT11QKd8o/3ebvfrRLww0zSfLuftBWGBP3o=" ></script><script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"257952105","post":"3185691","tz":"0","srv":"www.spiceworks.com","hp":"vip","j":"1:16.5"} ]);
+_stq.push([ "clickTrackerInit", "257952105", "3185691" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202651.js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://www.spiceworks.com/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://www.spiceworks.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+<script>
+	  //sr-1033-added the script for copy paste the table of content right side 
+        var elmnt = document.getElementsByClassName("right-section-1")[0];
+        if (typeof elmnt !== 'undefined') {
+        	var cln = elmnt.cloneNode(true);
+        	if (typeof cln !== 'undefined') {
+        		$('.adcode-sidebar-two').append(cln);
+        	}
+      	}
+        $('.adcode-sidebar-two .right-section-1 ul:nth-child(2)').addClass("right-section-2");
+        $(".btn-overflow1").click(function(){
+        $(".new_recommended_reads .right-section-1 ul:nth-child(2)").toggleClass("right-section-2");
+        });
+     
+   
+     $('.right-section-1 h3, .right-section-1 h2').addClass('up-arrow');
+     if ($(window).width() < 3000 && $(window).width() > 768 ) {
+     $stick = $('.adcode-sidebar-two ');
+		jQuery(function($) {
+		  function fixDiv() {
+		    var $cache = $('.adcode-sidebar-two .right-section-1');
+		    if ($(window).scrollTop() > $stick.offset().top)
+		      $cache.css({
+		        'position': 'fixed',
+		        'top': '285px',
+		        'padding': '0px 0px 0px 16px',
+		        'width': '24%',
+		        'z-index':'0'
+		      });
+		    else
+		      $cache.css({
+		        'position': 'static',
+		        'padding': '0px 0px 0px 16px',
+		        'width': '95%'
+		      });
+		  }
+		  $(window).scroll(fixDiv);
+		  fixDiv();
+		});
+
+	}
+
+   if ($(window).width() < 767) {
+        var elmnt = document.getElementsByClassName("right-section-1")[0];
+        var cln = elmnt.cloneNode(true);
+        $('.new_recommended_reads').append(cln);
+    }
+
+   // Delegated, not bound to the headings: header.php's ready handler swaps
+   // every .right-section-1 <h3> for a new <h2> after this runs, which threw
+   // away a directly bound handler - so the mobile TOC bar never opened.
+   // Toggles only the tapped block's list; picking a link closes the bar.
+   $(document).on('click', '.right-section-1 h3, .right-section-1 h2, .right-section-1 h4', function() {
+   $(this).closest('.right-section-1').find('ul').toggleClass("toggleClas");
+   });
+   $(document).on('click', '.new_recommended_reads .right-section-1 a', function() {
+   $(this).closest('.right-section-1').find('ul').removeClass("toggleClas");
+   });
+//End sr-added the script for copy paste the table of content right side 
+//sr-add-for-scroll-issue
+$("a[href='#']").attr('href', 'javascript:void(0)');
+//End sr-add-for-scroll-issue
+</script>
+
+<!-- Aberdeen Pixel's -->
+<script async id="tbw_pixel" type="text/javascript" src="https://d26x5ounzdjojj.cloudfront.net/tbw/pixels/L3600c451a44ee7b6.js" tbw_site_id="L3600c451a44ee7b6" tbw_segment="security" tbw_log="1"></script>
+<!-- End Aberdeen Pixel's -->
+
+<script type="text/javascript">
+jQuery('.n-12,.new-13').prev().addClass('hide-last-one-c');
+</script>
+<script>
+jQuery(document).ready(function(title) {
+  jQuery('a:not([title])').each(function(t){
+  jQuery(this).attr('title',jQuery(this).text().trim());
+});
+});
+</script>
+
+<!--Top nav search: send Enter to the default WordPress search (/?s=keyword)-->
+<script>
+    (function () {
+        var searchUrl = "https:\/\/www.spiceworks.com\/";
+        var selector = '.search-wrapper input.search-input';
+
+        function goToSearch(input, event) {
+            var keyword = (input.value || '').trim();
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (keyword !== '') {
+                window.location.href = searchUrl + '?s=' + encodeURIComponent(keyword);
+            }
+        }
+
+        // Capture phase on window runs before global-nav.js's own handlers,
+        // so its default search redirect never fires.
+        window.addEventListener('keydown', function (event) {
+            var input = event.target;
+            if ((event.key === 'Enter' || event.keyCode === 13) && input.matches && input.matches(selector)) {
+                goToSearch(input, event);
+            }
+        }, true);
+
+        window.addEventListener('submit', function (event) {
+            var input = event.target.querySelector && event.target.querySelector(selector);
+            if (input) {
+                goToSearch(input, event);
+            }
+        }, true);
+    })();
+</script>
+
+
+<!--Zoho session--> 
+<script>
+    $( document ).ready(function() {    
+        $("#zoho_session_starter").click(function(){
+            $('#zoho_session_starter').attr('disabled','disabled');
+            $("#zoho_session_starter").html("Starting Session...");
+            $.ajax({
+                 type : "POST",
+                 dataType : "json",
+                 url : 'https://www.spiceworks.com/wp-admin/admin-ajax.php',
+                 data : {
+                    action: "start_zoho_session",
+                    nonce: 'f7d7d2b313',
+                 },
+                 success: function(response) {
+                        var result;
+                        result = JSON.parse(response);
+                        if(typeof result.representation!=='undefined' && typeof result.representation.session_id!=='undefined' && result.representation.session_id>1){
+                            if(typeof result.representation.technician_url!=='undefined'){  
+                                window.open(result.representation.technician_url);
+                            }
+                        }else{
+                            if(typeof result.error!=='undefined' &&typeof result.error.message!=='undefined'){
+                                alert("Error: " + result.error.message);
+                            }
+                        }
+                        $('#zoho_session_starter').removeAttr('disabled');
+                        $("#zoho_session_starter").html("Start remote session");
+                    }
+                });                
+        }); 
+    });
+</script>
+<!---->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Fix 1: Replace href="blank"
+  document.querySelectorAll('a[href="blank"]').forEach(link => {
+    link.setAttribute('href', '#');
+  });
+
+  // Fix 2: Replace broken X link
+  const newUrl = "https://x.com/Spiceworks/"; // update this
+
+  document.querySelectorAll(
+    'a[href*="x.com/ToolboxforB2B"], a[href*="x.com/toolboxsecurity"]'
+  ).forEach(link => {
+    link.setAttribute('href', newUrl);
+  });
+
+});
+</script>
+	<!-- LinkedIn Pixels Start -->
+	<script type="text/javascript"> _linkedin_partner_id = "6488140"; window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []; window._linkedin_data_partner_ids.push(_linkedin_partner_id); </script><script type="text/javascript"> (function(l) { if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])}; window.lintrk.q=[]} var s = document.getElementsByTagName("script")[0]; var b = document.createElement("script"); b.type = "text/javascript";b.async = true; b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js"; s.parentNode.insertBefore(b, s);})(window.lintrk); </script> <noscript> <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=6488140&fmt=gif" /> </noscript>
+	<!-- LinkedIn Pixels End -->
+</body>
+</html>

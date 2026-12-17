@@ -7,6 +7,8 @@
 - Bluesky posts keep their attached images, and posts with only images are extracted.
 - Wix Blog posts show full-size images instead of blurred placeholders and Giphy GIFs instead of a dead video, keep line breaks inside paragraphs and quotes, and no longer start with the author, dates and reading time.
 - The Independent articles no longer show the share and comments icons under the date or "open image in gallery" buttons on photos.
+- Links no longer end with a screen-reader label such as "Opens in a new window".
+- Spiceworks articles no longer end with the category line, author card and community banner.
 
 ## 1.0.2 — 2026-11-20
 

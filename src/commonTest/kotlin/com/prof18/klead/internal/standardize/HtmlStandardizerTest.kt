@@ -2483,6 +2483,47 @@ class HtmlStandardizerTest {
     }
 
     @Test
+    fun `new window labels inside links are removed`() {
+        val article = article(
+            """<article>
+                <p>When <a href="/a" title="Opens a new window">Klue was breached<span class="external-link-icon">Opens a new window <em class="fas" aria-hidden="true"></em></span></a>, nobody guessed.</p>
+                <p>Read <a href="/b">the report <span>(opens in a new tab)</span></a> today.</p>
+                <p><a href="/c"><span class="media"><img src="/photo.jpg" alt="Photo"><span>Opens in new window</span></span></a></p>
+            </article>""",
+        )
+
+        HtmlStandardizer.apply(article, title = null)
+
+        assertEquals(
+            listOf("When Klue was breached, nobody guessed.", "Read the report today.", ""),
+            article.select("p").map { it.text() },
+        )
+        assertNotNull(article.selectFirst("a[href=/c] img"))
+    }
+
+    @Test
+    fun `new window wording that is link text or prose is preserved`() {
+        val article = article(
+            """<article>
+                <p><a href="/a"><span>Opens in a new window</span></a></p>
+                <p><a href="/b">Why <span>a link that opens in a new window</span> is bad</a></p>
+                <p>The preview <span>opens in a new window</span>.</p>
+            </article>""",
+        )
+
+        HtmlStandardizer.apply(article, title = null)
+
+        assertEquals(
+            listOf(
+                "Opens in a new window",
+                "Why a link that opens in a new window is bad",
+                "The preview opens in a new window.",
+            ),
+            article.select("p").map { it.text() },
+        )
+    }
+
+    @Test
     fun `code language is not read from a wrapper above the content`() {
         val content = Ksoup.parse("<div class=\"post\"><article><pre><code>val x = 1</code></pre></article></div>")
             .selectFirst("article")!!
