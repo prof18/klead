@@ -27,6 +27,9 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
     // List items and table cells render their blocks as inline flow, where tags cannot sit on their own lines.
     private var insideInlineFlow = false
 
+    // Captions of imageless figures, rendered in place among the figure's blocks instead of after an image.
+    private val textFigureCaptions = HashSet<Element>()
+
     fun write(root: Element): String {
         collectFootnotes(root)
         val body = renderBlocks(root.childNodes(), listDepth = 0)
@@ -170,6 +173,8 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
             "picture" -> element.select("img").firstOrNull()?.let { renderImage(it, baseUrl) }.orEmpty()
 
             "figure" -> renderFigure(element, listDepth)
+
+            "figcaption" if element in textFigureCaptions -> renderFigcaption(element)
 
             "table" -> renderTable(element)
 
@@ -450,12 +455,23 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
             .distinctBy(::imageDedupKey)
             .joinToString("\n") { renderImage(it, baseUrl) }
             .trim()
-        val caption = element.select("figcaption").firstOrNull()?.let { renderCaptionInline(it).trim() }
-        return listOfNotNull(
-            imageMarkdown.takeIf { it.isNotBlank() },
-            caption?.takeIf { it.isNotBlank() }?.let { "*$it*" },
-        ).joinToString("\n\n").ifBlank { renderChildBlocks(element, listDepth) }
+        val caption = element.selectFirst("figcaption")
+        if (imageMarkdown.isBlank() && caption != null && element.hasTextBlockOutsideCaption()) {
+            // A captioned list, table or code block: the caption stays where the page puts it.
+            textFigureCaptions.add(caption)
+            return renderChildBlocks(element, listDepth)
+        }
+        return listOfNotNull(imageMarkdown, caption?.let(::renderFigcaption))
+            .filter { it.isNotBlank() }
+            .joinToString("\n\n")
+            .ifBlank { renderChildBlocks(element, listDepth) }
     }
+
+    private fun renderFigcaption(element: Element): String =
+        renderCaptionInline(element).trim().let { if (it.isBlank()) "" else "*$it*" }
+
+    private fun Element.hasTextBlockOutsideCaption(): Boolean =
+        select("p, ul, ol, blockquote, pre, table").any { it.closest("figcaption") == null }
 
     private fun Element.hasArticleBodyWrapper(): Boolean = children().any { child ->
         child.classNames().contains("content-wrapper") &&

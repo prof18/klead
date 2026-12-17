@@ -6,6 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class HtmlStandardizerTest {
@@ -1010,6 +1011,9 @@ class HtmlStandardizerTest {
               <ul>
                 <li><span class="list-icon"><svg viewBox="0 0 24 24"></svg></span><div>Summary item.</div></li>
               </ul>
+              <ul><li><svg class="icon"><use xlink:href="#sprite-left-behind"></use></svg>Sprite item.</li></ul>
+              <svg class="kept-sprite"><defs><path id="shape" d="M0 0L9 9"></path></defs><use href="#shape"></use></svg>
+              <svg class="sprite-user"><use href="#shape"></use></svg>
               <svg viewBox="0 0 100 100"><path d="M0 0L100 100"></path></svg>
             </article>
             """.trimIndent(),
@@ -1020,6 +1024,9 @@ class HtmlStandardizerTest {
         assertFalse(article.outerHtml().contains("list-icon"), article.outerHtml())
         assertFalse(article.outerHtml().contains("<svg viewBox=\"0 0 24 24\""), article.outerHtml())
         assertTrue(article.outerHtml().contains("<svg viewBox=\"0 0 100 100\""), article.outerHtml())
+        assertNull(article.selectFirst("svg.icon"), article.outerHtml())
+        assertNotNull(article.selectFirst("svg.kept-sprite use"))
+        assertNotNull(article.selectFirst("svg.sprite-user use"))
         assertTrue(article.text().contains("Summary item."))
     }
 

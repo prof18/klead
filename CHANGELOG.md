@@ -12,6 +12,10 @@
 - The Independent articles no longer show the share and comments icons under the date or "open image in gallery" buttons on photos.
 - Links no longer end with a screen-reader label such as "Opens in a new window".
 - Spiceworks articles no longer end with the category line, author card and community banner.
+- Markdown output keeps the lists, tables and code blocks of captioned figures without an image. Only the caption was kept.
+- Lazy-loaded images with an inline PNG, JPEG or WebP placeholder show the real image.
+- SVG icons that only point at a sprite missing from the extracted content are removed. Each left a 300×150 blank box.
+- Extracted content no longer includes the "Follow on Google" widget of Engadget and other Static Media sites.
 
 ## 1.0.2 — 2026-11-20
 

@@ -121,11 +121,22 @@ internal object HtmlStandardizer {
         childrenSize() == 0 && text().isNotBlank() && text().length <= MAX_LABEL_VALUE_TEXT_LENGTH
 
     private fun removeEmptySvgElements(content: Element) {
+        val ids by lazy { content.select("[id]").mapTo(HashSet()) { it.id() } }
+        val batch = ChildListBatch()
         content.select("svg").toList().asReversed().forEach { svg ->
-            if (!svg.isInsidePreformattedCode() && svg.children().isEmpty() && svg.text().isBlank()) {
-                svg.remove()
-            }
+            batch.flush(svg)
+            if (svg.isInsidePreformattedCode() || svg.text().isNotBlank()) return@forEach
+            // An icon that only points at the page's sprite sheet draws nothing once the sheet is gone, yet
+            // without the page's CSS it still takes the default 300x150 SVG box.
+            if (svg.children().all { it.isDanglingSpriteReference(ids) }) batch.remove(svg)
         }
+        batch.flushAll()
+    }
+
+    private fun Element.isDanglingSpriteReference(ids: Set<String>): Boolean {
+        if (normalName() != "use") return false
+        val href = attr("href").ifBlank { attr("xlink:href") }.trim()
+        return href.startsWith("#") && href.drop(1) !in ids
     }
 
     private fun removeEmptyWrappers(content: Element) {

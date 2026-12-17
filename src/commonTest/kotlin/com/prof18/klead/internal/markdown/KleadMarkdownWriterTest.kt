@@ -554,6 +554,40 @@ class KleadMarkdownWriterTest {
     }
 
     @Test
+    fun `captioned figures without an image keep their content in document order`() {
+        val markdown = render(
+            """
+            <article>
+              <figure>
+                <figcaption>Pros</figcaption>
+                <ul><li>Attractive case</li><li>Accurate notes</li></ul>
+              </figure>
+              <figure>
+                <table><tr><th>Plan</th></tr><tr><td>Pro</td></tr></table>
+                <figcaption>Pricing tiers</figcaption>
+              </figure>
+            </article>
+            """.trimIndent(),
+        )
+
+        assertEquals(
+            """
+            *Pros*
+
+            - Attractive case
+            - Accurate notes
+
+            | Plan |
+            | --- |
+            | Pro |
+
+            *Pricing tiers*
+            """.trimIndent() + "\n",
+            markdown,
+        )
+    }
+
+    @Test
     fun `figure captions render links as plain text`() {
         val markdown = render(
             """

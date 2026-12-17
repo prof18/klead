@@ -72,7 +72,8 @@ internal class ChildListBatch {
     }
 
     fun flushAll() {
-        while (pending.isNotEmpty()) flush(pending.keys.first())
+        // One pass over a copy: on Kotlin/Native, keys.first() scans past every entry already removed.
+        pending.keys.toList().forEach(::flush)
     }
 
     private fun edit(node: Node, edit: Edit) {

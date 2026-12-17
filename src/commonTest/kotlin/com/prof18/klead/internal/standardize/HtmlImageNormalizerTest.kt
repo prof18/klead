@@ -47,6 +47,41 @@ class HtmlImageNormalizerTest {
     }
 
     @Test
+    fun `inline raster placeholder is replaced from its lazy source while a plain inline image is kept`() {
+        val document = Ksoup.parse(
+            """
+            <div>
+              <img src="data:image/png;base64,iVBORw0KGgo=" data-lazy-src="https://cdn.example/real.jpg">
+              <img src="data:image/png;base64,iVBORw0KGgo=" alt="Inline chart">
+            </div>
+            """.trimIndent(),
+        )
+
+        HtmlImageNormalizer.normalizeImages(document)
+
+        assertEquals(
+            listOf("https://cdn.example/real.jpg", "data:image/png;base64,iVBORw0KGgo="),
+            document.select("img").map { it.attr("src") },
+        )
+    }
+
+    @Test
+    fun `unsafe lazy source never becomes the image source`() {
+        val document = Ksoup.parse(
+            """
+            <div>
+              <img src="data:image/png;base64,iVBORw0KGgo=" data-lazy-src="javascript:alert(1)">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-srcset="javascript:alert(2) 2x">
+            </div>
+            """.trimIndent(),
+        )
+
+        HtmlImageNormalizer.normalizeImages(document)
+
+        assertEquals(listOf("data:image/png;base64,iVBORw0KGgo="), document.select("img").map { it.attr("src") })
+    }
+
+    @Test
     fun `spacer URL with replacement is replaced while spacer-like article filename is kept`() {
         val document = Ksoup.parse(
             """

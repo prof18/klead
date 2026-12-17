@@ -6,6 +6,12 @@ For some time, it's felt like the Kotlin community has wanted for a library at t
 
 Metro 0.1.1 is available today. Installation is simple!
 
+```kotlin
+plugins {
+  id("dev.zacsweers.metro") version "0.1.1"
+}
+```
+
 *Apply the Gradle plugin*
 
 **Doc site:** [https://zacsweers.github.io/metro/](https://zacsweers.github.io/metro/)
@@ -16,15 +22,76 @@ Metro 0.1.1 is available today. Installation is simple!
 
 If you've ever worked with Dagger or kotlin-inject, you'll feel right at home with Metro.
 
+```kotlin
+@DependencyGraph
+interface AppGraph {
+  val httpClient: HttpClient
+}
+
+val graph = createGraph<AppGraph>()
+```
+
 *Graphs are interfaces or abstract classes annotated with @DependencyGraph.*
+
+```kotlin
+@DependencyGraph
+interface AppGraph {
+  val httpClient: HttpClient
+
+  @Provides
+  private fun provideFileSystem(): FileSystem = FileSystem.SYSTEM
+}
+
+@Inject
+class HttpClient(private val fileSystem: FileSystem)
+```
 
 *Provide dependencies with JSR-330-style constructor injection or providers directly in your graphs.*
 
+```kotlin
+@DependencyGraph
+interface AppGraph {
+  val cacheFactory: Cache.Factory
+
+  @Provides
+  private fun provideFileSystem(): FileSystem = FileSystem.SYSTEM
+}
+
+@Inject
+class Cache(@Assisted size: Long, fs: FileSystem) {
+  @AssistedFactory
+  interface Factory {
+    fun create(size: Long): Cache
+  }
+}
+```
+
 *Perform assisted injection with @Assisted and @AssistedFactory.*
+
+```kotlin
+@ContributesBinding(AppScope::class)
+@Inject
+class CacheImpl(...) : Cache
+```
 
 *Contribute and aggregate bindings like Anvil.*
 
+```kotlin
+@Inject
+class Cache(fs: FileSystem = FileSystem.SYSTEM)
+```
+
 *Optional dependencies. If the dependency doesn't exist on the injecting graph, the default parameter value is used.*
+
+```kotlin
+@Inject
+@Composable
+fun App(circuit: Circuit) {
+  ProvideCircuitCompositionLocals(circuit) {
+    CircuitContent(HomeScreen)
+  }
+}
+```
 
 *Top-level function injection.*
 

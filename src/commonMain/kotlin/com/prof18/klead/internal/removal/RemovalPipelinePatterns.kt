@@ -18,6 +18,8 @@ internal val EXACT_SELECTORS = listOf(
     PREFERRED_SOURCE_LINK_SELECTOR,
     // Google News "Follow <site>" button; kept when it is a link inside a sentence.
     GOOGLE_NEWS_FOLLOW_LINK_SELECTOR,
+    // Static Media sites such as Engadget: "Follow <site> on Google" heading and its buttons.
+    ".add-on-google-widget",
     // MB Favorite Posts renders its reusable WordPress action as a div, not a button.
     ".mbfp-btn",
     "input",

@@ -5,6 +5,7 @@ import com.fleeksoft.ksoup.nodes.TextNode
 import com.fleeksoft.ksoup.select.QueryParser
 import com.prof18.klead.internal.dom.SMALL_IMAGE_MAX_DIMENSION
 import com.prof18.klead.internal.dom.hasLargeResponsiveSource
+import com.prof18.klead.internal.dom.isDangerousUrl
 import com.prof18.klead.internal.dom.removeAllBatched
 import com.prof18.klead.internal.markdown.largestSrcsetUrl
 
@@ -43,7 +44,7 @@ internal object HtmlImageNormalizer {
                 "data-url",
                 "data-image-loader",
                 "data-splide-lazy",
-            )
+            )?.takeUnless(::isDangerousUrl)
             if (pictureSourceSrcset != null) {
                 image.attr("srcset", pictureSourceSrcset)
             }
@@ -51,15 +52,15 @@ internal object HtmlImageNormalizer {
                 image.removeAttr("width")
                 image.removeAttr("height")
             }
+            // The sanitizer has already run and does not check lazy-load attributes, so unsafe URLs are refused here.
             // A sibling <noscript> fallback never reaches this point: ContentSanitizer removes every noscript first.
-            if (replacement != null &&
-                (isPlaceholderImage(image.attr("src")) || isExternalPlaceholderImage(image.attr("src")))
-            ) {
+            val src = image.attr("src")
+            if (replacement != null && (src.isBlank() || isInlineImage(src) || isExternalPlaceholderImage(src))) {
                 image.attr("src", replacement)
             }
             firstAttr(image, "data-srcset", "data-lazy-srcset")?.let { image.attr("srcset", it) }
             if (isPlaceholderImage(image.attr("src"))) {
-                val srcsetSource = largestSrcsetUrl(image.attr("srcset"))
+                val srcsetSource = largestSrcsetUrl(image.attr("srcset"))?.takeUnless(::isDangerousUrl)
                 if (srcsetSource == null) {
                     removedPlaceholders.add(image)
                 } else {
@@ -287,6 +288,8 @@ internal object HtmlImageNormalizer {
     private fun isPlaceholderImage(src: String): Boolean = src.isBlank() ||
         src.startsWith("data:image/svg", ignoreCase = true) ||
         src.startsWith("data:image/gif", ignoreCase = true)
+
+    private fun isInlineImage(src: String): Boolean = src.trimStart().startsWith("data:image/", ignoreCase = true)
 
     private fun isExternalPlaceholderImage(src: String): Boolean = EXTERNAL_PLACEHOLDER_FILENAME.matches(
         src.trim().substringBefore('?').substringBefore('#').substringAfterLast('/'),

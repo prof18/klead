@@ -56,6 +56,11 @@ class LinearGrowthTest {
     }
 
     @Test
+    fun `many icons without their sprite scale linearly`() = assertScalesLinearly(5_000) { n ->
+        page("<svg><use href=\"#x\"/></svg>".repeat(n))
+    }
+
+    @Test
     fun `many quiz headings under shared wrappers scale linearly`() = assertScalesLinearly(300) { n ->
         page(nest("<div>", "</div>", depth = 20, inner = "<h2>Quiz time</h2>".repeat(n)))
     }
