@@ -2,8 +2,6 @@
 
 ## Explosions heard on Qeshm Island, a key strategic outpost for Iran’s military
 
-- [Comments](#comments-area)
-
 *Explosions on Iran's Qeshm Island after US 'defensive' strikes*
 
 The [US](https://www.independent.co.uk/topic/us) says it has conducted fresh strikes on Iranian targets in the [Strait of Hormuz](https://www.independent.co.uk/topic/strait-of-hormuz), with the announcement coming on the eve of crucial midterm elections.
