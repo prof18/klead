@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kommersant articles no longer start with the market-index ticker or end with the tags and author card.
 - Markdown output renders a table that has no header row and opens every row with a `<th>`, such as a label and value metadata table, as a `- **Label**: value` list. As a GFM table, its first row was shown as the column header.
 - Markdown output keeps `<details>` blocks as `<details>` and `<summary>` tags around a Markdown body, so an app can show them collapsed. They used to become plain blocks.
 - Markdown output escapes tag-like text in complex tables, so article text cannot be read as HTML tags.

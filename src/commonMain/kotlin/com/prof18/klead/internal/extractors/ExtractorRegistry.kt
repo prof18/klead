@@ -67,6 +67,7 @@ import com.prof18.klead.internal.extractors.site.IurySouzaProfile
 import com.prof18.klead.internal.extractors.site.JetBrainsBlogProfile
 import com.prof18.klead.internal.extractors.site.JianshuProfile
 import com.prof18.klead.internal.extractors.site.KarakartalProfile
+import com.prof18.klead.internal.extractors.site.KommersantProfile
 import com.prof18.klead.internal.extractors.site.KurucInfoProfile
 import com.prof18.klead.internal.extractors.site.LessWrongProfile
 import com.prof18.klead.internal.extractors.site.LucumrProfile
@@ -279,6 +280,7 @@ internal object DefaultExtractors {
         BloggerProfile,
         JetBrainsBlogProfile,
         KarakartalProfile,
+        KommersantProfile,
         KurucInfoProfile,
         IlPostProfile,
         IlSole24OreProfile,
