@@ -16,7 +16,7 @@ Klead:
 
 ```kotlin
 commonMain.dependencies {
-    implementation("com.prof18:klead:1.0.2")
+    implementation("com.prof18:klead:1.0.3")
 }
 ```
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3 — 2026-12-19
 
 - Kommersant articles no longer start with the market-index ticker or end with the tags and author card.
 - Markdown output renders a table that has no header row and opens every row with a `<th>`, such as a label and value metadata table, as a `- **Label**: value` list. As a GFM table, its first row was shown as the column header.
@@ -16,6 +16,10 @@
 - Lazy-loaded images with an inline PNG, JPEG or WebP placeholder show the real image.
 - SVG icons that only point at a sprite missing from the extracted content are removed. Each left a 300×150 blank box.
 - Extracted content no longer includes the "Follow on Google" widget of Engadget and other Static Media sites.
+- Extracted content no longer includes AAWP affiliate product boxes, WordPress reply count links, Google News follow buttons, or toggle switch labels. Text blocks lose fixed heights, so reflowed content cannot overlap what follows.
+- Download link lists, prose paragraphs about commenting, and article bodies that embed a recommendation module mid-text are kept. Blocks misplaced directly inside a list render with the item before them.
+- Comment sections that claim the main landmark and WordPress comment articles no longer take over post selection, and a body fallback to `<main>` narrows to its lone article.
+- Improved extraction for SEC EDGAR filing index pages, 24sata, Ultimate Guitar, BNT News, Car and Driver, The New Stack, Spiegel, NU.nl, Interia, blog.google, n-tv.de, GameRant, TRT Haber, Metropoles, Jianshu, cnBeta, Business Insider video pages and Sportskeeda.
 
 ## 1.0.2 — 2026-11-20
 
