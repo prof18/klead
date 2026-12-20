@@ -64,6 +64,7 @@ import com.prof18.klead.internal.extractors.site.IlSole24OreProfile
 import com.prof18.klead.internal.extractors.site.IndependentProfile
 import com.prof18.klead.internal.extractors.site.InteriaProfile
 import com.prof18.klead.internal.extractors.site.IurySouzaProfile
+import com.prof18.klead.internal.extractors.site.IxbtProfile
 import com.prof18.klead.internal.extractors.site.JetBrainsBlogProfile
 import com.prof18.klead.internal.extractors.site.JianshuProfile
 import com.prof18.klead.internal.extractors.site.KarakartalProfile
@@ -284,6 +285,7 @@ internal object DefaultExtractors {
         KurucInfoProfile,
         IlPostProfile,
         IlSole24OreProfile,
+        IxbtProfile,
         IurySouzaProfile,
         DaringFireballProfile,
         DwProfile,

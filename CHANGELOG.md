@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- iXBT news articles no longer end with the reader comments and the site's news feed.
+
 ## 1.0.3 — 2026-12-19
 
 - Kommersant articles no longer start with the market-index ticker or end with the tags and author card.
