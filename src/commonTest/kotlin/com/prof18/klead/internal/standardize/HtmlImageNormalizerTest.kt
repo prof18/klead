@@ -47,6 +47,32 @@ class HtmlImageNormalizerTest {
     }
 
     @Test
+    fun `lazy picture sources replace their inline placeholder srcset while loaded sources are kept`() {
+        val placeholder = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="
+        val document = Ksoup.parse(
+            """
+            <picture>
+              <source type="image/webp" data-srcset="https://cdn.example/lead.webp 1x" srcset="$placeholder">
+              <source data-srcset="https://cdn.example/lead.jpg 1x" srcset="$placeholder">
+              <img srcset="https://cdn.example/lead.jpg 1x" src="https://cdn.example/lead.jpg">
+            </picture>
+            <picture>
+              <source srcset="https://cdn.example/other.webp 1x" data-srcset="https://cdn.example/stale.webp 1x">
+              <img src="https://cdn.example/other.jpg">
+            </picture>
+            """.trimIndent(),
+        )
+
+        HtmlImageNormalizer.normalizeImages(document)
+
+        val sources = document.select("source")
+        assertEquals("https://cdn.example/lead.webp 1x", sources[0].attr("srcset"))
+        assertEquals("https://cdn.example/lead.jpg 1x", sources[1].attr("srcset"))
+        assertEquals("https://cdn.example/lead.webp 1x", document.select("img")[0].attr("srcset"))
+        assertEquals("https://cdn.example/other.webp 1x", sources[2].attr("srcset"))
+    }
+
+    @Test
     fun `inline raster placeholder is replaced from its lazy source while a plain inline image is kept`() {
         val document = Ksoup.parse(
             """

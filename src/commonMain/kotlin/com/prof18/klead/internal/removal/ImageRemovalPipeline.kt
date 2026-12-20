@@ -194,7 +194,9 @@ internal object ImageRemovalPipeline {
 
         val pictureSrcset = parents().firstOrNull { it.normalName() == "picture" }
             ?.selectFirst("source[srcset], source[srcSet], source[data-srcset]")
-            ?.firstAttr("srcset", "srcSet", "data-srcset")
+            // A lazy source's srcset is an inline placeholder shared by every picture of the same size
+            // (Brightspot), so its data-srcset names the image.
+            ?.firstAttr("data-srcset", "srcset", "srcSet")
         pictureSrcset?.let(::largestSrcsetUrl)?.let { return it }
 
         // A lazy image whose src is an inline placeholder is the image named by its own srcset, so a

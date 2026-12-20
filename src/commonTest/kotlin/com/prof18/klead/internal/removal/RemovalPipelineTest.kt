@@ -819,6 +819,31 @@ class RemovalPipelineTest {
     }
 
     @Test
+    fun `lazy pictures sharing one inline placeholder are distinct images`() {
+        val placeholder = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="
+        fun picture(name: String) = "<picture>" +
+            """<source data-srcset="https://cdn.example.com/$name.jpg" srcset="$placeholder">""" +
+            """<img src="https://cdn.example.com/$name.jpg" data-src="https://cdn.example.com/$name.jpg" alt="$name">""" +
+            "</picture>"
+        val result = parseHtmlForTest(
+            html = """
+                <html><body><article>
+                  <p>Opening paragraph with enough ordinary prose, punctuation, and stable sentence structure to keep the normal parser result. It intentionally carries enough words for the retry controller to trust the cleaned output instead of falling back to a sparse-page policy.</p>
+                  ${picture("first")}
+                  <p>Middle paragraph that separates the two photos with enough ordinary words and punctuation to stay part of the article body after cleanup.</p>
+                  ${picture("second")}
+                  <p>Closing paragraph that keeps the selected content stable after image cleanup, with enough words and punctuation to stay part of the article body.</p>
+                </article></body></html>
+            """.trimIndent(),
+            url = "https://example.com/lazy-placeholder-pictures",
+        )
+
+        val markdown = result.content.requireMarkdown()
+        assertTrue(markdown.contains("![first]"), markdown)
+        assertTrue(markdown.contains("![second]"), markdown)
+    }
+
+    @Test
     fun `hidden section bodies remove orphan headings`() {
         val result = parseHtmlForTest(
             html = """

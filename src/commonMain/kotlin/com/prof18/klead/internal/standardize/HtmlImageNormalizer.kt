@@ -14,6 +14,7 @@ internal object HtmlImageNormalizer {
         normalizeWordPressCaptionFigures(content)
         normalizeFixedImageWrappers(content)
         normalizeOutOfFlowImageWrappers(content)
+        promoteLazyPictureSources(content)
 
         // Removals of src-less placeholders are applied with one rebuild per parent after the pass:
         // removing them one by one reindexed the parent each time. Only the current image is ever queued, and
@@ -93,6 +94,24 @@ internal object HtmlImageNormalizer {
 
             list.tagName("div")
             items.forEach { it.tagName("div") }
+        }
+    }
+
+    /**
+     * Lazy-loading scripts (Brightspot) keep an inline placeholder in a `<source>` srcset and the real
+     * candidates in `data-srcset`. Browsers choose a matching `<source>` before the `<img>`, so the
+     * placeholder would be the only thing the reader ever shows.
+     */
+    private fun promoteLazyPictureSources(content: Element) {
+        content.select("picture > source[data-srcset], picture > source[data-lazy-srcset]").forEach { source ->
+            val srcset = source.attr("srcset")
+            if (srcset.isNotBlank() && !isInlineImage(srcset)) return@forEach
+            val lazySrcset = firstAttr(source, "data-srcset", "data-lazy-srcset")
+                ?: return@forEach
+            // The sanitizer does not check lazy-load attributes, so unsafe URLs are refused here.
+            val largest = largestSrcsetUrl(lazySrcset) ?: return@forEach
+            if (isDangerousUrl(largest)) return@forEach
+            source.attr("srcset", lazySrcset)
         }
     }
 
