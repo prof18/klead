@@ -120,3 +120,5 @@ internal val blockFlowTags = setOf(
     "table",
     "ul",
 )
+
+internal val blockFlowSelector = blockFlowTags.joinToString(", ")

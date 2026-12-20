@@ -8,6 +8,8 @@ Output rules:
 
 - fenced code preserves literal backticks and code syntax; fence length expands when needed
 - deterministic block spacing
+- paragraph lines that open with block syntax (`- `, `+ `, `2026. `, `# `, `>`) get a backslash, so a
+  dialogue dash or a leading number stays text instead of becoming a list, heading or quote
 - one final newline for non-empty Markdown
 - relative links and images resolved against the source URL
 - dangerous links rendered as text or skipped

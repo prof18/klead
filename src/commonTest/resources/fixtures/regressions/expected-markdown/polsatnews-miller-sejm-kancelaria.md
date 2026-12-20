@@ -1,4 +1,4 @@
-- Najwyraźniej oszczędność jest cnotą, której łatwo wymagać od innych, ale nie od siebie - ironizował w programie "Prezydenci i premierzy" Leszek Miller, komentując decyzję o obniżeniu budżetu Kancelarii Prezydenta o 27 mln zł. - To nie jest tak, że pan prezydent został ogołocony z możliwości funkcjonowania - wskazywał z kolei Waldemar Pawlak.
+\- Najwyraźniej oszczędność jest cnotą, której łatwo wymagać od innych, ale nie od siebie - ironizował w programie "Prezydenci i premierzy" Leszek Miller, komentując decyzję o obniżeniu budżetu Kancelarii Prezydenta o 27 mln zł. - To nie jest tak, że pan prezydent został ogołocony z możliwości funkcjonowania - wskazywał z kolei Waldemar Pawlak.
 
 ![Mężczyzna w okularach i ciemnym garniturze wypowiada się w studio telewizyjnym, a w prawym górnym rogu widać okrągłą wstawkę ze zdjęciem innego mężczyzny.](https://ipla.pluscdn.pl/dituel/cp/wy/wyyimco5hwtty8hs3czx14bnz46bmakh.jpg)
 
@@ -8,7 +8,7 @@ Leszek Miller w programie "Prezydenci i premierzy"
 
 18 grudnia Sejm przegłosował poprawki Senatu dotyczące obniżenie budżetu Kancelarii Prezydenta. Ostatecznie zadecydowano, że Pałac otrzyma **o 27 mln zł mniej niż planowano**. Czy to oszczędności, a może polityczna zemsta? To pytania, które swoim gościom w "Prezydentach i premierach" zadała **Katarzyna Zdanowicz**.
 
-- Zdaje się, że Kancelaria Prezydenta **jest jedyną instytucją państwową** z tych głównych, którą dotknęło cięcie wydatków, bo wszystkich innych nie dotknęło - zauważył obecny w studiu **Leszek Miller**.
+\- Zdaje się, że Kancelaria Prezydenta **jest jedyną instytucją państwową** z tych głównych, którą dotknęło cięcie wydatków, bo wszystkich innych nie dotknęło - zauważył obecny w studiu **Leszek Miller**.
 
 ## Sejm obniżył budżet Kancelarii Prezydenta. Komorowski: Nawrocki sam się prosił o takie cięcia
 
@@ -30,7 +30,7 @@ Głos w sprawie zabrał także **Waldemar Pawlak**. - Kancelaria Prezydenta obs�
 
 Na słowa Pawlaka zareagował Miller. - **Drogi Waldemarze, nikt nie został ogołocony**. Wszyscy mają jakieś pieniądze, tylko my rozmawiamy o tendencjach, czy tez o intencjach. A intencje są takie, że Sejm postanowił oszczędzać na Kancelarii Prezydenta gdzieś ok. 20 proc., a jednocześnie zwiększył własny budżet o 19 proc., planując nowe wieloletnie inwestycje - tłumaczył.
 
-- Z tego wynika jedno niezbicie, że najwyraźniej **oszczędność jest cnotą, której łatwo wymagać od innych**, ale od siebie to już nie - podsumował Miller.
+\- Z tego wynika jedno niezbicie, że najwyraźniej **oszczędność jest cnotą, której łatwo wymagać od innych**, ale od siebie to już nie - podsumował Miller.
 
 ## "Co miał zrobić?" Miller komentuje reakcję Nawrockiego na przedstawiciela Rosji na G20
 
@@ -38,6 +38,6 @@ W "Prezydentach i premierach" dyskutowano również o **obecności Karola Nawroc
 
 **ZOBACZ: [Karol Nawrocki na szczycie G20. Polacy ocenili, jak się zachował](https://www.polsatnews.pl/wiadomosc/2026-12-17/karol-nawrocki-na-szczycie-g20-polacy-ocenili-jak-sie-zachowal/)**
 
-- No, pojawił się. Putin zdalnie, a minister spraw zagranicznych fizycznie. No i widzieliśmy pana ministra w czułych dyskusjach z Amerykanami. Natomiast **mnie to żenuje** dlatego, że... co miał zrobić prezydent, czy jakiś inny przedstawiciel Polski? **Schować się pod stół?** -mówił był premier.
+\- No, pojawił się. Putin zdalnie, a minister spraw zagranicznych fizycznie. No i widzieliśmy pana ministra w czułych dyskusjach z Amerykanami. Natomiast **mnie to żenuje** dlatego, że... co miał zrobić prezydent, czy jakiś inny przedstawiciel Polski? **Schować się pod stół?** -mówił był premier.
 
 Miller ocenił, że tego rodzaju dywagacje były "po prostu głupie". - No, co ma zrobić? No, **siedzieć i być obecny** - wskazał.

@@ -15,7 +15,7 @@ Gościem Porannej rozmowy na antenie RMF FM był [Marcin Przydacz](https://wydar
 
 Jak poinformował polityk, **[Karol Nawrocki](https://wydarzenia.interia.pl/osoba-karol-nawrocki,gsbi,5330)** w ostatnim czasie **napisał do [Wołodymyra Zełenskiego](https://wydarzenia.interia.pl/osoba-wolodymyr-zelenski,gsbi,11)** list gratulacyjny z okazji 35. rocznicy niepodległości [Ukrainy](https://wydarzenia.interia.pl/kraj-ukraina,gsbi,3144). - Pan prezydent w tym liście **de facto życzył Ukrainie zwycięstwa w wojnie z [Rosją](https://wydarzenia.interia.pl/kraj-rosja,gsbi,3125)**, wskazywał, że jest szereg napięć, które chcielibyśmy, aby były coraz mniejsze - powiedział.
 
-- To, co najważniejsze, to to, że **[Polsce](https://wydarzenia.interia.pl/kraj-polska,gsbi,2628) zależy na dobrosąsiedzkich relacjach**. One muszą opierać się o pewne podstawowe fundamenty, a takim fundamentem jest m.in. prawda historyczna - dodał.
+\- To, co najważniejsze, to to, że **[Polsce](https://wydarzenia.interia.pl/kraj-polska,gsbi,2628) zależy na dobrosąsiedzkich relacjach**. One muszą opierać się o pewne podstawowe fundamenty, a takim fundamentem jest m.in. prawda historyczna - dodał.
 
 Mimo to, prezydent **Nawrocki nie planuje udać się z wizytą dyplomatyczną do Ukrainy**. - Nie ma w najbliższych miesiącach na agendzie takiego wyjazdu. (…) Pan prezydent do grudnia, czyli do szczytu G20 w Miami, będzie koncentrował się na sprawach związanych z G20 - przekazał polityk z obozu prezydenckiego.
 
@@ -29,9 +29,9 @@ Przydacz odniósł się w RMF FM także do sprawy **ustawy o utworzeniu Panteonu
 
 W Polsce projekt **budził obawy** ze względu na możliwości upamiętnienia w tym miejscu osób odpowiedzialnych za zbrodnie na Polakach. Zełenski podkreśla jednak, że o tym, kto zostanie uznany za bohatera, będą decydować wyłącznie Ukraińcy.
 
-- Ja na miejscu Ukraińców nie obrażałbym pamięci historycznej ofiar i nie gloryfikowałbym zbrodniarzy. Jeśli to Ukraina robi, musi się liczyć, że będą z tego działania negatywne efekty - dodał.
+\- Ja na miejscu Ukraińców nie obrażałbym pamięci historycznej ofiar i nie gloryfikowałbym zbrodniarzy. Jeśli to Ukraina robi, musi się liczyć, że będą z tego działania negatywne efekty - dodał.
 
-35. rocznica niepodległości Ukrainy przypadła w poniedziałek. W związku z tym wydarzeniem głos zabrał także premier [Donald Tusk](https://wydarzenia.interia.pl/osoba-donald-tusk,gsbi,2). "Naród Polski jest dziś, w Dniu Niepodległości Ukrainy, całym sercem z walczącym Narodem Ukraińskim" - zadeklarował.
+35\. rocznica niepodległości Ukrainy przypadła w poniedziałek. W związku z tym wydarzeniem głos zabrał także premier [Donald Tusk](https://wydarzenia.interia.pl/osoba-donald-tusk,gsbi,2). "Naród Polski jest dziś, w Dniu Niepodległości Ukrainy, całym sercem z walczącym Narodem Ukraińskim" - zadeklarował.
 
 ---
 

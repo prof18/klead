@@ -9,6 +9,75 @@ import kotlin.test.assertTrue
 
 class KleadMarkdownWriterTest {
     @Test
+    fun `paragraphs that open with block syntax stay paragraphs`() {
+        val markdown = render(
+            """
+            <article>
+              <p>- Najwyraźniej oszczędność jest cnotą - ironizował Miller.</p>
+              <p>+ 27 mln zł mniej dla Kancelarii.</p>
+              <p>2026. rok był trudny.</p>
+              <p># 1 in the charts.</p>
+              <p>> quoted by nobody.</p>
+              <div>- Dialogue written straight into a div.</div>
+              <ul><li>Real item</li><li><p>- Dialogue inside a list item.</p></li></ul>
+              <span data-as="p">- Dialogue before a list<ul><li>List kept inside a paragraph span</li></ul></span>
+            </article>
+            """.trimIndent(),
+        )
+
+        assertEquals(
+            """
+            \- Najwyraźniej oszczędność jest cnotą - ironizował Miller.
+
+            \+ 27 mln zł mniej dla Kancelarii.
+
+            2026\. rok był trudny.
+
+            \# 1 in the charts.
+
+            \> quoted by nobody.
+
+            \- Dialogue written straight into a div.
+
+            - Real item
+            - \- Dialogue inside a list item.
+
+            \- Dialogue before a list
+
+            - List kept inside a paragraph span
+            """.trimIndent() + "\n",
+            markdown,
+        )
+    }
+
+    @Test
+    fun `blocks wrapped in an inline element keep their list and code markers`() {
+        val markdown = render(
+            "<article><ins><a href=\"/x\"><div><pre>run\n- flag</pre><ul><li>Real item</li></ul></div></a></ins></article>",
+        )
+
+        assertFalse("\\-" in markdown, markdown)
+        assertTrue("- Real item" in markdown, markdown)
+    }
+
+    @Test
+    fun `code in a list item keeps its line breaks`() {
+        val markdown = render(
+            "<article><ul><li>Run:<pre><code>1) first command\n2) second command</code></pre></li></ul></article>",
+        )
+
+        assertEquals(2, markdown.lines().count { "command" in it }, markdown)
+        assertFalse("\\" in markdown, markdown)
+    }
+
+    @Test
+    fun `inline code whose line would open a list stays on one line`() {
+        val markdown = render("<article><p>Run <code>printf\n- flag</code> now.</p></article>")
+
+        assertEquals("Run `printf - flag` now.\n", markdown)
+    }
+
+    @Test
     fun `paragraphs headings emphasis strong links and dangerous links render cleanly`() {
         val markdown = render(
             """

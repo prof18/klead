@@ -56,7 +56,7 @@ class XProfileTest {
         assertEquals("Post by @PawelHuryn on X", result.metadata.title)
         assertEquals("@PawelHuryn", result.metadata.author)
         assertTrue(markdown.startsWith("What a day! I tested Gemini 4 Carbon"), markdown)
-        val brokenLines = "The results:\n\n- Fable 5.2 (max): 58 for \$139.65  \n- Gemini 4 Carbon"
+        val brokenLines = "The results:\n\n\\- Fable 5.2 (max): 58 for \$139.65  \n\\- Gemini 4 Carbon"
         assertTrue(markdown.contains(brokenLines), markdown)
         assertTrue(markdown.contains("pbs.twimg.com/media/HWzCanJXcAIErBb"), markdown)
         assertEquals(1, Regex("What a day!").findAll(markdown).count(), markdown)

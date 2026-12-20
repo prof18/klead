@@ -68,13 +68,13 @@ The thing that makes this work is the seams. A large monolith (e.g. your typical
 
 But going black box is only defensible if the human-readable layer moves up rather than vanishing. Otherwise we're just shipping encrypted intent. Concretely, the artifacts that have to stay readable no matter what the code compiles down to:
 
-- ****Invariants****: what must always be true of this piece, stated in a form you can check.
+\- ****Invariants****: what must always be true of this piece, stated in a form you can check.
 
-- ****Traces****: what actually happened on a real run, at the seams, in a form a human can follow.
+\- ****Traces****: what actually happened on a real run, at the seams, in a form a human can follow.
 
-- ****Attack surface****: what this piece is exposed to and what it's allowed to touch.
+\- ****Attack surface****: what this piece is exposed to and what it's allowed to touch.
 
-- ****Decisions****: every choice made where the spec was silent, which is the one I want to spend the rest of this on.
+\- ****Decisions****: every choice made where the spec was silent, which is the one I want to spend the rest of this on.
 
 Some call these specs, although I don't see them as specs in the traditional sense, since they are living documents and contain a ton of architectural decisions logged during implementation. To avoid getting caught up in semantics let's just use the neutral word artifacts.
 

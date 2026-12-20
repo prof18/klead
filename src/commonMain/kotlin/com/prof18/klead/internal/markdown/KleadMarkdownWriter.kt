@@ -71,11 +71,13 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
         fun flushInlineNodes() {
             if (inlineNodes.isEmpty()) return
             val hasPreviousBlock = blocks.isNotEmpty()
+            val text = renderInlineNodes(inlineNodes, inLink = false)
+                .trimInlineBlock(preserveLeadingHardBreaks = hasPreviousBlock)
+            // Blocks nested in an inline wrapper are already written as Markdown, with their own prose escaped.
+            val wrapsBlocks = inlineNodes.any { it is Element && it.selectFirst(blockFlowSelector) != null }
+            val isPreformatted = (inlineNodes.first().parent() as? Element)?.closest("pre") != null
             addBlock(
-                markdown = renderInlineNodes(
-                    inlineNodes,
-                    inLink = false,
-                ).trimInlineBlock(preserveLeadingHardBreaks = hasPreviousBlock),
+                markdown = if (wrapsBlocks || isPreformatted) text else text.escapeParagraphLineStarts(),
                 standaloneImage = false,
                 codeBlock = false,
                 listBlock = false,
@@ -138,7 +140,12 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
 
             "span" -> {
                 if (element.attr("data-as") == "p") {
-                    renderInline(element).trim()
+                    // A span that wraps real blocks renders them as blocks, so their markers stay and its prose is escaped.
+                    if (element.selectFirst(NESTED_BLOCK_SELECTOR) == null) {
+                        renderInline(element).trim().escapeParagraphLineStarts()
+                    } else {
+                        renderChildBlocks(element, listDepth)
+                    }
                 } else {
                     renderChildBlocks(element, listDepth).ifBlank { renderInline(element).trim() }
                 }
@@ -150,7 +157,7 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
                 if (text.isBlank()) "" else "${"#".repeat(level)} $text"
             }
 
-            "p" -> renderInline(element).trimInlineBlock()
+            "p" -> renderInline(element).trimInlineBlock().escapeParagraphLineStarts()
 
             "a" -> renderLinkedImage(element, baseUrl)
                 ?: renderLinkedHeadingBlock(element, listDepth)
@@ -260,7 +267,10 @@ private class Renderer(private val baseUrl: String, private val checkCancelled: 
 
         "em", "i" -> renderDelimitedInline(element, inLink, "*")
 
-        "code" -> codeSpan(renderCodeSpanContent(element).ifBlank { element.text() })
+        "code" -> codeSpan(
+            content = renderCodeSpanContent(element).ifBlank { element.text() },
+            keepLines = element.closest("pre") != null,
+        )
 
         "a" -> renderLink(element, inLink)
 

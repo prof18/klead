@@ -122,9 +122,9 @@ Head over to the [Features](https://zacsweers.github.io/metro/latest/features/) 
 
 Being a compiler plugin, Metro runs *significantly faster*. When benchmarking my [CatchUp](https://github.com/zacsweers/catchup) app, build performance improved remarkably.
 
-> - Mutators are changing a low-level library.
-> - Project has ~35 modules, was previously using a combination of anvil-ksp and K2 kapt for dagger-compiler.
-> - Still uses some KSP for Circuit code gen in a couple modules (including the large monolithic app module at the top).
+> \- Mutators are changing a low-level library.
+> \- Project has ~35 modules, was previously using a combination of anvil-ksp and K2 kapt for dagger-compiler.
+> \- Still uses some KSP for Circuit code gen in a couple modules (including the large monolithic app module at the top).
 >
 > ABI: ABI breaking change.
 > No-ABI: Non-ABI breaking change, allowing compilation avoidance to kick in.

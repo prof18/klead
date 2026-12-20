@@ -134,9 +134,15 @@ internal fun String.normalizedImageFamily(): String = substringBefore('?')
     .replace(imageDimensionSuffixPattern, "")
     .replace(imageFileExtensionPattern, "")
 
-internal fun codeSpan(content: String): String {
-    // A details tag on a line of its own would open or close a block. CommonMark shows the break as a space anyway.
-    val text = if (content.hasDetailsTagLine()) content.lines().joinToString(" ") else content
+internal fun codeSpan(content: String, keepLines: Boolean): String {
+    // An inline code line that would open a block on its own ("- flag" as a list item) is read as that block first, so
+    // it joins the line above. CommonMark shows the break as a space anyway. Preformatted code keeps its lines, except
+    // around a details tag, which would open or close an HTML block.
+    val text = when {
+        content.hasDetailsTagLine() -> content.lines().joinToString(" ")
+        keepLines -> content
+        else -> content.joinBlockOpeningLines()
+    }
     val maxTicks = backtickRunPattern.findAll(text).maxOfOrNull { it.value.length } ?: 0
     val ticks = "`".repeat(maxTicks + 1)
     return if ("`" in text) "$ticks $text $ticks" else "$ticks$text$ticks"
@@ -144,6 +150,14 @@ internal fun codeSpan(content: String): String {
 
 private fun String.hasDetailsTagLine(): Boolean = "details" in this &&
     lineSequence().drop(1).map(String::trimStart).any { it.startsWith("<details") || it.startsWith("</details") }
+
+private fun String.joinBlockOpeningLines(): String {
+    val lines = lines()
+    if (lines.drop(1).none { it.escapeLineStart() != it }) return this
+    return lines.drop(1).fold(StringBuilder(lines.first())) { text, line ->
+        text.append(if (line.escapeLineStart() != line) " " else "\n").append(line)
+    }.toString()
+}
 
 internal fun renderCodeSpanContent(element: Element): String = element.childNodes().joinToString("") { node ->
     when (node) {
@@ -181,6 +195,27 @@ internal fun languageFrom(element: Element?): String? {
         null
     }
 }
+
+// Paragraph text that opens a line with "- ", "+ ", "2026. ", "# " or ">" would turn into a list, heading or
+// quote, as with the dialogue dash that opens quotes in Polish or Italian news. A backslash keeps it text.
+internal fun String.escapeParagraphLineStarts(): String =
+    if ('\n' in this) lineSequence().joinToString("\n") { it.escapeLineStart() } else escapeLineStart()
+
+private fun String.escapeLineStart(): String {
+    val indent = indexOfFirst { it != ' ' }
+    if (indent !in 0..MAX_PARAGRAPH_INDENT || this[indent] !in BLOCK_START_CHARACTERS) return this
+    val rest = substring(indent)
+    if (rest[0] == '>' || BULLET_OR_HEADING_START.containsMatchIn(rest)) return take(indent) + "\\" + rest
+    val number = ORDERED_LIST_START.find(rest) ?: return this
+    return take(indent) + rest.substring(0, number.range.last + 1) + "\\" + rest.substring(number.range.last + 1)
+}
+
+private const val MAX_PARAGRAPH_INDENT = 3
+internal const val NESTED_BLOCK_SELECTOR =
+    "p, div, section, figure, details, ul, ol, blockquote, h1, h2, h3, h4, h5, h6, pre, table"
+private const val BLOCK_START_CHARACTERS = "-+#>0123456789"
+private val BULLET_OR_HEADING_START = Regex("""^(?:[-+]|#{1,6})(?=[ \t]|$)""")
+private val ORDERED_LIST_START = Regex("""^\d{1,9}(?=[.)](?:[ \t]|$))""")
 
 internal fun escapeInline(text: String): String = text
     .let { if ('\uFEFF' in it) it.replace("\uFEFF", "") else it }
