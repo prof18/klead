@@ -3,6 +3,7 @@
 ## Unreleased
 
 - iXBT news articles no longer end with the reader comments and the site's news feed.
+- Polsat News articles no longer start with the date and category line or end with a random video, the author line, the "Czytaj więcej" button and the site's upload and app banners.
 
 ## 1.0.3 — 2026-12-19
 
