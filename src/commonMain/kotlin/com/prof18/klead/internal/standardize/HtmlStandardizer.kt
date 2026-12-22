@@ -128,15 +128,28 @@ internal object HtmlStandardizer {
             if (svg.isInsidePreformattedCode() || svg.text().isNotBlank()) return@forEach
             // An icon that only points at the page's sprite sheet draws nothing once the sheet is gone, yet
             // without the page's CSS it still takes the default 300x150 SVG box.
-            if (svg.children().all { it.isDanglingSpriteReference(ids) }) batch.remove(svg)
+            // An icon drawn from an external sprite file is sized only by the page's CSS; without it the
+            // reader stretches the icon to the full column width.
+            val isSized = svg.hasAttr("width") && svg.hasAttr("height")
+            val drawsOnlyLostSprites = svg.children().all { use ->
+                use.isDanglingSpriteReference(ids) || (!isSized && use.isExternalSpriteReference())
+            }
+            if (drawsOnlyLostSprites) batch.remove(svg)
         }
         batch.flushAll()
     }
 
+    private fun Element.spriteHref(): String? =
+        if (normalName() == "use") attr("href").ifBlank { attr("xlink:href") }.trim() else null
+
     private fun Element.isDanglingSpriteReference(ids: Set<String>): Boolean {
-        if (normalName() != "use") return false
-        val href = attr("href").ifBlank { attr("xlink:href") }.trim()
+        val href = spriteHref() ?: return false
         return href.startsWith("#") && href.drop(1) !in ids
+    }
+
+    private fun Element.isExternalSpriteReference(): Boolean {
+        val href = spriteHref() ?: return false
+        return !href.startsWith("#") && href.substringAfter('#', "").isNotEmpty()
     }
 
     private fun removeEmptyWrappers(content: Element) {

@@ -1031,6 +1031,25 @@ class HtmlStandardizerTest {
     }
 
     @Test
+    fun `unsized icons drawn from an external sprite sheet are removed`() {
+        val article = article(
+            """
+            <article>
+              <p>Body text.</p>
+              <span title="Add to wishlist"><svg class="unsized"><use xlink:href="/images/icons.svg?v=1#heart"></use></svg><span>6,743</span></span>
+              <p>Press <svg class="sized" width="16" height="16"><use href="https://cdn.example.com/icons.svg#gear"></use></svg> to open settings.</p>
+            </article>
+            """.trimIndent(),
+        )
+
+        HtmlStandardizer.apply(article, title = null)
+
+        assertNull(article.selectFirst("svg.unsized"), article.outerHtml())
+        assertNotNull(article.selectFirst("svg.sized use"), article.outerHtml())
+        assertTrue(article.text().contains("6,743"))
+    }
+
+    @Test
     fun `trailing resource headings are removed before footnotes`() {
         val article = article(
             """
