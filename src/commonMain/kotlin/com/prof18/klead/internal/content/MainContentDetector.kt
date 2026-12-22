@@ -125,6 +125,7 @@ internal object MainContentDetector {
                     ?: refined
             }
         }
+        refineMainToArticleColumn(selected, scoreOf)?.let { selected = it }
         if (selected.element.tagName() == "body") {
             refineBodyToTitledPost(selected, scoreOf)?.let { selected = it }
         }
@@ -303,6 +304,35 @@ internal object MainContentDetector {
             return null
         }
         return article
+    }
+
+    // A <main> that frames one article beside a sidebar of teaser cards, each its own short <article>, is the page
+    // layout rather than the post. Narrow to the widest wrapper of the article that holds no teaser, so the column's
+    // lead image and date stay while the sidebar, its ad slots and the comment widgets around it go.
+    private fun refineMainToArticleColumn(selected: Candidate, scoreOf: (Element) -> ContentScore): Candidate? {
+        if (selected.selector !in SEMANTIC_MAIN_SELECTORS) return null
+        val (posts, teasers) = selected.element.select("article, [role=article]")
+            .filterNot { it.isCommentArticle() }
+            .partition { scoreOf(it).wordCount >= BROAD_REFINEMENT_MIN_WORDS }
+        // A long related-post card is not the post when the story itself lives outside any <article>.
+        val mainWords = scoreOf(selected.element).wordCount
+        val post = posts.singleOrNull()
+            ?.takeIf { teasers.size >= MIN_TEASER_ARTICLES }
+            ?.takeIf { scoreOf(it).wordCount >= mainWords * BROAD_REFINEMENT_MIN_WORD_RATIO }
+            ?: return null
+        // Every wrapper that holds a teaser, collected once so the climb below stays linear in the page size.
+        val teaserWrappers = mutableSetOf<Element>()
+        teasers.forEach { teaser ->
+            var wrapper: Element? = teaser
+            while (wrapper != null && wrapper !== selected.element && teaserWrappers.add(wrapper)) {
+                wrapper = wrapper.parent()
+            }
+        }
+        // Cards nested inside the post itself are its related links, not a sidebar beside it.
+        val column = generateSequence(post) { it.parent() }
+            .takeWhile { it !== selected.element && it !in teaserWrappers }
+            .lastOrNull() ?: return null
+        return Candidate(column, column.cssSelector(), scoreOf(column).total)
     }
 
     private fun Element.hasOnlyWidgetSiblingsOfLoneArticle(): Boolean {
@@ -608,6 +638,7 @@ internal object MainContentDetector {
     private val COMMENT_SECTION_ITEMTYPE_PATTERN =
         Regex("""https?://schema\.org/(?:UserComments|Comment)""", RegexOption.IGNORE_CASE)
     private const val COMPANION_MIN_WORDS = 25
+    private const val MIN_TEASER_ARTICLES = 3
     private const val BROAD_REFINEMENT_MIN_SCORE_RATIO = 0.45
     private const val BROAD_REFINEMENT_MIN_WORD_RATIO = 0.35
     private const val BROAD_REFINEMENT_MIN_WORDS = 50

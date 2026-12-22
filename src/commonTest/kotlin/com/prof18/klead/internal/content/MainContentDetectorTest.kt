@@ -100,6 +100,48 @@ class MainContentDetectorTest {
         assertEquals("main", MainContentDetector.detect(document).selectedSelector)
     }
 
+    @Test
+    fun `main narrows to the article column when a sidebar of teaser articles shares it`() {
+        val teasers = (1..40).joinToString("") { index ->
+            "<article><a href=\"/news/$index\"><img src=\"https://example.com/$index.jpg\">" +
+                "<div>Headline number $index about another story on the site, with more words in it to read</div></a>" +
+                "<p>A short teaser summary of that other story, written to pull the reader onward.</p>" +
+                "<div>Section</div></article>"
+        }
+        val document = Ksoup.parse(
+            """
+            <main>
+            <div class="banner"><div style="height: 600px"></div></div>
+            <div class="row">
+            <div class="col-8" id="column"><figure><img src="https://example.com/lead.jpg"></figure>
+            <article class="article-content">${"<p>$STORY</p>".repeat(7)}</article></div>
+            <div class="col-4">$teasers</div>
+            </div>
+            </main>
+            """.trimIndent(),
+        )
+
+        val detected = MainContentDetector.detect(document)
+
+        assertEquals("column", detected.element.id())
+        assertTrue("Headline number" !in detected.element.text())
+    }
+
+    @Test
+    fun `main keeps an article whose own related cards are nested teaser articles`() {
+        val cards = (1..3).joinToString("") { "<article><a href=\"/news/$it\">Related story $it</a></article>" }
+        val document = Ksoup.parse(
+            """
+            <main><h1>Story</h1><div class="lead"><p>$STORY</p><p>$STORY</p></div>
+            <div class="col"><article id="story"><p>$STORY</p><aside>$cards</aside><p>$STORY</p></article></div></main>
+            """.trimIndent(),
+        )
+
+        val detected = MainContentDetector.detect(document)
+
+        assertEquals("main", detected.selectedSelector)
+    }
+
     private fun mainBesideLongPaywall(
         article: String,
         siblings: String = "<div class=\"gift-modal\"><div>This article has been gifted to you. Log in to read it.</div></div>",

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pages whose `<main>` holds one article beside a sidebar of short teaser articles, such as Karar recipes and news, extract the article column instead of the whole `<main>`. The page-skin ad slots no longer push the story a screen down, and the sidebar no longer follows it. Google Ad Manager `<dfp-ad>` slots are removed, so their fixed-height wrappers no longer leave blank gaps between paragraphs.
 - Lazy-loaded `<picture>` images, such as Chicago Sun-Times lead photos, no longer render blank. A `<source>` whose `srcset` is empty or an inline placeholder now gets the real candidates from its `data-srcset`. Two such photos of the same size in one article are no longer collapsed into one as duplicates.
 - Markdown output keeps paragraphs that open with a dash, plus, number, `#` or `>` as text. Quotes that open with a dialogue dash, common in Polish and Italian news, were shown as list items without the dash.
 - iXBT news articles no longer end with the reader comments and the site's news feed.

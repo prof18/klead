@@ -81,6 +81,8 @@ internal val EXACT_SELECTORS = listOf(
     ".ad-placeholder",
     // Google AdSense slot; its wrapper reserves the ad's height with an inline min-height.
     ".adsbygoogle",
+    // Google Ad Manager slot web component; its wrapper reserves the ad's height inline.
+    "dfp-ad",
     // AAWP (Amazon Affiliate for WordPress) product boxes placed between article paragraphs.
     ".aawp",
     ".comments",
