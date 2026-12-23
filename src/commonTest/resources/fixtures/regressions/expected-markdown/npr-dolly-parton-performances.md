@@ -1,4 +1,4 @@
-August 27, 20267:00 AM ET
+August 27, 2026 7:00 AM ET
 
 ![Dolly Parton performs during the 58th Academy of Country Music Awards on May 11, 2023 in Frisco, Texas.](https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5585x3723+0+0/resize/2400/quality/85/format/webp/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F7e%2Fa6%2F5bf5b9db45c48c7774fdc6eed391%2Fgettyimages-1489299114.jpg)
 
@@ -41,10 +41,3 @@ The song "Hard Candy Christmas" was written for the show *The* *Best Little Whor
 In [this specific performance on this specific Bob Hope special from 1988](https://www.youtube.com/watch?v=Sz5cOv4_e_U), Dolly does not perform this song in front of an audience, which might seem a little odd. She performs it — and we're adults, we can admit that she lip syncs it — in a very odd, kind of music video scenario. She is in this weird atrium at the top of several flights of stairs, which she proceeds to walk down very thoughtfully. I think it's maybe a soulless "I love the eighties" office building. It's all taupe and chrome and gold. It's decked out for Christmas in the glitziest, tackiest, cheapest decorations with tinsel and lights. It's also perfect.
 
 The reason it works is because it matches the singer so well. Dolly Parton prided herself on looking glitzy, shiny, and tacky. When she talked about the kind of women that she emulated when she was a kid, she called them trashy and trampy. The people who did not *get* Dolly Parton did not realize how everything about her look was a choice — it was considered, it was a deliberate *statement*. She was rejecting the notion that she grew up with — that piety and sanctimoniousness and moralizing were the hallmarks of a good person. She firmly believed that we left judgment to God — that it wasn't something humans should be wasting our time on. And so much of who she was, and why she was so beloved, flows from that. Her charity work, her support of queer and trans folks, or work with child literacy, it all comes from this idea that we focus on making this world better. The next one is not up to us. *— Glen Weldon*
-
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="trueish" width="85" height="5" viewBox="0 0 85 5" fill="none"><rect width="28" height="5" fill="#D62021"></rect><rect x="28" width="29" height="5" fill="#031F45"></rect><rect x="57" width="28" height="5" fill="#0A61DB"></rect></svg>
-
-**NPR does not offer or accept money for coverage or interviews.**
-Anyone who makes such an offer or request is not an NPR employee and does not represent NPR.
-
-- [Dolly Parton](https://www.npr.org/artists/15750509/dolly-parton)

@@ -10,8 +10,16 @@ internal object NprProfile : DomExtractor {
     override val domains: Set<String> = setOf("npr.org")
 
     override fun preProcess(content: Element, context: DomExtractorContext) {
+        content.select("div.slug-wrap, div.anti-fraud-message, div.tags").remove()
+        separateDateAndTime(content)
         normalizeImageCaptions(content)
         normalizeRelatedStoryCallouts(content)
+    }
+
+    private fun separateDateAndTime(content: Element) {
+        content.select(ParsedSelectors[".dateblock time span.date + span.time"]).forEach { time ->
+            time.before(" ")
+        }
     }
 
     private fun normalizeImageCaptions(content: Element) {

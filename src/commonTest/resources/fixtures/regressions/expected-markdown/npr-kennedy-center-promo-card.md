@@ -1,6 +1,4 @@
-### [Performing Arts](https://www.npr.org/sections/performing-arts/)
-
-August 27, 20265:00 AM ET
+August 27, 2026 5:00 AM ET
 
 ![A photo of the entry to the Kennedy Center on Aug. 25, where a large hanging tarp remains in place across the facade, obscuring the name. ](https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5637x3683+0+0/resize/1800/quality/85/format/webp/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Ff8%2F75%2F9fc1939246608fb4824442afd0a2%2Fgettyimages-2292011277.jpg)
 
@@ -40,8 +38,3 @@ NPR has reached out repeatedly to both Delta and JLL for comment, but has not re
 It is unclear whether either firm has any experience with arts venues that feature unamplified performers, such as orchestras, solo and chamber instrumentalists, opera companies and dance ensembles who have comprised much of the Kennedy Center's programming since it opened in 1971.
 
 The board minutes show no evidence that the board sought advice from arts administrators, acoustic experts or performers in making or approving renovation plans. The specific plans and Delta's complete report remain under seal.
-
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="trueish" width="85" height="5" viewBox="0 0 85 5" fill="none"><rect width="28" height="5" fill="#D62021"></rect><rect x="28" width="29" height="5" fill="#031F45"></rect><rect x="57" width="28" height="5" fill="#0A61DB"></rect></svg>
-
-**NPR does not offer or accept money for coverage or interviews.**
-Anyone who makes such an offer or request is not an NPR employee and does not represent NPR.
