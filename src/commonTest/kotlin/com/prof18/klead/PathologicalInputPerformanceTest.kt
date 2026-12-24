@@ -195,7 +195,7 @@ class PathologicalInputPerformanceTest {
     }
 
     private companion object {
-        // Generous for slow CI runners executing debug native binaries; the guarded shapes used to take minutes.
+        // Generous for slow machines executing debug native binaries; the guarded shapes used to take minutes.
         const val BUDGET_SECONDS = 60
         const val DEEP_TEXT = "Readable tail paragraph"
         const val LEAD_TEXT = "Lead paragraph"
