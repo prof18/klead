@@ -29,6 +29,7 @@ import com.prof18.klead.internal.extractors.site.CorriereProfile
 import com.prof18.klead.internal.extractors.site.DDayProfile
 import com.prof18.klead.internal.extractors.site.DagelijkseStandaardProfile
 import com.prof18.klead.internal.extractors.site.DaringFireballProfile
+import com.prof18.klead.internal.extractors.site.DetikProfile
 import com.prof18.klead.internal.extractors.site.DexertoProfile
 import com.prof18.klead.internal.extractors.site.DiyPhotographyProfile
 import com.prof18.klead.internal.extractors.site.DvadesetCetiriSataProfile
@@ -236,6 +237,7 @@ internal object DefaultExtractors {
         ArsTechnicaProfile,
         ChatGptExtractor,
         ChipProfile,
+        DetikProfile,
         DexertoProfile,
         GitHubBlogProfile,
         GitHubProfile,

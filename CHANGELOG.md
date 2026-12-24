@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Detik articles no longer show the ad labels between paragraphs, the "Baca juga" links, the comment count, the page counter with its loading image, or the like and save confirmations.
+
 ## 1.0.4 — 2026-12-23
 
 - Pages whose `<main>` holds one article beside a sidebar of short teaser articles, such as Karar recipes and news, extract the article column instead of the whole `<main>`. The page-skin ad slots no longer push the story a screen down, and the sidebar no longer follows it. Google Ad Manager `<dfp-ad>` slots are removed, so their fixed-height wrappers no longer leave blank gaps between paragraphs.
