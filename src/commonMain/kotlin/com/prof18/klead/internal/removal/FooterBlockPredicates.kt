@@ -25,18 +25,38 @@ internal fun isTrailingRecommendationBlock(scan: BlockScan): Boolean {
     val linkCount = element.select("a").size
     val articleCount = element.select("article").size
     val imageCount = element.select("img, figure, picture").size
-    return linkCount >= RECOMMENDATION_MIN_LINKS ||
+    val hasCards = linkCount >= RECOMMENDATION_MIN_LINKS ||
         articleCount >= RECOMMENDATION_MIN_ARTICLES ||
         imageCount >= RECOMMENDATION_MIN_IMAGES
+    return hasCards && !scan.isArticleBody()
+}
+
+// A whole story can open with a small "Read more about…" aside. Unlike teasers, which put a linked
+// headline between their summaries, it runs several long paragraphs in a row with hardly any link text.
+private fun BlockScan.isArticleBody(): Boolean {
+    if (linkDensity() >= ARTICLE_BODY_MAX_LINK_DENSITY) return false
+    return element.select("p").mapNotNull { it.parent() }.distinct().any { it.hasLongParagraphRun() }
+}
+
+private fun Element.hasLongParagraphRun(): Boolean {
+    var run = 0
+    return children().any { child ->
+        val isLongParagraph = child.normalName() == "p" &&
+            child.text().wordCount() >= ARTICLE_BODY_PARAGRAPH_MIN_WORDS
+        run = if (isLongParagraph) run + 1 else 0
+        run >= ARTICLE_BODY_MIN_PARAGRAPH_RUN
+    }
 }
 
 // An article body that embeds a recommendation module mid-text is mostly unlinked prose; a trailing
 // wrapper of recommendation modules is mostly card links.
-private fun BlockScan.isProseDominated(): Boolean {
+private fun BlockScan.isProseDominated(): Boolean =
+    collapsedText.isNotEmpty() && linkDensity() < RECOMMENDATION_NESTED_HEADING_MIN_LINK_DENSITY
+
+private fun BlockScan.linkDensity(): Double {
     val textLength = collapsedText.length
-    if (textLength == 0) return false
-    val linkTextLength = hrefLinks.sumOf { it.text().trim().length }
-    return linkTextLength.toDouble() / textLength < RECOMMENDATION_NESTED_HEADING_MIN_LINK_DENSITY
+    if (textLength == 0) return 0.0
+    return hrefLinks.sumOf { it.text().trim().length }.toDouble() / textLength
 }
 
 internal fun isRecommendationSectionHeadingBlock(scan: BlockScan): Boolean {

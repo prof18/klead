@@ -609,6 +609,65 @@ class RemovalPipelineTest {
     }
 
     @Test
+    fun `article body opening with a read-more aside stays while teasers with long summaries are removed`() {
+        val prose = "Officials in the camp said that years of ration cuts had left most families in debt, " +
+            "and that the few people who found work were paid far less than the local market rate."
+        val document = Ksoup.parse(
+            """
+            <article>
+              <header><h1>Life in the camp</h1></header>
+              <div id="body">
+                <aside><h4>Read more about...</h4><a href="/tags/camp">Camp voices</a></aside>
+                <div><p>$prose</p><p>$prose See <a href="/report">the report</a>.</p><p>$prose</p><p>$prose</p></div>
+              </div>
+              <div id="teasers">
+                <h3>Read more</h3>
+                <h4><a href="/one">Aid groups warn of a second year of cuts</a></h4><p>$prose</p>
+                <h4><a href="/two">The teachers who stayed behind in the camp</a></h4><p>$prose</p>
+                <h4><a href="/three">What resettlement delays mean for families</a></h4><p>$prose</p>
+              </div>
+              <div id="excerpts">
+                <h3>Read more</h3>
+                <p><a href="/a">News update</a></p><p>$prose</p>
+                <p><a href="/b">Opinion</a></p><p>$prose</p>
+                <p><a href="/c">In depth</a></p><p>$prose</p>
+              </div>
+            </article>
+            """.trimIndent(),
+        )
+        val article = document.selectFirst("article") ?: error("missing article")
+
+        RemovalPipeline.apply(article, mutableListOf())
+
+        assertTrue(article.select("#teasers").isEmpty(), "teasers should be removed")
+        assertTrue(article.select("#excerpts").isEmpty(), "excerpts should be removed")
+        assertEquals(4, article.select("#body p").size, "article body should stay")
+    }
+
+    @Test
+    fun `placeholder image keeps its picture when the sources declare a large width`() {
+        val pixel = "data:image/gif;base64,R0lGODlhAQABAIABAP///wAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+        val result = parseHtmlForTest(
+            html = """
+                <article>
+                  <p>Article body text long enough to be treated as the main content of the page.</p>
+                  <figure><picture>
+                    <source srcset="/market.webp 1x, /market-2x.webp 2x" width="1000" height="563">
+                    <img width="1" height="1" src="$pixel" alt="Market">
+                  </picture><figcaption>A market in the camp.</figcaption></figure>
+                  <picture><source srcset="/icon.webp 1x, /icon-2x.webp 2x" width="24" height="24">
+                    <img width="1" height="1" src="$pixel" alt="Icon"></picture>
+                </article>
+            """.trimIndent(),
+            url = "https://example.com/story",
+        )
+
+        val markdown = result.content.requireMarkdown()
+        assertTrue(markdown.contains("![Market](https://example.com/market"), markdown)
+        assertFalse(markdown.contains("Icon"), markdown)
+    }
+
+    @Test
     fun `colon-introduced link list is removed when it is a recommendation or ends the content`() {
         val document = Ksoup.parse(
             """

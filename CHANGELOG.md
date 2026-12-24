@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Detik articles no longer show the ad labels between paragraphs, the "Baca juga" links, the comment count, the page counter with its loading image, or the like and save confirmations.
+- The New Humanitarian articles show the whole story and its lead photo. They used to lose the body and show only the summary, the author card and an event promo.
+- A story body that opens with a small "Read more about…" box is no longer removed as a block of recommended stories.
+- A `<picture>` with a 1×1 placeholder `<img>` keeps its image when the sources list `1x` and `2x` files and state their size in the `width` attribute.
 
 ## 1.0.4 — 2026-12-23
 

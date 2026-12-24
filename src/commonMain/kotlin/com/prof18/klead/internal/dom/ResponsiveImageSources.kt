@@ -13,10 +13,14 @@ internal fun Element.hasLargeResponsiveSource(pictureVerdicts: MutableMap<Elemen
     fun pictureHasLargeSource() = picture.select("source[srcset], source[srcSet], source[data-srcset]")
         .any { source ->
             SRCSET_ATTRIBUTES.firstNotNullOfOrNull { name -> source.attr(name).trim().ifBlank { null } }
-                ?.hasLargeCandidate() == true
+                ?.let { it.hasLargeCandidate() || (source.declaresLargeWidth() && !it.startsWith("data:")) } == true
         }
     return pictureVerdicts?.getOrPut(picture) { pictureHasLargeSource() } ?: pictureHasLargeSource()
 }
+
+// Density candidates ("photo.webp 1x") carry no width; the <source> then states it in its own attribute.
+private fun Element.declaresLargeWidth(): Boolean =
+    attr("width").trim().toIntOrNull()?.let { it > SMALL_IMAGE_MAX_DIMENSION } == true
 
 private fun String.hasLargeCandidate(): Boolean = split(SRCSET_DELIMITER).any { candidate ->
     candidate.trim().split(WHITESPACE_PATTERN)
