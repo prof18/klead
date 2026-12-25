@@ -132,6 +132,7 @@ import com.prof18.klead.internal.extractors.site.TunjidProfile
 import com.prof18.klead.internal.extractors.site.UltimateGuitarProfile
 import com.prof18.klead.internal.extractors.site.ValnetProfile
 import com.prof18.klead.internal.extractors.site.VarietyProfile
+import com.prof18.klead.internal.extractors.site.VectorWireProfile
 import com.prof18.klead.internal.extractors.site.VoxProfile
 import com.prof18.klead.internal.extractors.site.WallStreetJournalExtractor
 import com.prof18.klead.internal.extractors.site.WikipediaExtractor
@@ -320,6 +321,7 @@ internal object DefaultExtractors {
         TimesOfIndiaProfile,
         TomshwProfile,
         TrtHaberProfile,
+        VectorWireProfile,
         VoxProfile,
         PianetaBasketProfile,
         PinterestProfile,

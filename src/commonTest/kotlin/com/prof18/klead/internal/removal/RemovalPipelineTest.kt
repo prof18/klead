@@ -1149,6 +1149,27 @@ class RemovalPipelineTest {
     }
 
     @Test
+    fun `content cleanup keeps a list whose only links are footnote citations`() {
+        val markdown = parseHtmlForTest(
+            html = """
+                <article>
+                  <p>The introduction stays because it is useful article prose with enough detail, punctuation, and ordinary sentence structure for the parser to keep this as real content.</p>
+                  <ul>
+                    <li>The council approved the budget on Monday<sup><a href="#source-1">1</a></sup>.</li>
+                    <li>Work on the bridge starts in the spring<sup><a href="#source-2">2</a></sup>.</li>
+                    <li>The old crossing closes for two months<sup><a href="#source-1">1</a>,<a href="#source-3">3</a></sup>.</li>
+                  </ul>
+                  <p>The closing paragraph stays because it contains the article body that readers need after the list of facts has been shown in the cleaned output.</p>
+                </article>
+            """.trimIndent(),
+            url = "https://example.com/cited-facts",
+        ).content.requireMarkdown()
+
+        assertTrue(markdown.contains("The council approved the budget on Monday"), markdown)
+        assertTrue(markdown.contains("The old crossing closes for two months"), markdown)
+    }
+
+    @Test
     fun `exact selectors remove table based table of contents`() {
         val result = parseHtmlForTest(
             html = """

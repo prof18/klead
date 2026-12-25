@@ -246,7 +246,8 @@ internal fun isTableOfContentsBlock(scan: BlockScan): Boolean {
 
     val links = scan.hrefLinks
     if (links.size < TABLE_OF_CONTENTS_MIN_LINKS) return false
-    val hashLinks = links.count { it.attr("href").trim().startsWith("#") }
+    // Superscript links are citations inside prose, not entries of the list.
+    val hashLinks = links.count { it.attr("href").trim().startsWith("#") && it.closest("sup") == null }
     val hints = scan.haystack
     return hashLinks == links.size ||
         "toc" in hints ||

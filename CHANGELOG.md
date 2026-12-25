@@ -7,6 +7,8 @@
 - A story body that opens with a small "Read more about…" box is no longer removed as a block of recommended stories.
 - A `<picture>` with a 1×1 placeholder `<img>` keeps its image when the sources list `1x` and `2x` files and state their size in the `width` attribute.
 - Influencer Marketing Hub articles no longer show the "Read also" promo label and its large drawing between paragraphs.
+- A list whose only links are superscript citations is no longer removed as a table of contents.
+- Vector Wire articles keep their lead image and "The facts" list, their citations open the source, and they no longer show the byline copies, the source cards between paragraphs, the "In this story" list or the newsletter promo.
 
 ## 1.0.4 — 2026-12-23
 
