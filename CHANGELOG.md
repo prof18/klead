@@ -6,6 +6,7 @@
 - The New Humanitarian articles show the whole story and its lead photo. They used to lose the body and show only the summary, the author card and an event promo.
 - A story body that opens with a small "Read more about…" box is no longer removed as a block of recommended stories.
 - A `<picture>` with a 1×1 placeholder `<img>` keeps its image when the sources list `1x` and `2x` files and state their size in the `width` attribute.
+- Influencer Marketing Hub articles no longer show the "Read also" promo label and its large drawing between paragraphs.
 
 ## 1.0.4 — 2026-12-23
 
