@@ -4,7 +4,7 @@ Klead is a Kotlin Multiplatform library that extracts the main content of a web 
 
 ## Gate
 
-Before handing off, `./gradlew check -q --console=plain` must pass: it runs Detekt, the tests of every target this host builds, and the documentation checks. There is no CI on pull requests or pushes, so it must also pass on a Mac on the exact commit before that commit is pushed to main. While iterating, `./gradlew jvmTest -q --console=plain` is the quick loop.
+`./gradlew check -q --console=plain` must pass on a Mac before a commit is handed off or pushed to main: it runs Detekt, the tests of every target this host builds, and the documentation checks. There is no CI on pull requests or pushes. One green run on a commit covers both, so run it again only if the commit changed. While iterating, `./gradlew jvmTest -q --console=plain` is the quick loop.
 
 ## Docs
 
